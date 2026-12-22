@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Saathi Health</title>
-<meta name="description" content="Saathi Health (साथी हेल्थ): a private companion for periods, perimenopause and menopause, in Nepali and English. Preview version.">
+<meta name="description" content="Saathi Health (साथी हेल्थ): a companion for periods, perimenopause and menopause, in Nepali and English. Prototype for demonstration with made-up information.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='20' cy='22' r='13' fill='none' stroke='%236B3A5E' stroke-width='5'/%3E%3Ccircle cx='33' cy='31' r='9' fill='%23B5475F'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@500;700;800&amp;family=Mukta:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
@@ -209,6 +209,50 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--m
 .barrow { display: flex; flex-direction: column; gap: 4px; }
 .barrow .track { height: 8px; border-radius: 999px; background: var(--line); }
 .barrow .fill { height: 8px; border-radius: 999px; background: var(--plum); }
+/* Calendar, day sheet, date bar, cycle history */
+.sheet { max-height: 100%; overflow-y: auto; }
+.sheet:focus { outline: none; }
+.sheet .stack { gap: 8px; }
+.cday { height: 52px; border: 0; border-radius: 10px; background: transparent; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+.cday i { font-style: normal; width: 36px; height: 36px; border-radius: 999px; border: 2px solid transparent; display: flex; align-items: center; justify-content: center; }
+.cday:hover i { background: var(--plum-soft); color: var(--on-plum-soft); }
+.cday.per i, .cday.per:hover i { background: var(--plum); color: var(--on-plum); font-weight: 600; }
+.cday.spot i { border: 2px solid var(--rose); }
+.cday.est i, .cday.est:hover i { border: 2px dashed var(--plum); background: var(--lav-soft); color: var(--on-lav-soft); }
+.cday.today { box-shadow: inset 0 0 0 2px var(--ink); }
+.cday.today i { font-weight: 700; }
+.cday.future { color: var(--muted); }
+.cday .dot { width: 6px; height: 6px; border-radius: 999px; background: var(--ink); }
+.cday .dot.off { visibility: hidden; }
+.legend { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 13.5px; line-height: 20px; }
+.legend .k { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.legend .s { flex: none; width: 22px; height: 22px; border-radius: 999px; border: 2px solid transparent; }
+.legend .s.per { background: var(--plum); }
+.legend .s.spot { border: 2px solid var(--rose); }
+.legend .s.est { border: 2px dashed var(--plum); background: var(--lav-soft); }
+.legend .s.logdot { width: 8px; height: 8px; margin: 0 7px; background: var(--ink); border: 0; }
+.legend .s.tod { border-radius: 6px; border: 2px solid var(--ink); }
+.datebar { display: flex; align-items: center; gap: 4px; }
+.datebar .field { flex: 1; min-width: 0; justify-content: center; padding: 8px 10px; }
+.hrow { padding: 6px 0; border-top: 1px solid var(--line); }
+.tg { font-size: 12.5px; font-weight: 600; padding: 1px 8px; border-radius: 999px; background: var(--lav-soft); color: var(--on-lav-soft); white-space: nowrap; }
+.rowbtn { display: flex; flex-direction: column; gap: 2px; width: 100%; min-height: 48px; padding: 6px 0; border: 0; border-top: 1px solid var(--line); background: transparent; text-align: left; }
+.rowbtn:hover .q { color: var(--plum); }
+@media (max-width: 380px) { .card.cal { padding: 12px 4px; } .card.cal .legend, .card.cal .btn { margin-left: 8px; margin-right: 8px; } }
+@media (max-width: 340px) { .card.cal { padding: 12px 0; } .card.cal .legend, .card.cal .btn { margin-left: 12px; margin-right: 12px; } }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.two .field { padding: 8px 10px; gap: 8px; }
+.note.warn { background: var(--rose-soft); color: var(--on-rose-soft); }
+.tg.warn { background: var(--rose-soft); color: var(--on-rose-soft); }
+.sheet .opt { min-height: 52px; }
+/* Sprint 1.1: touch areas at least 44px tall without changing how the controls look */
+.brand { min-height: 44px; }
+.say, .lang button { position: relative; }
+.say::after, .lang button::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 44px; transform: translateY(-50%); }
+.day { height: 44px; }
+#voice-msg { flex-wrap: wrap; align-items: center; }
+#voice-msg .btn { width: auto; min-height: 44px; margin-left: auto; }
+@media (max-width: 340px) { .two { grid-template-columns: 1fr; } }
 .site-link { display: none; }
 
 @media (max-width: 900px) {
@@ -240,8 +284,8 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--m
       <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="20" cy="22" r="13" fill="none" stroke="currentColor" stroke-width="5" style="color: var(--plum)"/><circle cx="33" cy="31" r="9" style="fill: var(--rose); stroke: var(--bg); stroke-width: 2"/></svg>
       <span data-i18n="app.name">Saathi Health</span>
     </a>
-    <span class="badge" data-i18n="site.badge">Preview v0.1</span>
-    <nav class="nav" aria-label="Sections">
+    <span class="badge" data-i18n="site.badge">Prototype v0.2</span>
+    <nav class="nav" aria-label="Sections" data-i18n-label="site.aria.sections">
       <a href="#features" data-i18n="site.nav.features">What it covers</a>
       <a href="#how" data-i18n="site.nav.how">How it works</a>
       <a href="#trust" data-i18n="site.nav.trust">Why trust it</a>
@@ -262,7 +306,7 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--m
       <h1><span class="wordmark" lang="ne">साथी</span></h1>
       <p class="sub">Saathi Health · साथी हेल्थ</p>
       <p class="tagline" data-i18n="app.tagline">Your body changes. Your companion grows with you.</p>
-      <p class="value" data-i18n="site.hero.value">A private companion for periods, perimenopause and menopause, in Nepali and English.</p>
+      <p class="value" data-i18n="site.hero.value">A companion for periods, perimenopause and menopause, in Nepali and English.</p>
       <a class="cta" href="#app"><span data-i18n="site.hero.cta">Try the preview</span><svg class="ic" width="22" height="22" viewBox="0 0 24 24" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
       <div class="journey">
         <svg viewBox="0 0 600 56" aria-hidden="true"><path d="M8 44 C 150 44, 180 14, 300 14 S 470 34, 592 28"/><circle cx="8" cy="44" r="6"/><circle cx="300" cy="14" r="6"/><circle class="end" cx="592" cy="28" r="6"/></svg>
@@ -281,7 +325,7 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--m
     </div>
     <div>
       <a class="site-link" href="#site" data-i18n="site.back">← Website</a>
-      <div class="phone" id="app" aria-label="Saathi Health preview"></div>
+      <div class="phone" id="app" role="region" aria-label="Saathi Health app preview" data-i18n-label="site.aria.app"></div>
     </div>
   </section>
 
@@ -290,14 +334,14 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--m
       <div class="wrap">
         <h2 data-i18n="site.feat.title">What Saathi Health covers</h2>
         <div class="feat">
-          <div class="fcard"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" stroke-width="1.9" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17"/><path d="M8 3v4"/><path d="M16 3v4"/></svg><h3 data-i18n="site.feat.f1.t">Period calendar</h3><p data-i18n="site.feat.f1.d">Add, edit and delete period days, in AD or Bikram Sambat dates. Estimates are marked as estimates and appear only with enough history.</p><span class="tag building" data-i18n="site.tags.building">Being built</span></div>
+          <div class="fcard"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" stroke-width="1.9" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17"/><path d="M8 3v4"/><path d="M16 3v4"/></svg><h3 data-i18n="site.feat.f1.t">Period calendar</h3><p data-i18n="site.feat.f1.d">Tap a day to record when a period started and ended, spotting or other bleeding, and to correct or delete what you recorded. Estimates are marked as estimates and appear only with enough history. Bikram Sambat dates are planned.</p><span class="tag ready" data-i18n="site.tags.ready">Ready in this preview</span></div>
           <div class="fcard"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" stroke-width="1.9" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20Z"/></svg><h3 data-i18n="site.feat.f2.t">Symptoms</h3><p data-i18n="site.feat.f2.d">Cramps, headache, bloating, tiredness and more, each marked mild, moderate or severe. Bleeding from spotting to heavy.</p><span class="tag ready" data-i18n="site.tags.ready">Ready in this preview</span></div>
           <div class="fcard"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" stroke-width="1.9" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><h3 data-i18n="site.feat.f3.t">Daily wellbeing</h3><p data-i18n="site.feat.f3.d">Movement such as walking, yoga or household work, with mood, energy, sleep and water. No targets, calories or weight.</p><span class="tag ready" data-i18n="site.tags.ready">Ready in this preview</span></div>
           <div class="fcard"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2"/><path d="M12 19.5v2"/><path d="M2.5 12h2"/><path d="M19.5 12h2"/><path d="M5.3 5.3l1.4 1.4"/><path d="M17.3 17.3l1.4 1.4"/><path d="M5.3 18.7l1.4-1.4"/><path d="M17.3 6.7l1.4-1.4"/></svg><h3 data-i18n="site.feat.f4.t">Perimenopause companion</h3><p data-i18n="site.feat.f4.d">Hot flashes, night sweats, sleep, mood, brain fog and changing periods. A late period is never treated as a diagnosis.</p><span class="tag ready" data-i18n="site.tags.ready">Ready in this preview</span></div>
           <div class="fcard"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" stroke-width="1.9" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg><h3 data-i18n="site.feat.f5.t">Menopause and after</h3><p data-i18n="site.feat.f5.d">Symptoms, sleep, energy and movement, without period predictions. Topics on bone, heart and mental wellbeing will follow.</p><span class="tag ready" data-i18n="site.tags.ready">Ready in this preview</span></div>
-          <div class="fcard"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" stroke-width="1.9" aria-hidden="true"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4H4Z"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.5a7.5 7.5 0 0 1 0 11"/></svg><h3 data-i18n="site.feat.f6.t">Listen instead of reading</h3><p data-i18n="site.feat.f6.d">A Listen button reads each screen aloud for people who do not read comfortably. It uses your device&#39;s own voice for now; recorded Nepali audio will follow.</p><span class="tag ready" data-i18n="site.tags.ready">Ready in this preview</span></div>
+          <div class="fcard"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" stroke-width="1.9" aria-hidden="true"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4H4Z"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.5a7.5 7.5 0 0 1 0 11"/></svg><h3 data-i18n="site.feat.f6.t">Listen instead of reading</h3><p data-i18n="site.feat.f6.d">A Listen button reads each screen aloud for people who do not read comfortably. It uses a voice on your device. If the browser only has a voice that works over the internet, it asks you first. Recorded Nepali audio will follow.</p><span class="tag ready" data-i18n="site.tags.ready">Ready in this preview</span></div>
           <div class="fcard"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" stroke-width="1.9" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15l1.5-2Z"/><path d="M10 21h4"/></svg><h3 data-i18n="site.feat.f7.t">Gentle reminders</h3><p data-i18n="site.feat.f7.d">Optional, off by default, with discreet wording on the lock screen. A late period is never assumed to mean pregnancy or menopause.</p><span class="tag building" data-i18n="site.tags.building">Being built</span></div>
-          <div class="fcard"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" stroke-width="1.9" aria-hidden="true"><path d="M4 20.5h16"/><path d="M7 17v-5"/><path d="M12 17V6"/><path d="M17 17v-8"/></svg><h3 data-i18n="site.feat.f8.t">Insights and health report</h3><p data-i18n="site.feat.f8.d">Simple charts with a written summary, and a report you can choose to show a health worker.</p><span class="tag building" data-i18n="site.tags.building">Being built</span></div>
+          <div class="fcard"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" stroke-width="1.9" aria-hidden="true"><path d="M4 20.5h16"/><path d="M7 17v-5"/><path d="M12 17V6"/><path d="M17 17v-8"/></svg><h3 data-i18n="site.feat.f8.t">Insights and health report</h3><p data-i18n="site.feat.f8.d">A first cycle history is ready: recorded periods, cycle lengths and their range. Charts and a report to share are being built.</p><span class="tag building" data-i18n="site.tags.building">Being built</span></div>
           <div class="fcard"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" stroke-width="1.9" aria-hidden="true"><path d="M12 7c-2-1.5-4.6-2-8.5-2v13c3.9 0 6.5.5 8.5 2 2-1.5 4.6-2 8.5-2V5c-3.9 0-6.5.5-8.5 2Z"/><path d="M12 7v13"/></svg><h3 data-i18n="site.feat.f9.t">Learn</h3><p data-i18n="site.feat.f9.d">Short articles in Nepali and English on periods, hygiene, perimenopause, menopause, sleep and when to see a health worker.</p><span class="tag building" data-i18n="site.tags.building">Being built</span></div>
         </div>
         <p class="later" data-i18n="site.feat.later">Later: a directory of gynaecologists and menopause specialists, appointments and tele-consultation, only with proper licensing and clinical oversight.</p>
@@ -319,7 +363,7 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--m
       <div class="wrap">
         <h2 data-i18n="site.trust.title">Why trust it</h2>
         <div class="cols">
-          <div class="trust"><span class="dot"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="step"><h3 data-i18n="site.trust.t1.t">Stays on your phone</h3><p data-i18n="site.trust.t1.d">No account, no ads, no tracking. The phone app is built to encrypt your records and send nothing anywhere.</p></div></div>
+          <div class="trust"><span class="dot"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="step"><h3 data-i18n="site.trust.t1.t">Stays in this browser</h3><p data-i18n="site.trust.t1.d">No account, no ads, no tracking. Entries are kept in this browser only and are not sent anywhere. They are not encrypted, so please use made-up information.</p></div></div>
           <div class="trust"><span class="dot"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="step"><h3 data-i18n="site.trust.t2.t">Honest about what it does not know</h3><p data-i18n="site.trust.t2.d">It never diagnoses, and never shows an estimate as if it were certain.</p></div></div>
           <div class="trust"><span class="dot"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="step"><h3 data-i18n="site.trust.t3.t">Reviewed before it reaches you</h3><p data-i18n="site.trust.t3.d">Health articles stay drafts until a qualified clinician reviews them. None are published yet.</p></div></div>
         </div>
@@ -339,14 +383,14 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--m
             <ul id="list-coming"></ul>
           </div>
         </div>
-        <p class="webnote"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" stroke-width="1.9" aria-hidden="true" style="margin-top: 3px"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.7" r="0.7" fill="currentColor"/></svg><span data-i18n="site.webnote">This website is a preview of the phone app. Please enter made-up information only. What you enter stays in this browser.</span></p>
+        <p class="webnote"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" stroke-width="1.9" aria-hidden="true" style="margin-top: 3px"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.7" r="0.7" fill="currentColor"/></svg><span data-i18n="site.webnote">This website is a prototype for demonstration. Please enter made-up information only. Entries are stored unencrypted in this browser and are lost if browser data is cleared.</span></p>
       </div>
     </section>
   </div>
 </main>
 
 <footer class="site-only">
-  <div class="wrap"><span data-i18n="site.foot">Prototype for development and testing. Not medical advice.</span> © 2026 Saathi Health</div>
+  <div class="wrap"><span data-i18n="site.foot">Prototype for demonstration, for adults aged 18 and over. Not medical advice.</span> © 2026 Saathi Health</div>
 </footer>
 
 <script>
@@ -494,6 +538,248 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--m
     return merge;
   })(WEB.en, EXTRA.en)(WEB.ne, EXTRA.ne);
 
+  // Text added after the first preview: calendar, period episodes, any-date logging, cycle history,
+  // corrected privacy wording, adult notice. Every key exists in both languages.
+  var SPRINT = {
+    en: {
+      site: {
+        badge: 'Prototype v0.2',
+        aria: { sections: 'Sections', app: 'Saathi Health app preview' },
+        hero: { value: 'A companion for periods, perimenopause and menopause, in Nepali and English.' },
+        trust: { t1: { t: 'Stays in this browser', d: 'No account, no ads, no tracking. Entries are kept in this browser only and are not sent anywhere. They are not encrypted, so please use made-up information.' } },
+        feat: {
+          f6: { d: 'A Listen button reads each screen aloud for people who do not read comfortably. It uses a voice on your device. If the browser only has a voice that works over the internet, it asks you first. Recorded Nepali audio will follow.' },
+          f1: { d: 'Tap a day to record when a period started and ended, spotting or other bleeding, and to correct or delete what you recorded. Estimates are marked as estimates and appear only with enough history. Bikram Sambat dates are planned.' },
+          f8: { d: 'A first cycle history is ready: recorded periods, cycle lengths and their range. Charts and a report to share are being built.' }
+        },
+        status: {
+          readyItems: ['Nepali and English, switchable at any time', 'Period calendar: record a period\'s start and end, spotting and other bleeding, then correct or delete them', 'Daily log for any day: symptoms with strength, mood, energy, sleep, movement, water and notes', 'Cycle history, and an estimate only when there is enough history', 'Symptom lists for periods, perimenopause and menopause', 'A Listen button that reads each screen aloud', 'Delete one day, one period, or everything stored in this browser'],
+          comingItems: ['Bikram Sambat dates in the calendar', 'Reminders', 'Charts and a health summary to share', 'Articles and recorded Nepali audio, after clinical review', 'Encrypted storage in a phone app']
+        },
+        webnote: 'This website is a prototype for demonstration. Please enter made-up information only. Entries are stored unencrypted in this browser and are lost if browser data is cleared.',
+        foot: 'Prototype for demonstration, for adults aged 18 and over. Not medical advice.'
+      },
+      adult: { notice: 'Saathi Health is made for adults aged 18 and over. This prototype does not check anyone\'s age.' },
+      privacy: {
+        stored: { body: 'Only what you enter yourself: your choices, period dates, bleeding, symptoms and notes.' },
+        where: { body: 'In this browser\'s local storage on this device. It is not encrypted and is not sent anywhere. Anyone who can open this browser on this device can see it.' },
+        lost: { title: 'It can be lost', body: 'Clearing browsing data, using a private window, or changing browser or device removes your entries. There is no backup.' },
+        proto: { title: 'Prototype: made-up information only', body: 'This is a demonstration. Please do not enter real health information. This way of storing data is not suitable for real health records.' },
+        notifications: { body: 'This website does not send notifications. Your reminder choices are only saved as preferences.' },
+        listen: { title: 'The Listen button', body: 'Listen uses a voice on this device. If the browser only has a voice that works over the internet, it asks before any words are sent to be read.' },
+        adult: { title: 'For adults', body: 'Saathi Health is made for adults aged 18 and over. This prototype does not check anyone\'s age.' }
+      },
+      reminders: { notActiveYet: 'This website does not send reminders. Your choices are saved only as preferences for a later version.' },
+      settings: {
+        privacyBody: 'Your entries are kept in this browser\'s local storage. They are not encrypted and are not sent anywhere. Clearing browser data, or changing browser or device, removes them.',
+        theme: { system: 'Same as device' }
+      },
+      errors: { saveFailed: 'This browser did not save your last change. Its storage may be full, switched off, or blocked in a private window. What you see now will be gone when this page is closed.' },
+      common: { gotIt: 'Got it' },
+      voice: { remote: 'The only voice this browser has for this language works over the internet: the words being read are sent to the browser maker\'s speech service. Nothing is sent unless you choose to go on.', allow: 'Read aloud anyway' },
+      home: { postmenopauseNote: 'Use the Log tab to note symptoms, sleep and movement for any day.' },
+      logx: {
+        flows: { other: 'Bleeding that is not a period' },
+        inPeriod: 'This day is inside the period that started on {{date}}.',
+        notInPeriod: 'This day is not inside a recorded period. To record a period, open the day it started in the Calendar.',
+        prevDay: 'Previous day', nextDay: 'Next day', chooseDay: 'Choose another day', backToday: 'Back to today', clearDay: 'Delete this day\'s entry', isToday: 'today',
+        introPast: 'Tap what applied on this day. Nothing is required, and each tap is saved straight away.',
+        group: { extra: 'Also recorded for this day' }
+      },
+      cal: {
+        sayNone: 'Nothing is recorded in this month.',
+        intro: 'Tap a day to record or change it.',
+        goToday: 'Go to today',
+        openDay: 'Open this day in the Calendar',
+        migrated: 'Period days recorded in an earlier version are now shown as periods with a start date and an end date. Bleeding days up to {{n}} days apart were joined into one period, as before. Please look at the cycle history and correct any period that is wrong.',
+        legend: { period: 'Period recorded', spotting: 'Spotting or other bleeding', est: 'Estimated period', log: 'Symptoms or notes', today: 'Today' },
+        aria: { period: 'period day', periodStart: 'period start recorded', periodOpen: 'period start recorded, end date not recorded', spotting: 'spotting or other bleeding recorded', est: 'estimated period, not a record', log: 'has a log entry' },
+        future: 'This day has not come yet, so nothing can be recorded for it.',
+        futureEntry: 'Something is recorded on this date, which is still in the future. This can happen when the date or time zone of the device changes. You can correct or delete it here.',
+        estDay: 'This day falls in the estimated window for your next period. It is an estimate, not a record.',
+        bleeding: 'Period and bleeding',
+        started: 'Period started this day', ended: 'Period ended this day',
+        otherQ: 'Other bleeding on this day',
+        flowQ: 'Flow on this day (optional)',
+        firstDay: 'First day of this period.',
+        dayOf: 'Day {{n}} of the period that started on {{date}}.',
+        span: 'Recorded: {{from}} to {{to}} ({{days}}).',
+        open: 'The end date of this period is not recorded yet.',
+        spanClosed: '{{from}} to {{to}}', spanOpen: 'started {{from}}, end date not recorded',
+        startField: 'Start date', endField: 'End date', noEnd: 'Not recorded',
+        gapOpt: { title: 'A period before this one was not recorded', desc: 'The gap before this period is then left out of the cycle summary and the estimate.' },
+        delPeriod: 'Delete this period',
+        delPeriodTitle: 'Delete this period?',
+        delPeriodBody: 'This removes the period recorded from {{from}} to {{to}}, and the flow noted on its days. Spotting, symptoms and notes on those days are kept. This cannot be undone.',
+        delPeriodBodyOpen: 'This removes the period recorded as starting on {{from}}, and the flow noted on that day. Symptoms and notes are kept. This cannot be undone.',
+        noStart: 'No period start is recorded before this day. Record the day it started first.',
+        startSaved: 'Recorded: a period started on {{date}}. When it ends, tap that day and choose "Period ended this day".',
+        saved: 'Recorded: period from {{from}} to {{to}} ({{days}}).',
+        endCleared: 'The end date was removed. This period now has only a start date.',
+        err: {
+          order: 'The end date cannot be before the start date. Nothing was changed.',
+          future: 'A date that has not come yet cannot be recorded. Nothing was changed.',
+          invalid: 'That is not a date the calendar can use. Nothing was changed.',
+          overlap: 'These dates overlap another recorded period ({{span}}). Nothing was changed. Correct or delete that period first.'
+        },
+        conflictTag: 'overlaps another period',
+        conflictNote: 'Some recorded periods overlap each other. Tap one to correct its dates or delete it. Until then, the cycle lengths below may be wrong.',
+        confirm: {
+          endTitle: 'Change the end date?',
+          endBody: 'The period that started on {{from}} is recorded as ending on {{old}}. Change its end to {{to}}? It would then be {{days}} long.',
+          longTitle: 'Is this right?',
+          longBody: 'This would record one period lasting {{days}}, from {{from}} to {{to}}.',
+          yes: 'Yes, record it'
+        },
+        dayLog: 'This day\'s log', nothing: 'Nothing else is recorded for this day.',
+        edit: 'Add or edit this day\'s log', del: 'Delete this day\'s entry',
+        delTitle: 'Delete this day\'s entry?',
+        delBody: 'This removes the bleeding, symptoms and notes recorded for {{date}}. A period that includes this day is not removed; to remove it, delete the period itself. This cannot be undone.',
+        close: 'Close',
+        nextTitle: 'Next period (estimate)',
+        est: {
+          ok: 'Estimate: your next period may start between {{from}} and {{to}}. In your last {{n}} cycles, a period started {{min}} to {{max}} days after the one before. This is not certain.',
+          okSame: 'Estimate: your next period may start between {{from}} and {{to}}. In your last {{n}} cycles, a period started {{min}} days after the one before. This is not certain.',
+          wide: 'Your last {{n}} cycles ranged from {{min}} to {{max}} days. Going by those, your next period could start any time between {{from}} and {{to}}. That is too wide a range to mark on the calendar. This is an estimate and is not certain.',
+          few: 'An estimate appears once {{need}} cycles are recorded. Recorded so far: {{have}}.',
+          none: 'No period is recorded yet. Tap a day in the calendar to record one.',
+          passed: 'The estimated window ({{from}} to {{to}}) has passed and no new period is recorded. A late or missed period can have many causes, and this app cannot tell you the reason.'
+        },
+        histTitle: 'Cycle history', starts: 'Recorded periods', openPeriod: 'Open this period',
+        endedRow: 'Ended {{to}} · {{days}}', noEndRow: 'End date not recorded',
+        cycles: 'Cycle lengths, from one start to the next', cycleRow: '{{from}} to {{to}}', skipped: 'left out by you',
+        noCycles: 'A cycle is counted once two period starts are recorded.',
+        sum: 'Your last {{n}} cycles: shortest {{min}}, longest {{max}}, middle value about {{mid}}.',
+        sumNeed: 'A summary appears once {{need}} cycles are recorded. Recorded so far: {{have}}.',
+        histNote: 'Cycles are counted only from the period starts you recorded, and none is left out automatically, however short or long. If a period was not recorded, tap the period after the gap and say so; that gap is then left out. The rules used here are provisional and have not been reviewed by a clinician. This is not a diagnosis.',
+        fromRecord: 'Counted from the period start you recorded: {{date}}',
+        noPeriodYet: 'No period is recorded yet. You can record one in the Calendar tab.'
+      }
+    },
+    ne: {
+      site: {
+        badge: 'नमुना संस्करण',
+        aria: { sections: 'खण्डहरू', app: 'साथी हेल्थ एपको नमुना' },
+        hero: { value: 'महिनावारी, पेरिमेनोपज र रजोनिवृत्तिका लागि साथी — नेपाली र अंग्रेजी दुवैमा।' },
+        trust: { t1: { t: 'यही ब्राउजरमा रहन्छ', d: 'खाता, विज्ञापन वा ट्र्याकिङ छैन। रेकर्ड यही ब्राउजरमा मात्र रहन्छन् र कतै पठाइँदैनन्। ती इन्क्रिप्ट गरिएका छैनन्, त्यसैले कृपया काल्पनिक जानकारी मात्र राख्नुहोस्।' } },
+        feat: {
+          f6: { d: "पढ्न गाह्रो हुनेहरूका लागि 'सुन्नुहोस्' बटनले हरेक स्क्रिन पढेर सुनाउँछ। यसले तपाईंकै उपकरणमा भएको आवाज प्रयोग गर्छ। ब्राउजरमा इन्टरनेटबाट चल्ने आवाज मात्र छ भने पहिले तपाईंलाई सोध्छ। पछि रेकर्ड गरिएको नेपाली अडियो थपिनेछ।" },
+          f1: { d: 'कुनै दिन थिचेर महिनावारी कहिले सुरु भयो र कहिले सकियो, थोरै दाग वा अन्य रक्तस्राव राख्न, र राखेका कुरा सच्याउन वा मेटाउन मिल्छ। अनुमान पर्याप्त रेकर्ड भएपछि मात्र देखाइन्छ, र त्यो अनुमान हो भनेर प्रस्ट चिनाइन्छ। वि.सं. मिति पछि थपिनेछ।' },
+          f8: { d: 'चक्रको पहिलो इतिहास तयार छ: रेकर्ड गरिएका महिनावारी, चक्रको लम्बाइ र त्यसको दायरा। चार्ट र अरूलाई देखाउन मिल्ने रिपोर्ट बन्दैछन्।' }
+        },
+        status: {
+          readyItems: ['नेपाली र अंग्रेजी, जुनसुकै बेला बदल्न मिल्ने', 'महिनावारीको पात्रो: महिनावारी सुरु भएको र सकिएको मिति, थोरै दाग र अन्य रक्तस्राव राख्ने, अनि सच्याउने वा मेटाउने', 'जुनसुकै दिनको दैनिक रेकर्ड: लक्षण र त्यो कत्तिको कडा, मनको अवस्था, ऊर्जा, निद्रा, गतिविधि, पानी र टिपोट', 'चक्रको इतिहास, र पर्याप्त रेकर्ड भएपछि मात्र अनुमान', 'महिनावारी, पेरिमेनोपज र रजोनिवृत्तिका लक्षणका सूची', "हरेक स्क्रिन पढेर सुनाउने 'सुन्नुहोस्' बटन", 'एक दिनको रेकर्ड, एउटा महिनावारी, वा यो ब्राउजरमा भएको सबै कुरा मेटाउने सुविधा'],
+          comingItems: ['पात्रोमा वि.सं. मिति', 'रिमाइन्डर', 'चार्ट र अरूलाई देखाउन मिल्ने स्वास्थ्य सारांश', 'चिकित्सकले जाँचेपछि लेख र रेकर्ड गरिएको नेपाली अडियो', 'फोन एपमा इन्क्रिप्ट गरेर राख्ने सुविधा']
+        },
+        webnote: 'यो वेबसाइट देखाउनका लागि बनाइएको नमुना हो। कृपया काल्पनिक जानकारी मात्र राख्नुहोस्। रेकर्ड यही ब्राउजरमा इन्क्रिप्ट नगरी राखिन्छन्, र ब्राउजरको डेटा मेटाउँदा हराउँछन्।',
+        foot: 'देखाउनका लागि बनाइएको नमुना, १८ वर्ष वा सोभन्दा माथिका वयस्कका लागि। यो चिकित्सकीय सल्लाह होइन।'
+      },
+      adult: { notice: 'साथी हेल्थ १८ वर्ष वा सोभन्दा माथिका वयस्कका लागि बनाइएको हो। यो नमुनाले कसैको उमेर जाँच्दैन।' },
+      privacy: {
+        stored: { body: 'तपाईंले आफैँ राख्नुभएका कुरा मात्र: तपाईंका रोजाइ, महिनावारीका मिति, रक्तस्राव, लक्षण र टिपोट।' },
+        where: { body: 'यही उपकरणको यही ब्राउजरभित्र (लोकल स्टोरेजमा)। यो इन्क्रिप्ट गरिएको छैन र कतै पठाइँदैन। यो उपकरणमा यो ब्राउजर खोल्न सक्ने जोसुकैले यो देख्न सक्छ।' },
+        lost: { title: 'यो हराउन सक्छ', body: 'ब्राउजरको डेटा मेटाउँदा, प्राइभेट विन्डो चलाउँदा, वा ब्राउजर वा उपकरण बदल्दा तपाईंका रेकर्ड हराउँछन्। यसको ब्याकअप हुँदैन।' },
+        proto: { title: 'नमुना: काल्पनिक जानकारी मात्र', body: 'यो देखाउनका लागि बनाइएको नमुना हो। कृपया साँचो स्वास्थ्य जानकारी नराख्नुहोस्। डेटा राख्ने यो तरिका साँचो स्वास्थ्य रेकर्डका लागि उपयुक्त छैन।' },
+        notifications: { body: 'यो वेबसाइटले कुनै सूचना पठाउँदैन। रिमाइन्डरका रोजाइ तपाईंको रुचिका रूपमा मात्र राखिन्छन्।' },
+        listen: { title: "'सुन्नुहोस्' बटन", body: "'सुन्नुहोस्' ले यही उपकरणमा भएको आवाज प्रयोग गर्छ। ब्राउजरमा इन्टरनेटबाट चल्ने आवाज मात्र छ भने, पढिने शब्द पठाउनुअघि तपाईंलाई सोध्छ।" },
+        adult: { title: 'वयस्कका लागि', body: 'साथी हेल्थ १८ वर्ष वा सोभन्दा माथिका वयस्कका लागि बनाइएको हो। यो नमुनाले कसैको उमेर जाँच्दैन।' }
+      },
+      reminders: { notActiveYet: 'यो वेबसाइटले रिमाइन्डर पठाउँदैन। तपाईंका रोजाइ पछिको संस्करणका लागि रुचिका रूपमा मात्र राखिन्छन्।' },
+      settings: {
+        privacyBody: 'तपाईंका रेकर्ड यही ब्राउजरको लोकल स्टोरेजमा राखिन्छन्। ती इन्क्रिप्ट गरिएका छैनन् र कतै पठाइँदैनन्। ब्राउजरको डेटा मेटाउँदा, वा ब्राउजर वा उपकरण बदल्दा ती हराउँछन्।',
+        theme: { system: 'उपकरणअनुसार' }
+      },
+      errors: { saveFailed: 'यो ब्राउजरले तपाईंको पछिल्लो परिवर्तन राख्न सकेन। ब्राउजरको भण्डारण भरिएको, बन्द गरिएको, वा प्राइभेट विन्डोमा रोकिएको हुन सक्छ। अहिले देखिएका कुरा यो पेज बन्द गरेपछि हराउँछन्।' },
+      common: { gotIt: 'बुझें' },
+      voice: { remote: 'यो ब्राउजरमा यो भाषाका लागि भएको आवाज इन्टरनेटबाट चल्छ: पढिने शब्दहरू ब्राउजर बनाउने कम्पनीको सेवामा पठाइन्छन्। तपाईंले अगाडि बढ्न रोजेमा मात्र पठाइन्छ।', allow: 'तैपनि पढेर सुनाउनुहोस्' },
+      home: { postmenopauseNote: 'कुनै पनि दिनका लक्षण, निद्रा र शारीरिक गतिविधि टिप्न रेकर्ड ट्याब प्रयोग गर्नुहोस्।' },
+      logx: {
+        flows: { other: 'महिनावारी नभएको रक्तस्राव' },
+        inPeriod: 'यो दिन {{date}} मा सुरु भएको महिनावारीभित्र पर्छ।',
+        notInPeriod: 'यो दिन रेकर्ड गरिएको कुनै महिनावारीभित्र पर्दैन। महिनावारी राख्न पात्रोमा त्यो सुरु भएको दिन खोल्नुहोस्।',
+        prevDay: 'अघिल्लो दिन', nextDay: 'अर्को दिन', chooseDay: 'अर्को दिन छान्नुहोस्', backToday: 'आजमा फर्कनुहोस्', clearDay: 'यो दिनको रेकर्ड मेटाउनुहोस्', isToday: 'आज',
+        introPast: 'यो दिन जे लागू भएको थियो त्यही थिच्नुहोस्। केही पनि अनिवार्य छैन, र थिच्नासाथ सुरक्षित हुन्छ।',
+        group: { extra: 'यो दिन रेकर्ड गरिएका अरू लक्षण' }
+      },
+      cal: {
+        sayNone: 'यो महिनामा केही रेकर्ड छैन।',
+        intro: 'कुनै दिन थिचेर त्यस दिनको रेकर्ड राख्नुहोस् वा सच्याउनुहोस्।',
+        goToday: 'आजको मितिमा जानुहोस्',
+        openDay: 'यो दिन पात्रोमा खोल्नुहोस्',
+        migrated: 'अघिल्लो संस्करणमा राखिएका महिनावारीका दिन अब सुरु भएको र सकिएको मितिसहितका महिनावारीका रूपमा देखाइएका छन्। पहिले जस्तै, {{n}} दिनसम्मको अन्तर भएका रक्तस्रावका दिनलाई एउटै महिनावारी मानिएको छ। कृपया चक्रको इतिहास हेरेर गलत भएका महिनावारी सच्याउनुहोस्।',
+        legend: { period: 'महिनावारी (रेकर्ड)', spotting: 'थोरै दाग वा अन्य रक्तस्राव', est: 'महिनावारीको अनुमान', log: 'लक्षण वा टिपोट', today: 'आज' },
+        aria: { period: 'महिनावारीको दिन', periodStart: 'महिनावारी सुरु भएको दिन रेकर्ड गरिएको', periodOpen: 'महिनावारी सुरु भएको दिन रेकर्ड गरिएको, सकिएको मिति राखिएको छैन', spotting: 'थोरै दाग वा अन्य रक्तस्राव रेकर्ड गरिएको', est: 'महिनावारीको अनुमान, रेकर्ड होइन', log: 'रेकर्ड राखिएको' },
+        future: 'यो दिन अझै आएको छैन, त्यसैले यसको रेकर्ड राख्न मिल्दैन।',
+        futureEntry: 'अझै नआएको यो मितिमा केही रेकर्ड गरिएको छ। उपकरणको मिति वा समय क्षेत्र बदलिँदा यस्तो हुन सक्छ। यहाँबाट सच्याउन वा मेटाउन सक्नुहुन्छ।',
+        estDay: 'यो दिन तपाईंको अर्को महिनावारीको अनुमानित समयभित्र पर्छ। यो अनुमान मात्र हो, रेकर्ड होइन।',
+        bleeding: 'महिनावारी र रक्तस्राव',
+        started: 'यो दिन महिनावारी सुरु भयो', ended: 'यो दिन महिनावारी सकियो',
+        otherQ: 'यो दिनको अन्य रक्तस्राव',
+        flowQ: 'यो दिन रगत कति बग्यो? (ऐच्छिक)',
+        firstDay: 'यो महिनावारीको पहिलो दिन।',
+        dayOf: '{{date}} मा सुरु भएको महिनावारीको {{n}} औँ दिन।',
+        span: 'रेकर्ड: {{from}} देखि {{to}} सम्म ({{days}})।',
+        open: 'यो महिनावारी सकिएको मिति अझै राखिएको छैन।',
+        spanClosed: '{{from}} देखि {{to}} सम्म', spanOpen: '{{from}} मा सुरु, सकिएको मिति राखिएको छैन',
+        startField: 'सुरु भएको मिति', endField: 'सकिएको मिति', noEnd: 'राखिएको छैन',
+        gapOpt: { title: 'यसअघिको एउटा महिनावारी रेकर्ड गर्न छुटेको थियो', desc: 'त्यसो भए यो महिनावारीअघिको अन्तर चक्रको सारांश र अनुमानमा गनिँदैन।' },
+        delPeriod: 'यो महिनावारी मेटाउनुहोस्',
+        delPeriodTitle: 'यो महिनावारी मेटाउने हो?',
+        delPeriodBody: 'यसले {{from}} देखि {{to}} सम्म रेकर्ड गरिएको महिनावारी र ती दिनमा टिपिएको रगतको मात्रा हटाउँछ। ती दिनका थोरै दाग, लक्षण र टिपोट भने रहन्छन्। यो फिर्ता ल्याउन सकिँदैन।',
+        delPeriodBodyOpen: 'यसले {{from}} मा सुरु भएको भनेर रेकर्ड गरिएको महिनावारी र त्यस दिन टिपिएको रगतको मात्रा हटाउँछ। लक्षण र टिपोट भने रहन्छन्। यो फिर्ता ल्याउन सकिँदैन।',
+        noStart: 'यो दिनअघि महिनावारी सुरु भएको कुनै मिति रेकर्ड गरिएको छैन। पहिले सुरु भएको दिन राख्नुहोस्।',
+        startSaved: 'रेकर्ड भयो: {{date}} मा महिनावारी सुरु भयो। सकिएपछि त्यो दिन थिचेर "यो दिन महिनावारी सकियो" छान्नुहोस्।',
+        saved: 'रेकर्ड भयो: {{from}} देखि {{to}} सम्मको महिनावारी ({{days}})।',
+        endCleared: 'सकिएको मिति हटाइयो। अब यो महिनावारीमा सुरु भएको मिति मात्र छ।',
+        err: {
+          order: 'सकिएको मिति सुरु भएको मितिभन्दा अघि हुन सक्दैन। केही बदलिएको छैन।',
+          future: 'अझै नआएको मिति राख्न मिल्दैन। केही बदलिएको छैन।',
+          invalid: 'यो मिति पात्रोले चलाउन सक्दैन। केही बदलिएको छैन।',
+          overlap: 'यी मिति रेकर्ड गरिएको अर्को महिनावारीसँग खप्टिन्छन् ({{span}})। केही बदलिएको छैन। पहिले त्यो महिनावारी सच्याउनुहोस् वा मेटाउनुहोस्।'
+        },
+        conflictTag: 'अर्को महिनावारीसँग खप्टिएको',
+        conflictNote: 'रेकर्ड गरिएका केही महिनावारी एकअर्कासँग खप्टिएका छन्। कुनै एउटा थिचेर त्यसको मिति सच्याउनुहोस् वा त्यसलाई मेटाउनुहोस्। त्यसो नगरेसम्म तल देखाइएको चक्रको लम्बाइ गलत हुन सक्छ।',
+        confirm: {
+          endTitle: 'सकिएको मिति बदल्ने हो?',
+          endBody: '{{from}} मा सुरु भएको महिनावारी {{old}} मा सकिएको भनेर राखिएको छ। सकिएको मिति {{to}} बनाउने हो? त्यसो गर्दा यो महिनावारी {{days}}को हुन्छ।',
+          longTitle: 'यो ठीक हो?',
+          longBody: 'यसो गर्दा {{from}} देखि {{to}} सम्म, {{days}} लामो एउटै महिनावारी रेकर्ड हुन्छ।',
+          yes: 'हो, राख्नुहोस्'
+        },
+        dayLog: 'यो दिनको रेकर्ड', nothing: 'यो दिनका लागि अरू केही टिपिएको छैन।',
+        edit: 'यो दिनको रेकर्ड थप्नुहोस् वा सच्याउनुहोस्', del: 'यो दिनको रेकर्ड मेटाउनुहोस्',
+        delTitle: 'यो दिनको रेकर्ड मेटाउने हो?',
+        delBody: 'यसले {{date}} का लागि राखिएका रक्तस्राव, लक्षण र टिपोट हटाउँछ। यो दिन परेको महिनावारी भने हट्दैन; त्यो हटाउन महिनावारी नै मेटाउनुहोस्। यो फिर्ता ल्याउन सकिँदैन।',
+        close: 'बन्द गर्नुहोस्',
+        nextTitle: 'अर्को महिनावारी (अनुमान)',
+        est: {
+          ok: 'अनुमान: तपाईंको अर्को महिनावारी {{from}} देखि {{to}} को बीचमा सुरु हुन सक्छ। तपाईंका पछिल्ला {{n}} चक्रमा महिनावारी अघिल्लो पटक सुरु भएको {{min}} देखि {{max}} दिनपछि सुरु भएको थियो। यो पक्का होइन।',
+          okSame: 'अनुमान: तपाईंको अर्को महिनावारी {{from}} देखि {{to}} को बीचमा सुरु हुन सक्छ। तपाईंका पछिल्ला {{n}} चक्रमा महिनावारी अघिल्लो पटक सुरु भएको {{min}} दिनपछि सुरु भएको थियो। यो पक्का होइन।',
+          wide: 'तपाईंका पछिल्ला {{n}} चक्र {{min}} देखि {{max}} दिनसम्मका छन्। त्यसअनुसार अर्को महिनावारी {{from}} देखि {{to}} को बीचमा जुनसुकै बेला सुरु हुन सक्छ। यो अवधि धेरै लामो भएकाले पात्रोमा चिनो लगाइएको छैन। यो अनुमान मात्र हो, पक्का होइन।',
+          few: '{{need}} वटा चक्र रेकर्ड भएपछि अनुमान देखिन्छ। अहिलेसम्म रेकर्ड भएको: {{have}}।',
+          none: 'अहिलेसम्म कुनै महिनावारी रेकर्ड गरिएको छैन। पात्रोमा कुनै दिन थिचेर राख्नुहोस्।',
+          passed: 'अनुमानित समय ({{from}} देखि {{to}}) बितिसक्यो र नयाँ महिनावारी रेकर्ड गरिएको छैन। महिनावारी ढिला हुनु वा नहुनुका धेरै कारण हुन सक्छन्, र यो एपले कारण बताउन सक्दैन।'
+        },
+        histTitle: 'महिनावारी चक्रको इतिहास', starts: 'रेकर्ड गरिएका महिनावारी', openPeriod: 'यो महिनावारी खोल्नुहोस्',
+        endedRow: '{{to}} मा सकियो · {{days}}', noEndRow: 'सकिएको मिति राखिएको छैन',
+        cycles: 'चक्रको लम्बाइ, एक पटक सुरु भएदेखि अर्को पटक सुरु नभएसम्म', cycleRow: '{{from}} देखि {{to}}', skipped: 'तपाईंले गन्तीबाट हटाउनुभएको',
+        noCycles: 'दुई पटक महिनावारी सुरु भएको रेकर्ड भएपछि एउटा चक्र गनिन्छ।',
+        sum: 'तपाईंका पछिल्ला {{n}} चक्र: सबैभन्दा छोटो {{min}}, सबैभन्दा लामो {{max}}, बीचको मान करिब {{mid}}।',
+        sumNeed: '{{need}} वटा चक्र रेकर्ड भएपछि सारांश देखिन्छ। अहिलेसम्म रेकर्ड भएको: {{have}}।',
+        histNote: 'चक्र तपाईंले रेकर्ड गरेका महिनावारी सुरु भएका मितिबाट मात्र गनिन्छ, र जति छोटो वा लामो भए पनि कुनै चक्र आफैँ हटाइँदैन। कुनै महिनावारी रेकर्ड गर्न छुटेको भए, त्यो अन्तरपछिको महिनावारी थिचेर त्यही कुरा जनाउनुहोस्; अनि त्यो अन्तर गनिँदैन। यहाँ प्रयोग भएका नियम अस्थायी हुन् र चिकित्सकले जाँचेका छैनन्। यो रोगको निदान होइन।',
+        fromRecord: 'तपाईंले रेकर्ड गरेको महिनावारी सुरु भएको मितिबाट गनिएको: {{date}}',
+        noPeriodYet: 'अहिलेसम्म कुनै महिनावारी रेकर्ड गरिएको छैन। पात्रो ट्याबमा गएर राख्न सक्नुहुन्छ।'
+      }
+    }
+  };
+  (function merge(a, b) {
+    for (var k in b) {
+      if (b[k] && typeof b[k] === 'object' && !Array.isArray(b[k]) && a[k] && typeof a[k] === 'object') merge(a[k], b[k]);
+      else a[k] = b[k];
+    }
+    return merge;
+  })(WEB.en, SPRINT.en)(WEB.ne, SPRINT.ne);
+
   var STORE = 'saathi-web-preview-v1';
   var GOALS = ['cycle', 'irregular', 'perimenopause', 'postmenopause', 'education'];
   var RANGE = { len: { min: 15, max: 60, sug: 28 }, per: { min: 1, max: 15, sug: 5 } };
@@ -502,21 +788,209 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--m
   function freshProfile() {
     return { goals: [], cycle: { last: null, len: null, per: null, reg: null }, rem: { period: false, dailyLog: false, education: false, discreet: true }, done: false };
   }
-  var S = { lang: /^ne/i.test(navigator.language || '') ? 'ne' : 'en', theme: 'system', profile: freshProfile(), screen: 'goals', from: 'home', picker: null, confirm: false, logs: {}, say: null, voiceMsg: null };
+  // <cycle-core>
+  // Period episodes and cycle maths. Pure functions: no page, no storage, no wording.
+  // tests/cycle-logic.test.mjs cuts out exactly this block and runs it.
+  //
+  // PROVISIONAL: every number in RULES is a working value chosen for this prototype. None of them
+  // is a medical threshold, and none has been reviewed by a clinician.
+  var Core = (function () {
+    var RULES = {
+      MIN_CYCLES: 3,    // cycles needed before a summary or an estimate is shown
+      RECENT: 6,        // how many of the latest cycles are looked at
+      PAD: 2,           // the estimate window always reaches at least this many days either side of the middle value
+      DRAW_MAX: 14,     // a window longer than this is described in words but not marked on the calendar
+      LONG_PERIOD: 14,  // typing check only: ask before saving one period longer than this many days
+      JOIN_DAYS: 3      // used once, when records made before episodes existed are converted
+    };
+    function pad(n) { return n < 10 ? '0' + n : String(n); }
+    function epoch(s) { var a = s.split('-'); return Math.round(Date.UTC(+a[0], +a[1] - 1, +a[2]) / 864e5); }
+    function fromEpoch(e) { var d = new Date(e * 864e5); return d.getUTCFullYear() + '-' + pad(d.getUTCMonth() + 1) + '-' + pad(d.getUTCDate()); }
+    /** A real calendar date written as YYYY-MM-DD. "2026-02-30" is not one. */
+    function isDate(s) { return typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && fromEpoch(epoch(s)) === s; }
+    /** The last day an episode covers. An episode without an end date covers only its start day. */
+    function last(p) { return p.end || p.start; }
+    function length(p) { return p.end ? epoch(p.end) - epoch(p.start) + 1 : null; }
+    function byStart(a, b) { return a.start < b.start ? -1 : a.start > b.start ? 1 : last(a) < last(b) ? -1 : last(a) > last(b) ? 1 : 0; }
+    function overlap(a, b) { return a.start <= last(b) && b.start <= last(a); }
 
-  // Saved in this browser only, as a convenience. The page works without it.
-  try {
-    var saved = JSON.parse(localStorage.getItem(STORE) || 'null');
-    if (saved && typeof saved === 'object') {
-      if (saved.lang === 'ne' || saved.lang === 'en') S.lang = saved.lang;
-      if (saved.theme === 'light' || saved.theme === 'dark') S.theme = saved.theme;
-      if (saved.profile && Array.isArray(saved.profile.goals) && saved.profile.cycle && saved.profile.rem) S.profile = saved.profile;
-      if (saved.logs && typeof saved.logs === 'object' && !Array.isArray(saved.logs)) S.logs = saved.logs;
+    /**
+     * Stored episodes made safe to use: { start, end | null, gap?, answer? }, sorted by start.
+     * Entries without a real start date are left out; an end date that is not a real date, or is
+     * before the start, is treated as "not recorded". Episodes that overlap are KEPT, not merged.
+     */
+    function clean(raw) {
+      var out = [], seen = {};
+      (Array.isArray(raw) ? raw : []).forEach(function (p) {
+        if (!p || typeof p !== 'object' || !isDate(p.start)) return;
+        var item = { start: p.start, end: isDate(p.end) && p.end >= p.start ? p.end : null };
+        if (p.gap === true) item.gap = true;
+        if (p.answer === true) item.answer = true;
+        var key = item.start + '/' + item.end;
+        if (seen[key]) return;
+        seen[key] = true;
+        out.push(item);
+      });
+      return out.sort(byStart);
     }
-  } catch (e) { /* storage unavailable */ }
+    function periodOn(list, date) {
+      for (var i = 0; i < list.length; i++) if (list[i].start <= date && date <= last(list[i])) return list[i];
+      return null;
+    }
+    /** One true/false per episode: does it overlap another one? */
+    function conflicts(list) {
+      return list.map(function (p, i) { return list.some(function (q, j) { return i !== j && overlap(p, q); }); });
+    }
+    /**
+     * Would an episode with these dates be acceptable? Returns null when it is, otherwise
+     * { code: 'invalid' | 'future' | 'order' | 'overlap', other? }. `skip` is the episode being edited.
+     * Nothing is ever merged or shifted to make dates fit: the caller shows the reason instead.
+     */
+    function check(list, skip, start, end, today) {
+      if (!isDate(start) || (end !== null && !isDate(end))) return { code: 'invalid' };
+      if (start > today || (end !== null && end > today)) return { code: 'future' };
+      if (end !== null && end < start) return { code: 'order' };
+      var cand = { start: start, end: end };
+      for (var i = 0; i < list.length; i++) if (list[i] !== skip && overlap(cand, list[i])) return { code: 'overlap', other: list[i] };
+      return null;
+    }
+
+    /**
+     * Converts records made before episodes existed. A day counted as a period day when its flow was
+     * 'period', 'light', 'medium' or 'heavy'; days up to JOIN_DAYS apart were shown as one period.
+     * That same grouping is applied once so that people see the periods they saw before:
+     *   - several days  -> an episode from the first to the last of them
+     *   - a single day  -> an episode with that start and no end date (an end is not assumed)
+     * Day entries are copied, never dropped; the old 'period' marker becomes "no flow noted".
+     */
+    function migrate(logs) {
+      var days = Object.keys(logs).filter(function (d) {
+        var f = logs[d] && logs[d].flow;
+        return isDate(d) && (f === 'period' || f === 'light' || f === 'medium' || f === 'heavy');
+      }).sort(), groups = [], periods = [], out = {};
+      days.forEach(function (d) {
+        var g = groups[groups.length - 1];
+        if (g && epoch(d) - epoch(g[g.length - 1]) <= RULES.JOIN_DAYS) g.push(d); else groups.push([d]);
+      });
+      groups.forEach(function (g) {
+        var p = { start: g[0], end: g.length > 1 ? g[g.length - 1] : null };
+        if (g.length === 1 && logs[g[0]].fromAnswer === true) p.answer = true;
+        periods.push(p);
+      });
+      Object.keys(logs).forEach(function (d) {
+        var copy = {}, src = logs[d];
+        for (var k in src) if (k !== 'fromAnswer') copy[k] = src[k];
+        if (copy.flow === 'period') copy.flow = null;
+        out[d] = copy;
+      });
+      return { periods: periods, logs: out, grouped: periods.filter(function (p) { return !p.answer; }).length };
+    }
+
+    /**
+     * Cycle lengths, counted from one recorded period start to the next. Every cycle is listed.
+     * `skipped` is true only where the user said that a period before this one was not recorded.
+     */
+    function cycles(list) {
+      var out = [];
+      for (var i = 1; i < list.length; i++) {
+        var len = epoch(list[i].start) - epoch(list[i - 1].start);
+        if (len > 0) out.push({ from: list[i - 1].start, to: list[i].start, len: len, skipped: list[i].gap === true });
+      }
+      return out;
+    }
+    /**
+     * reason: null    = a window can be given
+     *         'none'  = no period recorded
+     *         'few'   = fewer than MIN_CYCLES cycles to go on
+     *         'passed'= the window is already behind us and no new period is recorded
+     * `used` = the latest RECENT cycles the user has not left out. Nothing is left out automatically,
+     * however short or long. The middle value (median) is used because one unusual cycle moves it little.
+     * The window runs from the shortest to the longest of those cycles after the last recorded start,
+     * and never less than PAD days either side of the middle value.
+     */
+    function stats(list, today) {
+      var all = cycles(list), used = all.filter(function (c) { return !c.skipped; }).slice(-RULES.RECENT);
+      var st = { cycles: all, used: used, min: null, max: null, mid: null, window: null, wide: false, reason: null };
+      if (used.length) {
+        var lens = used.map(function (c) { return c.len; }).sort(function (a, b) { return a - b; }), h = lens.length >> 1;
+        st.min = lens[0];
+        st.max = lens[lens.length - 1];
+        st.mid = Math.round(lens.length % 2 ? lens[h] : (lens[h - 1] + lens[h]) / 2);
+      }
+      if (!list.length) st.reason = 'none';
+      else if (used.length < RULES.MIN_CYCLES) st.reason = 'few';
+      else {
+        var from = epoch(list[list.length - 1].start), lo = Math.min(st.min, st.mid - RULES.PAD), hi = Math.max(st.max, st.mid + RULES.PAD);
+        st.window = { from: fromEpoch(from + lo), to: fromEpoch(from + hi) };
+        st.wide = hi - lo + 1 > RULES.DRAW_MAX;
+        if (st.window.to < today) st.reason = 'passed';
+      }
+      return st;
+    }
+    /** Days to mark as "estimated": upcoming days of the window only, never a day inside a recorded period. */
+    function estimateDays(list, st, today) {
+      var out = {};
+      if (!st.window || st.reason || st.wide) return out;
+      for (var e = epoch(st.window.from); e <= epoch(st.window.to); e++) {
+        var d = fromEpoch(e);
+        if (d >= today && !periodOn(list, d)) out[d] = true;
+      }
+      return out;
+    }
+    return { RULES: RULES, epoch: epoch, fromEpoch: fromEpoch, isDate: isDate, last: last, length: length, byStart: byStart, overlap: overlap,
+      clean: clean, periodOn: periodOn, conflicts: conflicts, check: check, migrate: migrate, cycles: cycles, stats: stats, estimateDays: estimateDays };
+  })();
+  // </cycle-core>
+
+  var LANGS = ['ne', 'en']; // To add a language: list it here, add its text to APP and WEB, and add a button in the page header.
+  var S = { lang: /^ne/i.test(navigator.language || '') ? 'ne' : 'en', theme: 'system', profile: freshProfile(), screen: 'goals', from: 'home',
+    logs: {}, periods: [], notice: null, logDate: null, cal: null, daySheet: null, sheetMsg: null,
+    picker: null, pickerFor: 'last', pickerId: null, confirm: null, focusBack: null, saveFailed: false, say: null, voiceMsg: null, remoteOk: false, sayAsk: null };
+
+  // Kept in this browser's local storage only. It is not encrypted, it is not sent anywhere,
+  // and it is lost when browser data is cleared. The page works without it.
+  // Saved shape (v: 3): { v, lang, theme, profile, logs: { 'YYYY-MM-DD': entry }, periods: [{ start, end | null, gap?, answer? }], notice }
+  function loadSaved() {
+    var saved = null;
+    S.profile = freshProfile(); S.logs = {}; S.periods = []; S.notice = null;
+    try { saved = JSON.parse(localStorage.getItem(STORE) || 'null'); } catch (e) { saved = null; }
+    if (!saved || typeof saved !== 'object') return;
+    if (LANGS.indexOf(saved.lang) >= 0) S.lang = saved.lang;
+    S.theme = saved.theme === 'light' || saved.theme === 'dark' ? saved.theme : 'system';
+    var pr = saved.profile;
+    if (pr && typeof pr === 'object' && Array.isArray(pr.goals) && pr.cycle && typeof pr.cycle === 'object' && pr.rem && typeof pr.rem === 'object') {
+      pr.goals = GOALS.filter(function (g) { return pr.goals.indexOf(g) >= 0; });
+      if (!isDate(pr.cycle.last)) pr.cycle.last = null;
+      S.profile = pr;
+    }
+    if (saved.logs && typeof saved.logs === 'object' && !Array.isArray(saved.logs)) S.logs = cleanLogs(saved.logs);
+    var version = Number(saved.v) || 1;
+    if (version >= 3) {
+      S.periods = Core.clean(saved.periods);
+      if (saved.notice === 'migrated') S.notice = 'migrated';
+    } else {
+      // Records made before period episodes existed are converted once. Every day entry is kept.
+      var moved = Core.migrate(S.logs);
+      S.logs = moved.logs;
+      S.periods = Core.clean(moved.periods);
+      if (moved.grouped) S.notice = 'migrated';
+      // The first version kept the "last period" answer apart from the records.
+      if (version === 1 && S.profile.cycle.last) setLastAnswer(S.profile.cycle.last);
+    }
+    Object.keys(S.logs).forEach(function (d) {
+      if (S.logs[d].flow === 'period') S.logs[d].flow = null;
+      delete S.logs[d].fromAnswer;
+      tidy(d);
+    });
+  }
+  loadSaved();
   S.screen = S.profile.done ? 'home' : 'goals';
+  /** Writes everything to this browser's storage. If the browser refuses, the screen says so (see screen()). */
   function save() {
-    try { localStorage.setItem(STORE, JSON.stringify({ lang: S.lang, theme: S.theme, profile: S.profile, logs: S.logs })); } catch (e) { /* ignore */ }
+    try {
+      localStorage.setItem(STORE, JSON.stringify({ v: 3, lang: S.lang, theme: S.theme, profile: S.profile, logs: S.logs, periods: S.periods, notice: S.notice }));
+      S.saveFailed = false;
+    } catch (e) { S.saveFailed = true; }
   }
 
   // ---------- text ----------
@@ -570,6 +1044,7 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--m
     stop: '<rect x="7" y="7" width="10" height="10" rx="1.5"/>',
     moon: '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/>',
     pulse: '<path d="M3 12h4l3-7 4 14 3-7h4"/>',
+    alert: '<path d="M12 4 21 20H3L12 4Z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.2" r="0.7" fill="currentColor"/>',
     sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2"/><path d="M12 19.5v2"/><path d="M2.5 12h2"/><path d="M19.5 12h2"/><path d="M5.3 5.3l1.4 1.4"/><path d="M17.3 17.3l1.4 1.4"/><path d="M5.3 18.7l1.4-1.4"/><path d="M17.3 6.7l1.4-1.4"/>'
   };
   function ic(name, size, width) {
@@ -586,6 +1061,121 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--m
   function tracksPeriods() { var g = S.profile.goals; return g.indexOf('cycle') >= 0 || g.indexOf('irregular') >= 0 || g.indexOf('perimenopause') >= 0; }
   function steps() { return tracksPeriods() ? ['goals', 'cycle', 'reminders', 'privacy'] : ['goals', 'reminders', 'privacy']; }
 
+  // ---------- records ----------
+  // Day entries: one per calendar day in S.logs, so a date can never hold two conflicting entries.
+  // Periods: explicit episodes in S.periods, each with a start date and, once known, an end date.
+  // A day is a period day because it lies inside an episode, never because of the flow noted on it.
+  function isDate(s) { return Core.isDate(s); }
+  function okFlow(f) { return f === null || f === 'none' || f === 'spotting' || f === 'light' || f === 'medium' || f === 'heavy' || f === 'other' || f === 'period'; }
+  /** Copies one stored day entry field by field, keeping only values of the expected kind. */
+  function cleanLog(src) {
+    var l = emptyLog(), word = /^[A-Za-z]{1,40}$/, n = function (v) { return typeof v === 'number' && isFinite(v) && v >= 0 && v <= 1000 ? v : null; };
+    l.flow = okFlow(src.flow) ? src.flow || null : null;
+    Object.keys(src.sym).forEach(function (id) { if (word.test(id)) l.sym[id] = src.sym[id] === 'mild' || src.sym[id] === 'moderate' || src.sym[id] === 'severe' ? src.sym[id] : null; });
+    l.mood = typeof src.mood === 'string' && word.test(src.mood) ? src.mood : null;
+    l.sleepQ = typeof src.sleepQ === 'string' && word.test(src.sleepQ) ? src.sleepQ : null;
+    l.energy = n(src.energy); l.sleepH = n(src.sleepH); l.wakes = n(src.wakes); l.mins = n(src.mins); l.water = n(src.water);
+    l.move = src.move.filter(function (m, i, a) { return typeof m === 'string' && word.test(m) && a.indexOf(m) === i; });
+    l.note = typeof src.note === 'string' ? src.note.slice(0, 500) : '';
+    if (src.fromAnswer === true) l.fromAnswer = true;   // read only while converting records from an earlier version
+    return l;
+  }
+  function cleanLogs(raw) {
+    var out = {};
+    Object.keys(raw).forEach(function (d) { if (isDate(d) && validLog(raw[d])) out[d] = cleanLog(raw[d]); });
+    return out;
+  }
+  function logFor(date, create) {
+    if (!validLog(S.logs[date])) { if (!create) return null; S.logs[date] = emptyLog(); }
+    return S.logs[date];
+  }
+  function tidy(date) { if (S.logs[date] && (!validLog(S.logs[date]) || isEmptyLog(S.logs[date]))) delete S.logs[date]; }
+  /** The day the Log tab is showing. Never a future day. */
+  function logDate() { return S.logDate && isDate(S.logDate) && S.logDate <= today() ? S.logDate : today(); }
+  function curLog(create) { return logFor(logDate(), create); }
+  function hasOther(l) {
+    return Object.keys(l.sym).length > 0 || !!l.mood || l.energy !== null || l.sleepH !== null || !!l.sleepQ || l.wakes !== null || l.move.length > 0 || l.mins !== null || l.water !== null || !!l.note;
+  }
+  function isAmount(f) { return f === 'light' || f === 'medium' || f === 'heavy'; }
+  /** Bleeding noted on a day that is not inside a recorded period. */
+  function hasBleed(l) { return !!l && (l.flow === 'spotting' || l.flow === 'other' || isAmount(l.flow)); }
+  function setFlow(date, flow) { logFor(date, true).flow = flow; tidy(date); }
+  function ym(date) { var p = parts(date); return { y: p.y, m: p.m }; }
+
+  // ---------- period episodes ----------
+  function periodOn(date) { return Core.periodOn(S.periods, date); }
+  function pid(p) { return p.start + '/' + (p.end || ''); }
+  function findPeriod(id) { for (var i = 0; i < S.periods.length; i++) if (pid(S.periods[i]) === id) return S.periods[i]; return null; }
+  /** Bleeding controls are shown to anyone who tracks periods, and for any day that already holds a period or bleeding record. */
+  function showsBleeding(date) {
+    var l = logFor(date, false);
+    return tracksPeriods() || S.profile.goals.indexOf('postmenopause') < 0 || !!periodOn(date) || !!(l && l.flow);
+  }
+  /** An episode changed by hand is no longer just the "last period" answer from onboarding or Settings. */
+  function touch(p, startChanged) {
+    if (!p.answer) return;
+    delete p.answer;
+    if (startChanged) S.profile.cycle.last = null;
+  }
+  /** Each of these returns null when the change was made, or the reason it was refused. Nothing is changed on refusal. */
+  function startPeriod(date) {
+    var err = Core.check(S.periods, null, date, null, today());
+    if (err) return err;
+    S.periods.push({ start: date, end: null });
+    S.periods.sort(Core.byStart);
+    return null;
+  }
+  function setStart(p, start) {
+    var err = Core.check(S.periods, p, start, p.end, today());
+    if (err) return err;
+    if (p.start !== start) { p.start = start; touch(p, true); S.periods.sort(Core.byStart); }
+    return null;
+  }
+  function setEnd(p, end) {
+    var err = Core.check(S.periods, p, p.start, end, today());
+    if (err) return err;
+    if (p.end !== end) { p.end = end; touch(p, false); S.periods.sort(Core.byStart); }
+    return null;
+  }
+  /** Removes an episode and the flow amounts noted on its days. Spotting, symptoms and notes on those days stay. */
+  function removePeriod(p) {
+    var i = S.periods.indexOf(p);
+    if (i < 0) return;
+    for (var e = epoch(p.start); e <= epoch(Core.last(p)); e++) {
+      var d = fromEpoch(e), l = logFor(d, false);
+      if (l && isAmount(l.flow)) { l.flow = null; tidy(d); }
+    }
+    S.periods.splice(i, 1);
+    if (p.answer) S.profile.cycle.last = null;
+  }
+  /** The latest episode that starts on or before this day: the one "Period ended this day" refers to. */
+  function endTarget(date) {
+    var out = null;
+    S.periods.forEach(function (p) { if (p.start <= date) out = p; });
+    return out;
+  }
+  /** The "last period" answer from onboarding or Settings is kept as an episode with that start and no end date. */
+  function setLastAnswer(date) {
+    S.periods = S.periods.filter(function (p) { return !p.answer; });
+    S.profile.cycle.last = date;
+    if (date && !periodOn(date) && !Core.check(S.periods, null, date, null, today())) {
+      S.periods.push({ start: date, end: null, answer: true });
+      S.periods.sort(Core.byStart);
+    }
+  }
+  function spanText(p) {
+    return p.end ? t('cal.spanClosed', { from: mediumDate(p.start), to: mediumDate(p.end) }) : t('cal.spanOpen', { from: mediumDate(p.start) });
+  }
+
+  // ---------- cycle summary and estimate: wording only, the maths is in Core ----------
+  function cycleStats() { return Core.stats(S.periods, today()); }
+  function estimateDays(st) { return Core.estimateDays(S.periods, st, today()); }
+  function estimateText(st) {
+    if (st.reason === 'none') return t('cal.est.none');
+    if (st.reason === 'few') return t('cal.est.few', { need: num(Core.RULES.MIN_CYCLES), have: num(st.used.length) });
+    var vars = { from: mediumDate(st.window.from), to: mediumDate(st.window.to), n: num(st.used.length), min: num(st.min), max: num(st.max) };
+    return t(st.reason === 'passed' ? 'cal.est.passed' : st.wide ? 'cal.est.wide' : st.min === st.max ? 'cal.est.okSame' : 'cal.est.ok', vars);
+  }
   // ---------- shared forms (onboarding and settings) ----------
   function goalPicker() {
     return '<div class="stack">' + GOALS.map(function (g) {
@@ -617,7 +1207,7 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--m
     }).join('') + note(t('reminders.notActiveYet'), 'bell') + '</div>';
   }
   function privacyList() {
-    return [['stored', 'log'], ['where', 'lock'], ['delete', 'trash'], ['notifications', 'bell'], ['notDiagnosis', 'info']].map(function (p) {
+    return [['stored', 'log'], ['where', 'lock'], ['lost', 'alert'], ['proto', 'info'], ['delete', 'trash'], ['notifications', 'bell'], ['listen', 'speaker'], ['adult', 'person'], ['notDiagnosis', 'info']].map(function (p) {
       return '<div class="priv"><span class="dot">' + ic(p[1], 22) + '</span><div><p class="q">' + esc(t('privacy.' + p[0] + '.title')) + '</p><p class="muted">' + esc(t('privacy.' + p[0] + '.body')) + '</p></div></div>';
     }).join('');
   }
@@ -625,7 +1215,7 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--m
   // ---------- screens ----------
   function onboarding() {
     var list = steps(), i = Math.max(0, list.indexOf(S.screen)), c = S.profile.cycle, title, hint = '', body, primary = t('common.continue');
-    if (S.screen === 'goals') { title = t('goals.title'); hint = t('goals.hint'); body = goalPicker(); if (!S.profile.goals.length) primary = t('common.skip'); }
+    if (S.screen === 'goals') { title = t('goals.title'); hint = t('goals.hint'); body = note(t('adult.notice'), 'person') + goalPicker(); if (!S.profile.goals.length) primary = t('common.skip'); }
     else if (S.screen === 'cycle') { title = t('cycleInfo.title'); hint = t('cycleInfo.hint'); body = cycleForm(); if (!c.last && !c.len && !c.per && !c.reg) primary = t('common.skip'); }
     else if (S.screen === 'reminders') { title = t('reminders.title'); hint = t('reminders.hint'); body = reminderForm(); }
     else { title = t('privacy.title'); body = privacyList(); primary = t('privacy.accept'); }
@@ -647,31 +1237,28 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--m
       '<div class="grow"><h2>' + esc(title) + '</h2>' + (sub ? '<p class="lbl">' + esc(sub) + '</p>' : '') + '</div>' + sayBtn() + (right || '') + '</div></div>';
   }
   function home() {
-    var p = S.profile, now = today(), lines = [], hour = new Date().getHours();
+    var p = S.profile, now = today(), lines = [], hour = new Date().getHours(), st = cycleStats();
     var greet = hour >= 4 && hour < 12 ? 'morning' : hour >= 12 && hour < 17 ? 'afternoon' : 'evening';
     if (!p.goals.length) lines.push(t('home.noGoals'));
     if (tracksPeriods()) {
-      if (p.cycle.last) {
-        var day = epoch(now) - epoch(p.cycle.last) + 1;
-        if (day >= 1) { lines.push(t('home.cycleDay', { day: num(day) })); lines.push(t('home.fromYourAnswer', { date: mediumDate(p.cycle.last) })); }
-      } else lines.push(t('home.noLastPeriod'));
-      lines.push(p.goals.indexOf('irregular') >= 0 || p.cycle.reg === 'irregular' ? t('home.irregularNote') : t('home.estimatesLater'));
+      // Home reads the same recorded period days as Calendar and Insights.
+      if (S.periods.length) {
+        var lastStart = S.periods[S.periods.length - 1].start;
+        lines.push(t('home.cycleDay', { day: num(epoch(now) - epoch(lastStart) + 1) }));
+        lines.push(t('cal.fromRecord', { date: mediumDate(lastStart) }));
+      } else lines.push(t('cal.noPeriodYet'));
+      var irregular = p.goals.indexOf('irregular') >= 0 || p.cycle.reg === 'irregular';
+      lines.push(irregular && (st.reason === 'none' || st.reason === 'few') ? t('home.irregularNote') : estimateText(st));
     }
     if (p.goals.indexOf('postmenopause') >= 0) lines.push(t('home.postmenopauseNote'));
     if (p.goals.indexOf('education') >= 0) lines.push(t('home.educationNote'));
     var overview = lines.map(function (line, i) { return '<p' + (i === 0 ? ' class="q"' : '') + '>' + esc(line) + '</p>'; }).join('');
     return header(t('home.greeting.' + greet), longDate(now), '<button type="button" class="icon-btn" aria-label="' + esc(t('home.openSettings')) + '"' + act('openSettings') + '>' + ic('person') + '</button>') +
-      '<div class="scr-body" id="scr-body">' + note(t('home.previewNotice')) + card(t('home.overview'), 'heart', overview, 'rose') +
+      '<div class="scr-body" id="scr-body">' + note(t('home.previewNotice')) + noticeCard() + card(t('home.overview'), 'heart', overview, 'rose') +
       '<button type="button" class="btn"' + act('goLog') + '>' + ic('plus', 22) + esc(t('home.logToday')) + '</button>' +
       todayCard() +
       card(t('home.insightTitle'), 'learn', '<p>' + esc(t('home.tips.' + (epoch(now) % 3))) + '</p><p class="small">' + esc(t('home.draftLabel')) + '</p>', 'sage') +
       '</div>' + tabBar();
-  }
-  function stage(section, count, milestone) {
-    var rows = '';
-    for (var i = 0; i < count; i++) rows += '<div class="row">' + ic(section, 20) + '<p>' + esc(t(section + '.planned.' + i)) + '</p></div>';
-    return header(t(section + '.title')) + '<div class="scr-body" id="scr-body"><p>' + esc(t(section + '.intro')) + '</p><section class="card">' + rows + '</section>' +
-      note(t('common.comingStage', { n: num(milestone) })) + '</div>' + tabBar();
   }
   function learn() {
     var rows = '';
@@ -680,32 +1267,40 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--m
       card(t('learn.topics'), 'learn', rows) + note(t('common.comingStage', { n: num(6) })) + '</div>' + tabBar();
   }
   function settings() {
-    var langs = '<div class="stack" role="radiogroup" aria-label="' + esc(t('settings.language')) + '">' + opt('radio', 'lang', 'ne', S.lang === 'ne', APP.ne.languages.ne) + opt('radio', 'lang', 'en', S.lang === 'en', APP.en.languages.en) + '</div>';
+    // Each language is always written in its own script.
+    var langs = '<div class="stack" role="radiogroup" aria-label="' + esc(t('settings.language')) + '">' + LANGS.map(function (l) { return opt('radio', 'lang', l, S.lang === l, APP[l].languages[l]); }).join('') + '</div>';
     var themes = '<div class="stack" role="radiogroup" aria-label="' + esc(t('settings.appearance')) + '">' + ['system', 'light', 'dark'].map(function (th) { return opt('radio', 'theme', th, S.theme === th, t('settings.theme.' + th)); }).join('') + '</div>';
     return header(t('settings.title'), '', '', true) + '<div class="scr-body" id="scr-body">' +
       card(t('settings.language'), 'globe', langs) + card(t('settings.appearance'), 'sun', themes) + card(t('settings.goals'), 'heart', goalPicker()) +
       (tracksPeriods() ? card(t('settings.cycle'), 'droplet', cycleForm()) : '') + card(t('settings.reminders'), 'bell', reminderForm()) +
-      card(t('settings.privacy'), 'shield', '<p>' + esc(t('settings.privacyBody')) + '</p><p class="muted">' + esc(t('settings.exportLater')) + '</p><button type="button" class="btn danger"' + act('askErase') + '>' + ic('trash', 22) + esc(t('settings.deleteAll')) + '</button>') +
-      card(t('settings.about'), 'info', '<p class="q">' + esc(t('app.name')) + ' · ' + esc(t('settings.version', { version: num('0.1.0') })) + '</p><p class="muted">' + esc(t('settings.prototype')) + '</p>') + '</div>';
+      card(t('settings.privacy'), 'shield', '<p>' + esc(t('settings.privacyBody')) + '</p><p>' + esc(t('privacy.proto.body')) + '</p><p class="muted">' + esc(t('settings.exportLater')) + '</p><button type="button" class="btn danger"' + act('askErase') + '>' + ic('trash', 22) + esc(t('settings.deleteAll')) + '</button>') +
+      card(t('settings.about'), 'info', '<p class="q">' + esc(t('app.name')) + ' · ' + esc(t('settings.version', { version: num('0.2.1') })) + '</p><p class="muted">' + esc(t('settings.prototype')) + '</p><p class="muted">' + esc(t('adult.notice')) + '</p>') + '</div>';
   }
+
   // ---------- listening: reads the screen aloud with the device's own voice ----------
   var synth = 'speechSynthesis' in window ? window.speechSynthesis : null;
   var speechRun = 0;
   if (synth) { try { synth.getVoices(); synth.addEventListener('voiceschanged', function () { synth.getVoices(); }); } catch (e) { /* ignore */ } }
+  /**
+   * A voice marked localService: false works over the internet: the browser sends the words away to be spoken.
+   * Voices on the device are always preferred. An internet voice is used only after the person agrees (see speak()).
+   */
   function voiceFor(lang) {
     var voices = [];
     try { voices = synth.getVoices() || []; } catch (e) { /* ignore */ }
-    var find = function (prefix) {
-      for (var i = 0; i < voices.length; i++) if (String(voices[i].lang || '').toLowerCase().indexOf(prefix) === 0) return voices[i];
+    var find = function (prefix, onDevice) {
+      for (var i = 0; i < voices.length; i++) if (String(voices[i].lang || '').toLowerCase().indexOf(prefix) === 0 && (voices[i].localService !== false) === onDevice) return voices[i];
       return null;
     };
-    if (lang === 'ne') {
-      var nepali = find('ne');
-      if (nepali) return { voice: nepali, substitute: false };
-      var hindi = find('hi');
-      return hindi ? { voice: hindi, substitute: true } : null;
+    var wanted = lang === 'ne' ? ['ne', 'hi'] : ['en'];
+    for (var pass = 0; pass < 2; pass++) {
+      for (var w = 0; w < wanted.length; w++) {
+        var v = find(wanted[w], pass === 0);
+        if (v) return { voice: v, substitute: wanted[w] === 'hi', remote: pass === 1 };
+      }
     }
-    return { voice: find('en'), substitute: false };
+    // No listed voice fits. For English the device's default voice is used; for Nepali there is nothing to read with.
+    return lang === 'ne' ? null : { voice: null, substitute: false, remote: false };
   }
   function stopSpeech() {
     speechRun += 1;
@@ -717,6 +1312,7 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--m
     S.voiceMsg = null;
     var choice = synth ? voiceFor(S.lang) : null;
     if (!choice) { S.voiceMsg = 'voice.none'; return; }
+    if (choice.remote && !S.remoteOk) { S.voiceMsg = 'voice.remote'; S.sayAsk = where; return; }
     if (choice.substitute) S.voiceMsg = 'voice.hindi';
     var run = speechRun;
     var finish = function () { if (run === speechRun) { S.say = null; redraw(); } };
@@ -740,7 +1336,9 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--m
   function appText() {
     var out = [], heads = appEl.querySelectorAll('.scr-head h2, .scr-head .lbl'), body = document.getElementById('scr-body');
     for (var i = 0; i < heads.length; i++) out.push(heads[i].textContent);
-    if (body) out.push(body.innerText);
+    if (body && S.screen === 'calendar') {
+      for (var k = 0; k < body.children.length; k++) out.push(body.children[k].classList.contains('cal') ? calSpoken() : body.children[k].innerText);
+    } else if (body) out.push(body.innerText);
     return out.join('\n');
   }
   function siteText() {
@@ -763,15 +1361,9 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--m
   var LOGNUM = { sleepH: { min: 0, max: 16, step: 1, start: 7 }, wakes: { min: 0, max: 12, step: 1, start: 0 }, mins: { min: 5, max: 300, step: 5, start: 30 }, water: { min: 0, max: 20, step: 1, start: 1 } };
   function emptyLog() { return { flow: null, sym: {}, mood: null, energy: null, sleepH: null, sleepQ: null, wakes: null, move: [], mins: null, water: null, note: '' }; }
   function validLog(l) { return l && typeof l === 'object' && l.sym && typeof l.sym === 'object' && Array.isArray(l.move); }
-  function todayLog(create) {
-    var d = today();
-    if (!validLog(S.logs[d])) { if (!create) return null; S.logs[d] = emptyLog(); }
-    return S.logs[d];
-  }
   function isEmptyLog(l) {
     return !l.flow && !Object.keys(l.sym).length && !l.mood && l.energy === null && l.sleepH === null && !l.sleepQ && l.wakes === null && !l.move.length && l.mins === null && l.water === null && !l.note;
   }
-  function tidyLog() { var d = today(); if (S.logs[d] && (!validLog(S.logs[d]) || isEmptyLog(S.logs[d]))) delete S.logs[d]; }
   function symGroups() {
     var g = S.profile.goals, out = [];
     if (g.indexOf('cycle') >= 0 || g.indexOf('irregular') >= 0) out.push('period');
@@ -788,15 +1380,15 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--m
     }).join('') + '</div>';
   }
   function numStepper(field, label) {
-    var l = todayLog(false), v = l ? l[field] : null, c = LOGNUM[field];
+    var l = curLog(false), v = l ? l[field] : null, c = LOGNUM[field];
     return '<div class="stack"><p class="q">' + esc(label) + '</p><div class="stepper">' +
       '<button type="button" class="icon-btn" aria-label="' + esc(t('common.decrease') + ': ' + label) + '"' + act('ldec', field) + (v === null ? ' disabled' : '') + '>' + ic('minus') + '</button>' +
       '<output aria-live="polite">' + (v === null ? '—' : num(v)) + '</output>' +
       '<button type="button" class="icon-btn" aria-label="' + esc(t('common.increase') + ': ' + label) + '"' + act('linc', field) + (v !== null && v >= c.max ? ' disabled' : '') + '>' + ic('plus') + '</button></div></div>';
   }
-  function summarize(l) {
+  function summarize(l, withoutFlow) {
     var out = [], ids = Object.keys(l.sym);
-    if (l.flow) out.push(t('logx.flow') + ': ' + t('logx.flows.' + l.flow));
+    if (l.flow && !withoutFlow) out.push(t('logx.flow') + ': ' + t('logx.flows.' + l.flow));
     if (ids.length) out.push(ids.slice(0, 3).map(function (id) { return t('logx.sym.' + id); }).join(', ') + (ids.length > 3 ? ' +' + num(ids.length - 3) : ''));
     if (l.mood) out.push(t('logx.moods.' + l.mood));
     if (l.sleepH !== null) out.push(t('logx.sleepShort', { n: num(l.sleepH) }));
@@ -805,15 +1397,37 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--m
     return out;
   }
   function todayCard() {
-    var l = todayLog(false);
+    var l = logFor(today(), false);
     return card(t('home.today'), 'calendar', l ? summarize(l).map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') : '<p class="muted">' + esc(t('home.todayEmpty')) + '</p>');
   }
+  function pmNote() {
+    return '<section class="card sage"><p>' + esc(t('logx.pmBleed')) + '</p><p class="small">' + esc(t('home.draftLabel')) + '</p></section>';
+  }
+  /** Shown once after records from an earlier version were converted into period episodes. */
+  function noticeCard() {
+    if (S.notice !== 'migrated') return '';
+    return '<section class="card sage" role="status"><p>' + esc(t('cal.migrated', { n: num(Core.RULES.JOIN_DAYS) })) + '</p><button type="button" class="btn sec"' + act('dismissNotice') + '>' + esc(t('common.gotIt')) + '</button></section>';
+  }
+
+  // ---------- Log: one entry for any day up to today ----------
   function logScreen() {
-    var l = todayLog(false) || emptyLog(), g = S.profile.goals, body = '<p>' + esc(t('log.intro')) + '</p>';
-    if (tracksPeriods() || g.indexOf('postmenopause') < 0) {
-      body += card(t('logx.flow'), 'droplet', '<div class="chips">' + FLOWS.map(function (f) { return chip('flow', f, l.flow === f, t('logx.flows.' + f)); }).join('') + '</div>');
+    var d = logDate(), isToday = d === today(), l = curLog(false) || emptyLog(), g = S.profile.goals, ep = periodOn(d);
+    var body = '<div class="datebar">' +
+      '<button type="button" class="icon-btn" aria-label="' + esc(t('logx.prevDay')) + '"' + act('logDay', -1) + '>' + ic('left') + '</button>' +
+      '<button type="button" class="field" aria-label="' + esc(t('logx.chooseDay') + ': ' + longDate(d)) + '"' + act('openPickerLog') + '>' + ic('calendar') +
+      '<span>' + esc(mediumDate(d) + (isToday ? ' · ' + t('logx.isToday') : '')) + '</span></button>' +
+      '<button type="button" class="icon-btn" aria-label="' + esc(t('logx.nextDay')) + '"' + act('logDay', 1) + (isToday ? ' disabled' : '') + '>' + ic('right') + '</button></div>' +
+      (isToday ? '' : '<button type="button" class="btn sec"' + act('logToday') + '>' + esc(t('logx.backToday')) + '</button>') +
+      '<p>' + esc(t(isToday ? 'log.intro' : 'logx.introPast')) + '</p>';
+    if (showsBleeding(d)) {
+      // Inside a recorded period the amount can be noted. Outside one, bleeding is recorded as spotting or as "not a period".
+      var flows = ep ? FLOWS.slice() : ['none', 'spotting', 'other'];
+      if (l.flow && flows.indexOf(l.flow) < 0) flows.push(l.flow);
+      body += card(t('logx.flow'), 'droplet', '<p class="small">' + esc(ep ? t('logx.inPeriod', { date: mediumDate(ep.start) }) : t('logx.notInPeriod')) + '</p>' +
+        '<div class="chips">' + flows.map(function (f) { return chip('flow', f, l.flow === f, t('logx.flows.' + f)); }).join('') + '</div>' +
+        '<button type="button" class="btn sec"' + act('logToCal') + '>' + ic('calendar', 22) + esc(t('cal.openDay')) + '</button>');
     }
-    if (g.indexOf('postmenopause') >= 0) body += '<section class="card sage"><p>' + esc(t('logx.pmBleed')) + '</p><p class="small">' + esc(t('home.draftLabel')) + '</p></section>';
+    if (g.indexOf('postmenopause') >= 0) body += pmNote();
 
     var seen = {}, sym = '';
     symGroups().forEach(function (group) {
@@ -823,6 +1437,9 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--m
       sym += '<p class="lbl">' + esc(t('logx.group.' + group)) + '</p><div class="chips">' + ids.map(function (id) { return chip('sym', id, id in l.sym, t('logx.sym.' + id)); }).join('') + '</div>';
     });
     var chosen = Object.keys(l.sym);
+    // A symptom recorded under goals that have since been changed must stay visible and removable.
+    var extra = chosen.filter(function (id) { return !seen[id]; });
+    if (extra.length) sym += '<p class="lbl">' + esc(t('logx.group.extra')) + '</p><div class="chips">' + extra.map(function (id) { return chip('sym', id, true, t('logx.sym.' + id)); }).join('') + '</div>';
     if (chosen.length) {
       sym += '<div class="sev"><p class="q">' + esc(t('logx.howStrong')) + '</p>' + chosen.map(function (id) {
         return '<div class="stack"><p class="small">' + esc(t('logx.sym.' + id)) + '</p>' +
@@ -839,11 +1456,39 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--m
     body += card(t('logx.movement'), 'pulse', '<div class="chips">' + MOVES.map(function (m) { return chip('move', m, l.move.indexOf(m) >= 0, t('logx.moves.' + m)); }).join('') + '</div>' + numStepper('mins', t('logx.mins')));
     body += card(t('logx.water'), 'droplet', numStepper('water', t('logx.waterQ')));
     body += '<div class="stack"><label class="q" for="log-note">' + esc(t('logx.note')) + '</label><textarea id="log-note" class="note-in" maxlength="500">' + esc(l.note) + '</textarea></div>';
-    if (todayLog(false)) body += '<button type="button" class="btn sec"' + act('clearLog') + '>' + ic('trash', 22) + esc(t('logx.clear')) + '</button>';
-    return header(t('log.title'), longDate(today())) + '<div class="scr-body" id="scr-body">' + body + '</div>' + tabBar();
+    if (curLog(false)) body += '<button type="button" class="btn sec"' + act('askDayDelete') + '>' + ic('trash', 22) + esc(t('logx.clearDay')) + '</button>';
+    return header(t('log.title'), longDate(d)) + '<div class="scr-body" id="scr-body">' + body + '</div>' + tabBar();
   }
+
+  // ---------- Cycle history, shown in Calendar and Insights ----------
+  function cycleCard(st) {
+    var list = S.periods, conf = Core.conflicts(list), inner = '';
+    if (!list.length) {
+      inner = '<p class="muted">' + esc(t('cal.est.none')) + '</p>';
+    } else {
+      if (conf.indexOf(true) >= 0) inner += note(t('cal.conflictNote'), 'alert');
+      inner += '<p class="lbl">' + esc(t('cal.starts')) + '</p>' + list.map(function (p, i) { return i; }).slice(-6).reverse().map(function (i) {
+        var p = list[i];
+        return '<button type="button" class="rowbtn" aria-label="' + esc(t('cal.openPeriod') + ': ' + spanText(p)) + '"' + act('openPeriod', p.start) + '>' +
+          '<span class="q">' + esc(mediumDate(p.start)) + (conf[i] ? ' <span class="tg warn">' + esc(t('cal.conflictTag')) + '</span>' : '') + '</span>' +
+          '<span class="small muted">' + esc(p.end ? t('cal.endedRow', { to: mediumDate(p.end), days: days(Core.length(p)) }) : t('cal.noEndRow')) + '</span></button>';
+      }).join('');
+      inner += '<p class="lbl">' + esc(t('cal.cycles')) + '</p>' + (st.cycles.length ? st.cycles.slice(-6).reverse().map(function (c) {
+        return '<div class="hrow"><p><b>' + esc(days(c.len)) + '</b>' + (c.skipped ? ' <span class="tg">' + esc(t('cal.skipped')) + '</span>' : '') + '</p>' +
+          '<p class="small muted">' + esc(t('cal.cycleRow', { from: mediumDate(c.from), to: mediumDate(c.to) })) + '</p></div>';
+      }).join('') : '<p class="muted">' + esc(t('cal.noCycles')) + '</p>');
+      inner += '<p>' + esc(st.used.length >= Core.RULES.MIN_CYCLES
+        ? t('cal.sum', { n: num(st.used.length), min: days(st.min), max: days(st.max), mid: days(st.mid) })
+        : t('cal.sumNeed', { have: num(st.used.length), need: num(Core.RULES.MIN_CYCLES) })) + '</p>';
+      inner += '<p class="small muted">' + esc(t('cal.histNote')) + '</p>';
+    }
+    return card(t('cal.histTitle'), 'insights', inner);
+  }
+  function estimateCard(st) { return card(t('cal.nextTitle'), 'calendar', '<p>' + esc(estimateText(st)) + '</p>'); }
+
   function insightsScreen() {
-    var dates = Object.keys(S.logs).filter(function (d) { return validLog(S.logs[d]); }).sort().reverse(), body = '<p>' + esc(t('insights.intro')) + '</p>';
+    var dates = Object.keys(S.logs).filter(function (d) { return validLog(S.logs[d]); }).sort().reverse(), body = '<p>' + esc(t('insights.intro')) + '</p>' + noticeCard(), st = cycleStats();
+    if (tracksPeriods() || S.periods.length) body += cycleCard(st) + estimateCard(st);
     if (!dates.length) {
       body += '<section class="card"><p class="muted">' + esc(t('ins.empty')) + '</p><button type="button" class="btn"' + act('goLog') + '>' + ic('plus', 22) + esc(t('home.logToday')) + '</button></section>';
     } else {
@@ -855,48 +1500,182 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--m
         return '<div class="barrow"><p class="small"><b>' + esc(t('logx.sym.' + id)) + '</b> · ' + esc(days(counts[id])) + '</p><div class="track"><div class="fill" style="width: ' + Math.round(counts[id] / most * 100) + '%"></div></div></div>';
       }).join('') : '<p class="muted">' + esc(t('ins.noSym')) + '</p>');
       body += card(t('ins.recent'), 'calendar', dates.slice(0, 10).map(function (d) {
-        return '<div><p class="q">' + esc(mediumDate(d)) + '</p><p class="small muted">' + esc(summarize(S.logs[d]).join(' · ')) + '</p></div>';
+        return '<button type="button" class="rowbtn" aria-label="' + esc(t('cal.edit') + ': ' + longDate(d)) + '"' + act('openDay', d) + '><span class="q">' + esc(mediumDate(d)) + '</span><span class="small muted">' + esc(summarize(S.logs[d]).join(' · ')) + '</span></button>';
       }).join(''));
     }
     return header(t('insights.title')) + '<div class="scr-body" id="scr-body">' + body + note(t('ins.more')) + '</div>' + tabBar();
   }
 
+  // ---------- Calendar ----------
+  function calMonth() {
+    if (!S.cal) S.cal = ym(today());
+    return S.cal;
+  }
+  /** Which marks a calendar day carries. One place decides, so the grid, its labels and "Listen" always agree. */
+  function dayMarks(date, est) {
+    var ep = periodOn(date), l = logFor(date, false);
+    return { ep: ep, period: !!ep, bleed: !ep && hasBleed(l), est: !!est[date], log: !!l && (hasOther(l) || l.flow === 'none') };
+  }
+  function calendarScreen() {
+    var cm = calMonth(), now = today(), pn = parts(now), st = cycleStats(), est = estimateDays(st);
+    var first = weekday(iso(cm.y, cm.m, 1)), total = daysIn(cm.y, cm.m), head = '', cells = '';
+    for (var w = 0; w < 7; w++) head += '<span>' + esc(t('date.weekdaysShort.' + w)) + '</span>';
+    for (var b = 0; b < first; b++) cells += '<span></span>';
+    for (var d = 1; d <= total; d++) {
+      var date = iso(cm.y, cm.m, d), m = dayMarks(date, est), marks = [longDate(date)];
+      if (m.period) marks.push(t(m.ep.start !== date ? 'cal.aria.period' : m.ep.end ? 'cal.aria.periodStart' : 'cal.aria.periodOpen'));
+      if (m.bleed) marks.push(t('cal.aria.spotting'));
+      if (m.est) marks.push(t('cal.aria.est'));
+      if (m.log) marks.push(t('cal.aria.log'));
+      if (date === now) marks.push(t('date.today'));
+      cells += '<button type="button" class="cday' + (m.period ? ' per' : '') + (m.bleed ? ' spot' : '') + (m.est ? ' est' : '') + (date === now ? ' today' : '') + (date > now ? ' future' : '') + '"' +
+        ' aria-label="' + esc(marks.join(', ')) + '"' + act('day', date) + '><i>' + num(d) + '</i><b class="dot' + (m.log ? '' : ' off') + '"></b></button>';
+    }
+    var index = cm.y * 12 + cm.m, nowIndex = pn.y * 12 + pn.m;
+    var key = function (cls, label) { return '<span class="k"><i class="s ' + cls + '"></i>' + esc(label) + '</span>'; };
+    var grid = '<section class="card cal"><div class="month">' +
+      '<button type="button" class="icon-btn" aria-label="' + esc(t('date.previousMonth')) + '"' + act('calMove', -1) + (index > nowIndex - 120 ? '' : ' disabled') + '>' + ic('left') + '</button>' +
+      '<b aria-live="polite">' + esc(t('date.monthYear', { month: t('date.months.' + cm.m), year: num(cm.y) })) + '</b>' +
+      '<button type="button" class="icon-btn" aria-label="' + esc(t('date.nextMonth')) + '"' + act('calMove', 1) + (index < nowIndex + 12 ? '' : ' disabled') + '>' + ic('right') + '</button></div>' +
+      '<div class="week" aria-hidden="true">' + head + '</div><div class="week" id="cal-grid">' + cells + '</div>' +
+      (index === nowIndex ? '' : '<button type="button" class="btn sec"' + act('calToday') + '>' + esc(t('cal.goToday')) + '</button>') +
+      '<div class="legend">' + key('per', t('cal.legend.period')) + key('spot', t('cal.legend.spotting')) + key('est', t('cal.legend.est')) + key('logdot', t('cal.legend.log')) + key('tod', t('cal.legend.today')) + '</div></section>';
+    var body = '<p>' + esc(t('cal.intro')) + '</p>' + noticeCard() + grid;
+    if (tracksPeriods() || S.periods.length) body += estimateCard(st) + cycleCard(st);
+    if (S.profile.goals.indexOf('postmenopause') >= 0) body += pmNote();
+    return header(t('calendar.title')) + '<div class="scr-body" id="scr-body">' + body + '</div>' + tabBar();
+  }
+  /** What "Listen" reads in place of the grid of day numbers: the month, then which days carry each mark. */
+  function calSpoken() {
+    var cm = calMonth(), est = estimateDays(cycleStats()), sets = { period: [], spotting: [], est: [], log: [] }, out = [];
+    for (var d = 1; d <= daysIn(cm.y, cm.m); d++) {
+      var m = dayMarks(iso(cm.y, cm.m, d), est);
+      if (m.period) sets.period.push(num(d));
+      if (m.bleed) sets.spotting.push(num(d));
+      if (m.est) sets.est.push(num(d));
+      if (m.log) sets.log.push(num(d));
+    }
+    out.push(t('date.monthYear', { month: t('date.months.' + cm.m), year: num(cm.y) }) + '.');
+    ['period', 'spotting', 'est', 'log'].forEach(function (k) { if (sets[k].length) out.push(t('cal.legend.' + k) + ': ' + sets[k].join(', ') + '.'); });
+    if (out.length === 1) out.push(t('cal.sayNone'));
+    return out.join('\n');
+  }
+
+  // ---------- the sheet for one day ----------
+  function sheetMsg() {
+    var m = S.sheetMsg, text;
+    if (!m) return '';
+    if (m.kind === 'err') text = m.code === 'overlap' ? t('cal.err.overlap', { span: spanText(m.other) }) : t('cal.err.' + m.code);
+    else if (m.kind === 'saved') text = t('cal.saved', { from: mediumDate(m.from), to: mediumDate(m.to), days: days(m.days) });
+    else if (m.kind === 'startSaved') text = t('cal.startSaved', { date: mediumDate(m.date) });
+    else text = t('cal.' + m.kind);
+    var bad = m.kind === 'err' || m.kind === 'noStart';
+    return '<p class="note' + (bad ? ' warn' : '') + '" id="sheet-msg" role="' + (bad ? 'alert' : 'status') + '">' + ic(bad ? 'alert' : 'info', 20) + '<span>' + esc(text) + '</span></p>';
+  }
+  function dateField(which, label, date) {
+    var value = date ? mediumDate(date) : t('cal.noEnd');
+    return '<div class="stack"><p class="small muted">' + esc(label) + '</p><button type="button" class="field" aria-label="' + esc(label + ': ' + value) + '"' + act('openPickerP', which) + '>' +
+      ic('calendar') + '<span class="' + (date ? '' : 'muted') + '">' + esc(value) + '</span></button></div>';
+  }
+  /** A day inside a recorded period: what is recorded, the flow that day, and the controls to correct or delete the period. */
+  function periodBlock(ep, d, l, future) {
+    var n = epoch(d) - epoch(ep.start) + 1, i = S.periods.indexOf(ep), flow = l ? l.flow : null;
+    return '<div class="stack"><p class="lbl">' + esc(t('cal.bleeding')) + '</p>' +
+      '<p class="q">' + esc(n === 1 ? t('cal.firstDay') : t('cal.dayOf', { n: num(n), date: mediumDate(ep.start) })) + '</p>' +
+      '<p class="small muted">' + esc(ep.end ? t('cal.span', { from: mediumDate(ep.start), to: mediumDate(ep.end), days: days(Core.length(ep)) }) : t('cal.open')) + '</p>' +
+      (Core.conflicts(S.periods)[i] ? note(t('cal.conflictNote'), 'alert') : '') +
+      (future ? '' : '<p class="small muted">' + esc(t('cal.flowQ')) + '</p>' + seg('dflow', ['light', 'medium', 'heavy'], flow, function (v) { return t('logx.flows.' + v); })) +
+      (flow && (future || !isAmount(flow)) ? '<p class="small">' + esc(t('logx.flow') + ': ' + t('logx.flows.' + flow)) + '</p>' : '') +
+      '<div class="two">' + dateField('start', t('cal.startField'), ep.start) + dateField('end', t('cal.endField'), ep.end) + '</div>' +
+      (i > 0 ? opt('checkbox', 'pGap', 'x', ep.gap === true, t('cal.gapOpt.title'), t('cal.gapOpt.desc')) : '') +
+      '<button type="button" class="btn sec"' + act('askPeriodDelete') + '>' + ic('trash', 22) + esc(t('cal.delPeriod')) + '</button></div>';
+  }
+  /** A day outside any recorded period: start or end a period here, or record bleeding that is not a period. */
+  function bleedBlock(l) {
+    var flow = l ? l.flow : null, kinds = ['spotting', 'other', 'none'];
+    if (isAmount(flow)) kinds.push(flow);   // an amount noted on a day that is no longer inside a period
+    return '<div class="stack"><p class="lbl">' + esc(t('cal.bleeding')) + '</p>' +
+      '<button type="button" class="btn"' + act('dStart') + '>' + ic('droplet', 22) + esc(t('cal.started')) + '</button>' +
+      '<button type="button" class="btn sec"' + act('dEnd') + '>' + esc(t('cal.ended')) + '</button>' +
+      '<p class="small muted">' + esc(t('cal.otherQ')) + '</p>' +
+      '<div class="chips">' + kinds.map(function (k) { return chip('dOther', k, flow === k, t('logx.flows.' + k)); }).join('') + '</div></div>';
+  }
+  function daySheet() {
+    var d = S.daySheet, l = logFor(d, false), ep = periodOn(d), future = d > today(), inner = '';
+    if (future && !ep && !l) {
+      inner += '<p>' + esc(t('cal.future')) + '</p>' + (estimateDays(cycleStats())[d] ? note(t('cal.estDay')) : '');
+    } else {
+      // A record dated in the future can exist after the device's date or time zone changed. It can be corrected or deleted, not added to.
+      if (future) inner += note(t('cal.futureEntry'), 'alert');
+      if (ep) inner += periodBlock(ep, d, l, future);
+      else if (!future && showsBleeding(d)) inner += bleedBlock(l);
+      inner += sheetMsg();
+      if (S.profile.goals.indexOf('postmenopause') >= 0) inner += pmNote();
+      inner += '<div class="stack"><p class="lbl">' + esc(t('cal.dayLog')) + '</p>' +
+        (l && hasOther(l) ? summarize(l, true).map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') : '<p class="muted">' + esc(t('cal.nothing')) + '</p>') +
+        (future ? '' : '<button type="button" class="btn sec"' + act('dEdit') + '>' + ic('log', 22) + esc(t('cal.edit')) + '</button>') +
+        (l ? '<button type="button" class="btn sec"' + act('askDayDelete') + '>' + ic('trash', 22) + esc(t('cal.del')) + '</button>' : '') + '</div>';
+    }
+    return '<div class="sheet-bg"><div class="sheet" role="dialog" aria-modal="true" aria-label="' + esc(longDate(d)) + '"><h4>' + esc(longDate(d)) + '</h4>' + inner +
+      '<button type="button" class="btn sec"' + act('closeDay') + '>' + esc(t('cal.close')) + '</button></div></div>';
+  }
+
+  /** Date picker: the "last period" answer, the day shown in Log, or the start or end date of a period. */
   function picker() {
-    var pk = S.picker, now = today(), min = fromEpoch(epoch(now) - 732), c = S.profile.cycle;
+    var pk = S.picker, now = today(), mode = S.pickerFor, ep = mode === 'pStart' || mode === 'pEnd' ? findPeriod(S.pickerId) : null;
+    var chosen = mode === 'log' ? logDate() : mode === 'pStart' ? (ep ? ep.start : null) : mode === 'pEnd' ? (ep ? ep.end : null) : S.profile.cycle.last;
+    var title = mode === 'pStart' ? t('cal.startField') : mode === 'pEnd' ? t('cal.endField') : t('date.chooseDate');
+    var min = fromEpoch(epoch(now) - (mode === 'last' ? 732 : 3660));
     var first = weekday(iso(pk.y, pk.m, 1)), total = daysIn(pk.y, pk.m), cells = '', head = '';
     for (var w = 0; w < 7; w++) head += '<span>' + esc(t('date.weekdaysShort.' + w)) + '</span>';
     for (var b = 0; b < first; b++) cells += '<span></span>';
     for (var d = 1; d <= total; d++) {
       var date = iso(pk.y, pk.m, d), off = date < min || date > now;
-      cells += '<button type="button" class="day' + (date === now ? ' today' : '') + (date === c.last ? ' sel' : '') + '" aria-label="' + esc(longDate(date) + (date === now ? ', ' + t('date.today') : '')) + '"' +
-        (date === c.last ? ' aria-pressed="true"' : '') + act('pick', date) + (off ? ' disabled' : '') + '><i>' + num(d) + '</i></button>';
+      cells += '<button type="button" class="day' + (date === now ? ' today' : '') + (date === chosen ? ' sel' : '') + '" aria-label="' + esc(longDate(date) + (date === now ? ', ' + t('date.today') : '')) + '"' +
+        (date === chosen ? ' aria-pressed="true"' : '') + act('pick', date) + (off ? ' disabled' : '') + '><i>' + num(d) + '</i></button>';
     }
     var canBack = pk.y * 12 + pk.m > parts(min).y * 12 + parts(min).m, canNext = pk.y * 12 + pk.m < parts(now).y * 12 + parts(now).m;
-    return '<div class="sheet-bg"><div class="sheet" role="dialog" aria-modal="true" aria-label="' + esc(t('date.chooseDate')) + '"><h4>' + esc(t('date.chooseDate')) + '</h4>' +
+    var canClear = chosen && (mode === 'last' || mode === 'pEnd');
+    return '<div class="sheet-bg"><div class="sheet" role="dialog" aria-modal="true" aria-label="' + esc(title) + '"><h4>' + esc(title) + '</h4>' +
       '<div class="month"><button type="button" class="icon-btn" aria-label="' + esc(t('date.previousMonth')) + '"' + act('month', -1) + (canBack ? '' : ' disabled') + '>' + ic('left') + '</button>' +
       '<b aria-live="polite">' + esc(t('date.monthYear', { month: t('date.months.' + pk.m), year: num(pk.y) })) + '</b>' +
       '<button type="button" class="icon-btn" aria-label="' + esc(t('date.nextMonth')) + '"' + act('month', 1) + (canNext ? '' : ' disabled') + '>' + ic('right') + '</button></div>' +
       '<div class="week" aria-hidden="true">' + head + '</div><div class="week">' + cells + '</div>' +
-      '<div class="stack" style="margin-top: 8px">' + (c.last ? '<button type="button" class="btn sec" style="border-color: transparent"' + act('clearDate') + '>' + esc(t('common.clear')) + '</button>' : '') +
+      '<div class="stack" style="margin-top: 8px">' + (canClear ? '<button type="button" class="btn sec" style="border-color: transparent"' + act('clearDate') + '>' + esc(t('common.clear')) + '</button>' : '') +
       '<button type="button" class="btn sec"' + act('closePicker') + '>' + esc(t('common.cancel')) + '</button></div></div></div>';
   }
-  function confirmErase() {
-    return '<div class="sheet-bg"><div class="sheet" role="alertdialog" aria-modal="true" aria-label="' + esc(t('settings.deleteConfirmTitle')) + '"><h4>' + esc(t('settings.deleteConfirmTitle')) + '</h4>' +
-      '<p>' + esc(t('settings.deleteConfirmBody')) + '</p><div class="stack" style="margin-top: 8px"><button type="button" class="btn danger"' + act('erase') + '>' + esc(t('settings.deleteConfirmAction')) + '</button>' +
+  /** Asks before anything is removed, and before an end date that looks like a slip of the finger is saved. */
+  function confirmSheet() {
+    var c = S.confirm, p = c.id ? findPeriod(c.id) : null, title, text, yes = t('settings.deleteConfirmAction'), action, cls = 'btn danger';
+    if (c.kind === 'day') { title = t('cal.delTitle'); text = t('cal.delBody', { date: longDate(c.date) }); action = 'deleteDay'; }
+    else if (c.kind === 'period' && p) {
+      title = t('cal.delPeriodTitle'); action = 'deletePeriod';
+      text = p.end ? t('cal.delPeriodBody', { from: mediumDate(p.start), to: mediumDate(p.end) }) : t('cal.delPeriodBodyOpen', { from: mediumDate(p.start) });
+    } else if (c.kind === 'end' && p) {
+      var vars = { from: mediumDate(p.start), to: mediumDate(c.end), old: p.end ? mediumDate(p.end) : '', days: days(epoch(c.end) - epoch(p.start) + 1) };
+      title = t(c.ask === 'move' ? 'cal.confirm.endTitle' : 'cal.confirm.longTitle');
+      text = t(c.ask === 'move' ? 'cal.confirm.endBody' : 'cal.confirm.longBody', vars);
+      yes = t('cal.confirm.yes'); action = 'confirmEnd'; cls = 'btn';
+    } else { title = t('settings.deleteConfirmTitle'); text = t('settings.deleteConfirmBody'); action = 'erase'; }
+    return '<div class="sheet-bg"><div class="sheet" role="alertdialog" aria-modal="true" aria-label="' + esc(title) + '"><h4>' + esc(title) + '</h4>' +
+      '<p>' + esc(text) + '</p><div class="stack" style="margin-top: 8px"><button type="button" class="' + cls + '"' + act(action) + '>' + esc(yes) + '</button>' +
       '<button type="button" class="btn sec"' + act('cancelErase') + '>' + esc(t('common.cancel')) + '</button></div></div></div>';
   }
   function screen() {
     var html;
     switch (S.screen) {
       case 'home': html = home(); break;
-      case 'calendar': html = stage('calendar', 4, 2); break;
+      case 'calendar': html = calendarScreen(); break;
       case 'log': html = logScreen(); break;
       case 'insights': html = insightsScreen(); break;
       case 'learn': html = learn(); break;
       case 'prefs': html = settings(); break;
       default: html = onboarding();
     }
-    return html + (S.picker ? picker() : '') + (S.confirm ? confirmErase() : '');
+    // Storage can be full, switched off or blocked. Say so instead of losing the change quietly.
+    if (S.saveFailed) html = html.replace('id="scr-body">', 'id="scr-body"><p class="note warn" id="save-warn" role="alert">' + ic('alert', 20) + '<span>' + esc(t('errors.saveFailed')) + '</span></p>');
+    // The last sheet in this list is the one on top.
+    return html + (S.daySheet ? daySheet() : '') + (S.picker ? picker() : '') + (S.confirm ? confirmSheet() : '');
   }
 
   // ---------- drawing ----------
@@ -914,6 +1693,15 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--m
     var next = document.getElementById('scr-body');
     if (next) next.scrollTop = keep;
     if (focused) { var el = document.getElementById(focused); if (el) el.focus({ preventScroll: true }); }
+    // When a sheet is open, keyboard and screen-reader focus belongs inside it.
+    var sheets = appEl.querySelectorAll('.sheet'), top = sheets.length ? sheets[sheets.length - 1] : null;
+    if (top) { if (!top.contains(document.activeElement)) { top.setAttribute('tabindex', '-1'); top.focus({ preventScroll: true }); } }
+    else if (S.focusBack) {
+      // The sheet has closed: put focus back on the control that opened it.
+      var opener = document.getElementById(S.focusBack);
+      S.focusBack = null;
+      if (opener) opener.focus({ preventScroll: true });
+    }
   }
   function renderSite() {
     document.documentElement.lang = S.lang;
@@ -921,9 +1709,11 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--m
     else document.documentElement.setAttribute('data-user-theme', S.theme);
     var nodes = document.querySelectorAll('[data-i18n]');
     for (var i = 0; i < nodes.length; i++) nodes[i].textContent = t(nodes[i].getAttribute('data-i18n'));
+    var labelled = document.querySelectorAll('[data-i18n-label]');
+    for (var a = 0; a < labelled.length; a++) labelled[a].setAttribute('aria-label', t(labelled[a].getAttribute('data-i18n-label')));
     var nums = document.querySelectorAll('[data-num]');
     for (var j = 0; j < nums.length; j++) nums[j].textContent = num(nums[j].getAttribute('data-num'));
-    ['ne', 'en'].forEach(function (l) { document.getElementById('lang-' + l).setAttribute('aria-pressed', String(S.lang === l)); });
+    LANGS.forEach(function (l) { document.getElementById('lang-' + l).setAttribute('aria-pressed', String(S.lang === l)); });
     var bullet = '<svg class="ic" width="16" height="16" viewBox="0 0 24 24" stroke-width="2.6" aria-hidden="true"><path d="M5 12h14"/></svg>';
     var list = function (id, items) { document.getElementById(id).innerHTML = items.map(function (x) { return '<li>' + bullet + '<span>' + esc(x) + '</span></li>'; }).join(''); };
     list('list-ready', WEB[S.lang].site.status.readyItems);
@@ -935,10 +1725,21 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--m
     var msg = document.getElementById('voice-msg');
     msg.hidden = !S.voiceMsg;
     msg.textContent = S.voiceMsg ? t(S.voiceMsg) : '';
+    if (S.voiceMsg === 'voice.remote') {
+      var allow = document.createElement('button');
+      allow.type = 'button'; allow.id = 'voice-allow'; allow.className = 'btn sec'; allow.textContent = t('voice.allow');
+      msg.appendChild(allow);
+    }
   }
-  function redraw() { renderSite(); render(); save(); }
+  function redraw() { save(); renderSite(); render(); }
 
   // ---------- actions ----------
+  /** Saves an end date and reports what happened in the day sheet. Nothing is changed if the dates are refused. */
+  function applyEnd(p, end) {
+    var err = setEnd(p, end);
+    if (err) { S.sheetMsg = { kind: 'err', code: err.code, other: err.other }; return; }
+    S.sheetMsg = { kind: 'saved', from: p.start, to: p.end, days: Core.length(p) };
+  }
   var actions = {
     goal: function (g) { var a = S.profile.goals, i = a.indexOf(g); if (i >= 0) a.splice(i, 1); else a.push(g); S.profile.goals = GOALS.filter(function (x) { return a.indexOf(x) >= 0; }); },
     reg: function (r) { S.profile.cycle.reg = S.profile.cycle.reg === r ? null : r; },
@@ -946,48 +1747,164 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--m
     dec: function (f) { var v = S.profile.cycle[f], r = RANGE[f]; S.profile.cycle[f] = v === null ? r.sug : Math.max(r.min, v - 1); },
     unsure: function (f) { S.profile.cycle[f] = S.profile.cycle[f] === null ? RANGE[f].sug : null; },
     rem: function (k) { S.profile.rem[k] = !S.profile.rem[k]; },
-    openPicker: function () { var p = parts(S.profile.cycle.last || today()); S.picker = { y: p.y, m: p.m }; },
+
+    // Date picker. 'last' = the "last period" answer, 'log' = the day shown in Log, 'pStart' / 'pEnd' = a period's dates.
+    openPicker: function () { S.pickerFor = 'last'; S.picker = ym(S.profile.cycle.last || today()); },
+    openPickerLog: function () { S.pickerFor = 'log'; S.picker = ym(logDate()); },
+    openPickerP: function (which) {
+      var p = periodOn(S.daySheet);
+      if (!p) return;
+      S.pickerFor = which === 'start' ? 'pStart' : 'pEnd';
+      S.pickerId = pid(p);
+      var shown = which === 'start' ? p.start : p.end || (S.daySheet <= today() ? S.daySheet : today());
+      S.picker = ym(shown > today() ? today() : shown);
+    },
     closePicker: function () { S.picker = null; },
     month: function (delta) { var n = S.picker.y * 12 + (S.picker.m - 1) + Number(delta); S.picker = { y: Math.floor(n / 12), m: (n % 12) + 1 }; },
-    pick: function (date) { S.profile.cycle.last = date; S.picker = null; },
-    clearDate: function () { S.profile.cycle.last = null; S.picker = null; },
+    pick: function (date) {
+      var mode = S.pickerFor, p = mode === 'pStart' || mode === 'pEnd' ? findPeriod(S.pickerId) : null;
+      S.picker = null;
+      if (mode === 'log') { S.logDate = date; return; }
+      if (mode === 'last') { setLastAnswer(date); return; }
+      if (!p) return;
+      if (mode === 'pStart') {
+        var err = setStart(p, date);
+        if (err) { S.sheetMsg = { kind: 'err', code: err.code, other: err.other }; return; }
+        S.sheetMsg = p.end ? { kind: 'saved', from: p.start, to: p.end, days: Core.length(p) } : { kind: 'startSaved', date: p.start };
+      } else if (date >= p.start && epoch(date) - epoch(p.start) + 1 > Core.RULES.LONG_PERIOD) {
+        S.confirm = { kind: 'end', id: pid(p), end: date, ask: 'long' };
+        return;
+      } else applyEnd(p, date);
+      // Keep the sheet on this period, and the month behind it on the same dates.
+      S.daySheet = p.start; S.cal = ym(p.start);
+    },
+    clearDate: function () {
+      var p = S.pickerFor === 'pEnd' ? findPeriod(S.pickerId) : null;
+      S.picker = null;
+      if (S.pickerFor === 'last') { setLastAnswer(null); return; }
+      if (!p) return;
+      p.end = null; touch(p, false); S.periods.sort(Core.byStart);
+      S.sheetMsg = { kind: 'endCleared' };
+      S.daySheet = p.start; S.cal = ym(p.start);
+    },
+
     next: function () {
       var list = steps(), i = list.indexOf(S.screen);
       if (i < list.length - 1) S.screen = list[i + 1]; else { S.profile.done = true; S.screen = 'home'; }
     },
     back: function () { var list = steps(), i = list.indexOf(S.screen); if (i > 0) S.screen = list[i - 1]; },
-    flow: function (v) { var l = todayLog(true); l.flow = l.flow === v ? null : v; tidyLog(); },
-    sym: function (id) { var l = todayLog(true); if (id in l.sym) delete l.sym[id]; else l.sym[id] = null; tidyLog(); },
-    sev: function (arg) { var p = arg.split('_'), l = todayLog(true); if (p[0] in l.sym) l.sym[p[0]] = l.sym[p[0]] === p[1] ? null : p[1]; tidyLog(); },
-    mood: function (v) { var l = todayLog(true); l.mood = l.mood === v ? null : v; tidyLog(); },
-    energy: function (v) { var l = todayLog(true), n = Number(v); l.energy = l.energy === n ? null : n; tidyLog(); },
-    sleepQ: function (v) { var l = todayLog(true); l.sleepQ = l.sleepQ === v ? null : v; tidyLog(); },
-    move: function (v) { var l = todayLog(true), i = l.move.indexOf(v); if (i >= 0) l.move.splice(i, 1); else l.move.push(v); l.move = MOVES.filter(function (m) { return l.move.indexOf(m) >= 0; }); tidyLog(); },
-    linc: function (f) { var l = todayLog(true), c = LOGNUM[f]; l[f] = l[f] === null ? c.start : Math.min(c.max, l[f] + c.step); },
-    ldec: function (f) { var l = todayLog(true), c = LOGNUM[f]; if (l[f] !== null) l[f] = l[f] <= c.min ? null : l[f] - c.step; tidyLog(); },
-    clearLog: function () { delete S.logs[today()]; },
-    goLog: function () { S.screen = 'log'; },
+
+    // Log tab: every change goes to the entry of the day being shown.
+    flow: function (v) { var l = curLog(false); setFlow(logDate(), l && l.flow === v ? null : v); },
+    sym: function (id) { var l = curLog(true); if (id in l.sym) delete l.sym[id]; else l.sym[id] = null; tidy(logDate()); },
+    sev: function (arg) { var p = arg.split('_'), l = curLog(true); if (p[0] in l.sym) l.sym[p[0]] = l.sym[p[0]] === p[1] ? null : p[1]; tidy(logDate()); },
+    mood: function (v) { var l = curLog(true); l.mood = l.mood === v ? null : v; tidy(logDate()); },
+    energy: function (v) { var l = curLog(true), n = Number(v); l.energy = l.energy === n ? null : n; tidy(logDate()); },
+    sleepQ: function (v) { var l = curLog(true); l.sleepQ = l.sleepQ === v ? null : v; tidy(logDate()); },
+    move: function (v) { var l = curLog(true), i = l.move.indexOf(v); if (i >= 0) l.move.splice(i, 1); else l.move.push(v); l.move = MOVES.filter(function (m) { return l.move.indexOf(m) >= 0; }); tidy(logDate()); },
+    linc: function (f) { var l = curLog(true), c = LOGNUM[f]; l[f] = l[f] === null ? c.start : Math.min(c.max, l[f] + c.step); },
+    ldec: function (f) { var l = curLog(true), c = LOGNUM[f]; if (l[f] !== null) l[f] = l[f] <= c.min ? null : l[f] - c.step; tidy(logDate()); },
+    logDay: function (delta) { var e = epoch(logDate()) + Number(delta); if (e <= epoch(today())) S.logDate = fromEpoch(e); },
+    logToday: function () { S.logDate = null; },
+    goLog: function () { S.logDate = null; S.screen = 'log'; },
+    openDay: function (date) { S.logDate = date; S.screen = 'log'; },
+    logToCal: function () { var d = logDate(); S.screen = 'calendar'; S.cal = ym(d); S.daySheet = d; },
+
+    // Calendar tab and its day sheet.
+    calMove: function (delta) { var c = calMonth(), n = c.y * 12 + (c.m - 1) + Number(delta); S.cal = { y: Math.floor(n / 12), m: (n % 12) + 1 }; },
+    calToday: function () { S.cal = null; },
+    day: function (date) { S.daySheet = date; },
+    closeDay: function () { S.daySheet = null; },
+    openPeriod: function (start) { S.screen = 'calendar'; S.cal = ym(start); S.daySheet = start; },
+    dStart: function () {
+      var err = startPeriod(S.daySheet);
+      S.sheetMsg = err ? { kind: 'err', code: err.code, other: err.other } : { kind: 'startSaved', date: S.daySheet };
+    },
+    dEnd: function () {
+      var d = S.daySheet, p = endTarget(d);
+      if (!p) { S.sheetMsg = { kind: 'noStart' }; return; }
+      // Changing an end date that is already recorded, or saving an unusually long span, is asked about first.
+      if (p.end) S.confirm = { kind: 'end', id: pid(p), end: d, ask: 'move' };
+      else if (epoch(d) - epoch(p.start) + 1 > Core.RULES.LONG_PERIOD) S.confirm = { kind: 'end', id: pid(p), end: d, ask: 'long' };
+      else applyEnd(p, d);
+    },
+    confirmEnd: function () {
+      var c = S.confirm, p = findPeriod(c.id);
+      S.confirm = null;
+      if (!p) return;
+      applyEnd(p, c.end);
+      if (S.daySheet && !periodOn(S.daySheet)) { S.daySheet = p.start; S.cal = ym(p.start); }
+    },
+    dflow: function (v) { var l = logFor(S.daySheet, false); setFlow(S.daySheet, l && l.flow === v ? null : v); },
+    dOther: function (v) { var l = logFor(S.daySheet, false); setFlow(S.daySheet, l && l.flow === v ? null : v); },
+    pGap: function () { var p = periodOn(S.daySheet); if (!p) return; if (p.gap) delete p.gap; else p.gap = true; touch(p, false); },
+    dEdit: function () { S.logDate = S.daySheet; S.daySheet = null; S.screen = 'log'; },
+    dismissNotice: function () { S.notice = null; },
+
+    // Deleting: one day's entry, one period, or everything.
+    askDayDelete: function () { S.confirm = { kind: 'day', date: S.daySheet || logDate() }; },
+    deleteDay: function () { delete S.logs[S.confirm.date]; S.confirm = null; },
+    askPeriodDelete: function () { var p = periodOn(S.daySheet); if (p) S.confirm = { kind: 'period', id: pid(p) }; },
+    deletePeriod: function () { var p = findPeriod(S.confirm.id); S.confirm = null; if (p) removePeriod(p); },
+    askErase: function () { S.confirm = { kind: 'all' }; },
+    cancelErase: function () { S.confirm = null; },
+    erase: function () {
+      S.logs = {}; S.periods = []; S.profile = freshProfile(); S.theme = 'system'; S.notice = null; S.confirm = null;
+      S.logDate = null; S.cal = null; S.daySheet = null; S.picker = null; S.sheetMsg = null; S.screen = 'goals';
+      try { localStorage.removeItem(STORE); } catch (e) { /* ignore */ }
+    },
+
     say: function () { if (S.say === 'app') stopSpeech(); else speak(appText(), 'app'); },
-    tab: function (name) { S.screen = name; },
+    tab: function (name) { if (name === 'log') S.logDate = null; S.screen = name; },
     openSettings: function () { S.from = S.screen; S.screen = 'prefs'; },
     closeSettings: function () { S.screen = S.from || 'home'; },
-    lang: function (l) { S.lang = l; },
-    theme: function (th) { S.theme = th; },
-    askErase: function () { S.confirm = true; },
-    cancelErase: function () { S.confirm = false; },
-    erase: function () { S.logs = {}; S.profile = freshProfile(); S.theme = 'system'; S.confirm = false; S.screen = 'goals'; try { localStorage.removeItem(STORE); } catch (e) { /* ignore */ } }
+    lang: function (l) { if (LANGS.indexOf(l) >= 0) S.lang = l; },
+    theme: function (th) { S.theme = th; }
   };
   appEl.addEventListener('click', function (event) {
     var el = event.target.closest('[data-act]');
     if (!el || el.disabled) return;
     var name = el.getAttribute('data-act'), before = S.screen + S.lang;
+    if (!actions[name]) return;
     if (name !== 'say') S.voiceMsg = null;
+    S.sheetMsg = null;
+    var sheetWasOpen = !!(S.daySheet || S.picker || S.confirm);
     actions[name](el.getAttribute('data-arg'));
+    if (!sheetWasOpen && (S.daySheet || S.picker || S.confirm)) S.focusBack = el.id;
     if (S.screen + S.lang !== before) stopSpeech();
     redraw();
   });
   document.addEventListener('keydown', function (event) {
-    if (event.key === 'Escape' && (S.picker || S.confirm)) { S.picker = null; S.confirm = false; redraw(); }
+    var sheets = appEl.querySelectorAll('.sheet'), top = sheets.length ? sheets[sheets.length - 1] : null;
+    if (event.key === 'Escape') {
+      // Close the topmost sheet only.
+      if (S.confirm) S.confirm = null;
+      else if (S.picker) S.picker = null;
+      else if (S.daySheet) S.daySheet = null;
+      else return;
+      S.sheetMsg = null;
+      redraw();
+      return;
+    }
+    if (event.key === 'Tab' && top) {
+      // Keep Tab inside the open sheet.
+      var items = top.querySelectorAll('button:not([disabled]), textarea, a[href]'), firstItem = items[0], lastItem = items[items.length - 1], at = document.activeElement;
+      if (!items.length) { event.preventDefault(); return; }
+      if (!top.contains(at) || at === top) { event.preventDefault(); (event.shiftKey ? lastItem : firstItem).focus(); }
+      else if (event.shiftKey && at === firstItem) { event.preventDefault(); lastItem.focus(); }
+      else if (!event.shiftKey && at === lastItem) { event.preventDefault(); firstItem.focus(); }
+      return;
+    }
+    // Arrow keys move from day to day in the calendar, and on into the next or previous month.
+    var step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[event.key], cell = document.activeElement;
+    if (!step || top || S.screen !== 'calendar' || !cell || !cell.classList || !cell.classList.contains('cday')) return;
+    event.preventDefault();
+    var target = fromEpoch(epoch(cell.getAttribute('data-arg')) + step), tm = ym(target), nm = ym(today());
+    var away = (tm.y * 12 + tm.m) - (nm.y * 12 + nm.m);
+    if (away < -120 || away > 12) return;
+    if (tm.y !== S.cal.y || tm.m !== S.cal.m) { S.cal = tm; render(); }
+    var nextCell = document.getElementById('a-day-' + target);
+    if (nextCell) nextCell.focus();
   });
   document.querySelector('.lang').addEventListener('click', function (event) {
     var b = event.target.closest('[data-lang]');
@@ -1003,10 +1920,20 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--m
   });
   appEl.addEventListener('input', function (event) {
     if (event.target.id !== 'log-note') return;
-    var l = todayLog(true);
+    var l = curLog(true), failedBefore = S.saveFailed;
     l.note = event.target.value.slice(0, 500);
-    tidyLog();
+    tidy(logDate());
     save();
+    if (failedBefore !== S.saveFailed) render();
+  });
+  // Agreeing to an internet voice lasts until the page is closed or reloaded. It is not saved.
+  document.getElementById('voice-msg').addEventListener('click', function (event) {
+    if (event.target.id !== 'voice-allow') return;
+    S.remoteOk = true;
+    var where = S.sayAsk || 'site';
+    S.sayAsk = null;
+    speak(where === 'app' ? appText() : siteText(), where);
+    redraw();
   });
   document.getElementById('say-site').addEventListener('click', function () {
     if (S.say === 'site') stopSpeech(); else speak(siteText(), 'site');
@@ -1019,6 +1946,20 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--m
     else if (open) appEl.scrollIntoView({ block: 'nearest' });
   }
   window.addEventListener('hashchange', route);
+  // The same site open in another tab or window: take over what was saved there, so that neither overwrites the other.
+  window.addEventListener('storage', function (event) {
+    if (event.key !== null && event.key !== STORE) return;
+    loadSaved();
+    S.confirm = null; S.picker = null; S.sheetMsg = null;
+    var onboardingStep = ['goals', 'cycle', 'reminders', 'privacy'].indexOf(S.screen) >= 0;
+    if (!S.profile.done && !onboardingStep) { S.screen = 'goals'; S.daySheet = null; }
+    if (S.profile.done && onboardingStep) S.screen = 'home';
+    renderSite(); render();
+  });
+  // Coming back to the page after midnight: "today" has moved on.
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden && !(document.activeElement && document.activeElement.id === 'log-note')) { renderSite(); render(); }
+  });
   redraw();
   route();
 })();
