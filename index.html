@@ -253,6 +253,20 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--m
 #voice-msg { flex-wrap: wrap; align-items: center; }
 #voice-msg .btn { width: auto; min-height: 44px; margin-left: auto; }
 @media (max-width: 340px) { .two { grid-template-columns: 1fr; } }
+/* Sprint 2: safety information and follow-up questions */
+.fl-items { margin: 0; padding-left: 22px; list-style: disc; display: flex; flex-direction: column; gap: 6px; }
+.fl-row { padding-top: 12px; border-top: 1px solid var(--line); }
+.fq { padding-top: 12px; border-top: 1px solid var(--line); }
+.fl-result { padding: 12px; border-radius: 12px; background: var(--surface-2); }
+.tg.lv { display: inline-block; white-space: normal; font-size: 13.5px; line-height: 20px; padding: 2px 10px; }
+.tg.lv-review { background: var(--plum-soft); color: var(--on-plum-soft); }
+.tg.lv-urgent { background: var(--rose-soft); color: var(--on-rose-soft); }
+.card.follow { border: 2px dashed var(--line-strong); }
+.demo-tag { display: flex; gap: 6px; align-items: flex-start; font-weight: 600; }
+[data-private][hidden] { display: none; }
+.src { overflow-wrap: anywhere; }
+.srclink { display: flex; align-items: center; min-height: 44px; font-size: 14.5px; line-height: 21px; }
+.code { font-size: 12.5px; font-weight: 600; padding: 1px 6px; border: 1px solid var(--line-strong); border-radius: 6px; white-space: nowrap; }
 .site-link { display: none; }
 
 @media (max-width: 900px) {
@@ -284,7 +298,7 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--m
       <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="20" cy="22" r="13" fill="none" stroke="currentColor" stroke-width="5" style="color: var(--plum)"/><circle cx="33" cy="31" r="9" style="fill: var(--rose); stroke: var(--bg); stroke-width: 2"/></svg>
       <span data-i18n="app.name">Saathi Health</span>
     </a>
-    <span class="badge" data-i18n="site.badge">Prototype v0.2</span>
+    <span class="badge" data-i18n="site.badge">Prototype v0.3</span>
     <nav class="nav" aria-label="Sections" data-i18n-label="site.aria.sections">
       <a href="#features" data-i18n="site.nav.features">What it covers</a>
       <a href="#how" data-i18n="site.nav.how">How it works</a>
@@ -543,7 +557,7 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--m
   var SPRINT = {
     en: {
       site: {
-        badge: 'Prototype v0.2',
+        badge: 'Prototype v0.3',
         aria: { sections: 'Sections', app: 'Saathi Health app preview' },
         hero: { value: 'A companion for periods, perimenopause and menopause, in Nepali and English.' },
         trust: { t1: { t: 'Stays in this browser', d: 'No account, no ads, no tracking. Entries are kept in this browser only and are not sent anywhere. They are not encrypted, so please use made-up information.' } },
@@ -576,7 +590,7 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--m
       },
       errors: { saveFailed: 'This browser did not save your last change. Its storage may be full, switched off, or blocked in a private window. What you see now will be gone when this page is closed.' },
       common: { gotIt: 'Got it' },
-      voice: { remote: 'The only voice this browser has for this language works over the internet: the words being read are sent to the browser maker\'s speech service. Nothing is sent unless you choose to go on.', allow: 'Read aloud anyway' },
+      voice: { remote: 'The only voice this browser has for this language works over the internet: the words being read are sent to the browser maker\'s speech service. Nothing is sent unless you choose to go on.', allow: 'Read aloud anyway', wait: 'The voices on this device are still getting ready. Tap Listen once more.' },
       home: { postmenopauseNote: 'Use the Log tab to note symptoms, sleep and movement for any day.' },
       logx: {
         flows: { other: 'Bleeding that is not a period' },
@@ -780,6 +794,356 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--m
     return merge;
   })(WEB.en, SPRINT.en)(WEB.ne, SPRINT.ne);
 
+  // ---------- Sprint 2: safety information and draft follow-up questions ----------
+  // DRAFT WORDING. The English text needs review by a qualified clinician. The Nepali text was written by hand
+  // for this prototype (not by automatic translation) and needs review by a qualified Nepali-speaking clinician.
+  // Numbers such as {{months}} or {{longDays}} are filled in from Safety.PARAMS, so wording and rules cannot drift apart.
+  var S2 = {
+    en: {
+      logx: { sym: { pmBleeding: 'Bleeding or spotting after menopause', pelvicPain: 'Pelvic pain (below the navel)' } },
+      privacy: { followup: { title: 'Follow-up answers', body: 'If you answer follow-up questions in the demonstration, your answers are kept with your other entries in this browser. They are not sent anywhere. They are removed when you remove the record they belong to, when you switch the demonstration off, and when you delete all your data.' } },
+      settings: {
+        safety: 'Safety guidance (prototype)',
+        safetyBody: 'General information on when to see a health worker is always available. The follow-up questions and draft safety messages are a demonstration: no clinician has reviewed them, and they stay off unless you switch them on.'
+      },
+      care: {
+        title: 'When to Seek Care', sub: 'General information', open: 'When to Seek Care', read: 'Read this information',
+        homeBody: 'General information about bleeding, pain and changes in your periods.',
+        proto: 'Prototype. This page is draft information taken from public health sources. No clinician has reviewed it yet, and it is not a complete list of symptoms.',
+        cannot: {
+          title: 'The app cannot rule out an emergency',
+          body: 'Saathi Health cannot examine you and cannot tell how serious something is. If you feel very unwell or are worried, do not wait for the app: go to the nearest health facility or hospital emergency department. An ambulance can be called on {{amb}} in places where the service runs.'
+        },
+        sec: {
+          bleed: { title: 'Unusual bleeding', items: [
+            'Heavy periods are common and can be normal for you.',
+            'Signs that bleeding is heavy include changing a pad or tampon every 1 to 2 hours, passing clots larger than about 2.5 cm, bleeding through to clothes or bedding, or a period lasting more than {{longDays}} days.',
+            'Talk to a health worker if heavy periods are affecting your life, have gone on for some time, or come with severe pain.',
+            'Bleeding between periods or after sex should also be mentioned to a health worker.'] },
+          change: { title: 'Changes in your periods', items: [
+            'A late or missed period can have many causes, such as stress, a change in weight, a lot of exercise, some kinds of contraception, pregnancy, breastfeeding or the years before menopause. The app cannot tell you the reason.',
+            'Talk to a health worker if you have missed {{row}} periods in a row, or if your periods have become irregular or your usual pattern has changed.',
+            'Mention it too if a period lasts longer than {{longDays}} days, or if the change comes with other changes such as weight gain or loss, tiredness, more hair on the face, or dry or oily skin.',
+            'Irregular periods are not usually a sign of a problem.'] },
+          peri: { title: 'The years around menopause (perimenopause)', items: [
+            'A change in your periods is usually one of the first signs: they may come more or less often, and the bleeding may be heavier or lighter.',
+            'Talk to a health worker if you think you have symptoms and want to know your options, or if you notice a fast or pounding heartbeat.',
+            'Very heavy bleeding, bleeding that goes on for a long time, or heavy bleeding after a long gap should be checked.',
+            'The app cannot tell you whether you are in perimenopause or have reached menopause.'] },
+          pmb: { title: 'Bleeding after menopause', items: [
+            'Bleeding after menopause means bleeding {{months}} months or more after your last period.',
+            'It is not usually serious, but it should be checked by a health worker because it can be a sign of cancer.',
+            'Have it checked even if it happened only once or was only a small amount.'] },
+          urgent: { title: 'Symptoms that may need urgent assessment', items: [
+            'Go to the nearest emergency department if pain in your pelvis or lower tummy is severe, is getting worse, or hurts when you move or touch the area.',
+            'Go there too if, with such pain, you feel faint or dizzy or pass out, have pain at the tip of your shoulder, find it hard to breathe, are bleeding heavily, or suddenly feel confused.',
+            'See a health worker the same day if you have such pain together with a fever or shivering, vomiting, pain or difficulty passing urine or stool, blood in urine or stool, unusual discharge or bleeding, or if you are or might be pregnant.',
+            'Seek help the same day if period pain is severe or worse than usual and pain relief has not helped.'] }
+        },
+        notAll: 'These are examples, not a complete list. The sources were written for the United Kingdom, the United States and Australia. How and where to get care in Nepal still has to be checked by a clinician who works here.',
+        msgs: { title: 'How safety messages will work', items: [
+          'Safety messages are shown inside the app, beside the record they belong to. They stay switched off for visitors until a clinician has approved the rules behind them.',
+          'Reminders are optional and stay off unless you turn them on. This website does not send any.',
+          'Guidance that may be urgent is always shown inside the app. It will never depend on a phone notification alone, and this prototype sends no automatic alerts.',
+          'By default, a notification on the lock screen would not mention periods, bleeding or any other health detail.'] },
+        demo: {
+          title: 'Draft follow-up questions (demonstration)',
+          body: 'This prototype contains {{n}} draft safety rules. When certain things are recorded, they offer a few optional questions and then show draft guidance. No clinician has reviewed them, so they are switched off. You can switch the demonstration on to see how they would work. Please use made-up information only.',
+          sw: { title: 'Show the demonstration', desc: 'Draft rules, not reviewed by a clinician' },
+          onNote: 'The demonstration is on. To see the questions, open the Log tab and record heavy flow, a severe pain, a missed period or bleeding after menopause.'
+        },
+        rules: { title: 'The draft rules', status: 'Draft · not reviewed by a clinician · version {{v}}', starts: 'Starts as: {{level}}' },
+        src: { title: 'Sources', label: 'Sources: ', intro: 'The information on this page and the draft rules are based on these sources, which were opened on {{date}}. Their titles are shown in English.', reviewed: 'page last reviewed {{date}}' }
+      },
+      sf: {
+        tag: { demo: 'Demonstration · draft, not reviewed by a clinician' },
+        level: { routine: 'General information', review: 'Medical review recommended', urgent: 'Urgent medical attention' },
+        levelNote: { routine: 'General educational information. It does not mean that there is no medical risk.', review: 'Worth having checked by a health worker.', urgent: 'May need care today or straight away.' },
+        caveat: 'These three categories are provisional. They are not a complete or clinically approved way of deciding how urgent something is.',
+        action: {
+          info: 'Keep noting what you notice. If it continues, gets worse or worries you, talk to a health worker.',
+          appointment: 'Arrange to see a health worker (a doctor, a nurse or your health post) at a time that suits you. Your records in this app may help you explain what has happened.',
+          soon: 'See a health worker soon, without waiting for a routine visit.',
+          sameDay: 'See a health worker today, at a health post, clinic or hospital. Do not wait for a routine visit.',
+          emergency: 'Go to the nearest hospital emergency department now, or call an ambulance ({{amb}} in places where the service runs). Do not wait.'
+        },
+        ans: { yes: 'Yes', no: 'No', unsure: 'Not sure' },
+        optional: 'Every question is optional. Tap an answer again to clear it.',
+        sensitive: 'You can leave this one out.',
+        card: { title: 'Follow-up questions', pattern: 'From your calendar' },
+        btn: { answer: 'Answer the questions', review: 'See or change your answers', clear: 'Clear my answers', close: 'Close' },
+        progress: '{{a}} of {{n}} answered',
+        whyTitle: 'Why you are seeing this',
+        result: 'Draft guidance', because: 'Based on', check: 'Please check',
+        fromRecord: 'from your records', fromAnswer: 'your answer: {{a}}',
+        incomplete: '{{n}} of the {{total}} questions are unanswered or marked "not sure", so this draft guidance cannot be narrowed down. An unanswered question is never read as "no".',
+        never: 'This app cannot rule out a medical emergency. If you feel very unwell, do not wait.',
+        home: { title: 'Draft safety messages (demonstration)' },
+        ins: { title: 'Patterns in your records (demonstration)' },
+        fact: {
+          painSameDay: 'you recorded pain on the same day',
+          periodLength: 'your calendar shows a period lasting {{days}}',
+          severePainInPeriod: 'you recorded severe pain on {{date}}',
+          otherBleeding: 'you recorded bleeding that is not a period on {{date}}',
+          calendarGap: 'about {{count}} expected periods are not in your calendar, counting with your longest recent cycle of {{longest}}'
+        },
+        flag: {
+          contradiction: 'For "{{q}}" you answered no, but {{fact}}. The record has been used here, because that is the more cautious reading. Please check which is right and correct the other.',
+          periodWithin12: 'Your calendar shows a period that started on {{date}}, which is less than {{months}} months before this day. Please check your records. Either way, this bleeding is worth mentioning to a health worker.',
+          heavySameDay: 'You also recorded heavy flow on this day. Heavy bleeding is one of the signs listed in the first question.'
+        },
+        pain: {
+          title: 'Severe pain',
+          why: 'You marked {{what}} as severe on this day.',
+          q: {
+            emerg: { t: 'With this pain, do you have any of these?', short: 'One of the emergency signs, together with the pain', items: [
+              'The pain is getting worse, or hurts when you move or touch the area', 'Feeling faint, dizzy or light-headed, or passing out', 'Pain at the tip of your shoulder', 'Difficulty breathing', 'Heavy bleeding from the vagina', 'Suddenly feeling confused'] },
+            urgent: { t: 'With this pain, do you have any of these?', short: 'One of the same-day signs, together with the pain', items: [
+              'A high temperature, or feeling hot, cold or shivery', 'Vomiting and diarrhoea, or feeling sick', 'Difficulty passing urine or stool', 'Blood in your urine or stool', 'Pain when passing urine, or needing to pass urine more often than usual', 'Unusual discharge, fluid or bleeding from the vagina'] },
+            preg: { t: 'Could you be pregnant?', short: 'Pregnancy is possible' },
+            relief: { t: 'Is this pain worse than your usual period pain, and has pain relief not helped?', short: 'Worse than usual, and pain relief has not helped' }
+          },
+          msg: {
+            review: 'Severe pain in the pelvis or lower tummy is worth talking over with a health worker, especially if it keeps coming back or does not go away. Period pain is common, but you do not have to put up with severe pain.',
+            urgent: 'From your answers, this pain may need to be looked at promptly. The app cannot tell what the cause is.'
+          }
+        },
+        pmb: {
+          title: 'Bleeding after menopause',
+          why: 'You recorded bleeding or spotting after menopause on this day.',
+          q: {
+            since12: { t: 'Has it been {{months}} months or more since your last period?', short: 'Less than {{months}} months since your last period' },
+            pain: { t: 'Do you also have pain in your pelvis or lower tummy?', short: 'Pain in the pelvis or lower tummy as well' }
+          },
+          msg: {
+            review: 'Bleeding after menopause is not usually serious, but it should be checked by a health worker because it can be a sign of cancer. Have it checked even if it happened only once or was only a small amount.',
+            urgent: 'Bleeding together with pain in the pelvis or lower tummy should be looked at promptly.'
+          },
+          note: { under12: 'You answered that your last period was less than {{months}} months ago. Health workers do not call bleeding at that stage "bleeding after menopause", and a change in bleeding is common in the years around menopause. It is still worth mentioning to a health worker, especially if it is heavy, goes on for a long time, or comes after a long gap.' }
+        },
+        hmb: {
+          title: 'Heavy bleeding',
+          why: 'You recorded heavy flow on {{days}}.',
+          q: {
+            life: { t: 'Is the bleeding affecting your daily life, such as work, sleep or going out?', short: 'Bleeding is affecting daily life' },
+            often: { t: 'Have your periods been heavy like this for some time?', short: 'Periods have been heavy for some time' },
+            pain: { t: 'Do you have severe pain during your periods?', short: 'Severe pain during periods' },
+            between: { t: 'Have you had bleeding between periods or after sex?', short: 'Bleeding between periods or after sex' },
+            longer: { t: 'Do your periods last longer than {{longDays}} days?', short: 'A period lasting longer than {{longDays}} days' },
+            soak: { t: 'Are you soaking through one or more pads or tampons every hour, for several hours in a row?', short: 'Soaking through a pad or tampon every hour for several hours' },
+            tired: { t: 'Do you feel tired or short of breath a lot?', short: 'Often tired or short of breath' }
+          },
+          msg: {
+            routine: 'Heavy periods are common and can be normal for you. This is general information; it does not mean that nothing is wrong. Signs that bleeding is heavy include changing a pad or tampon every 1 to 2 hours, clots larger than about 2.5 cm, bleeding through to clothes or bedding, or a period lasting more than {{longDays}} days.',
+            review: 'From your answers or your records, this is worth talking over with a health worker. Treatment can help when heavy periods are affecting your life.'
+          }
+        },
+        miss: {
+          title: 'Missed or late period',
+          why: { symptom: 'You recorded a missed period on this day.', calendar: 'The estimated time for your next period has passed and no new period is recorded. Your last recorded period started on {{date}}, {{elapsed}} ago.' },
+          q: {
+            three: { t: 'Have you missed {{row}} or more periods in a row?', short: '{{row}} or more periods missed in a row' },
+            other: { t: 'Have you also noticed other changes, such as weight gain or loss, tiredness, more hair on your face, or dry or oily skin?', short: 'Other changes as well (weight, tiredness, hair or skin)' },
+            preg: { t: 'Could you be pregnant?', short: 'Pregnancy is possible' },
+            pain: { t: 'Do you have pain low in your tummy, or bleeding that is unusual for you?', short: 'Pain low in the tummy, or unusual bleeding' }
+          },
+          combo: { pregPain: 'Pain or unusual bleeding, together with a possible pregnancy' },
+          msg: {
+            routine: 'A late or missed period can have many causes, such as stress, a change in weight, a lot of exercise, some kinds of contraception, pregnancy, breastfeeding or the years before menopause. The app cannot tell you the reason. This is general information; it does not mean that nothing is wrong.',
+            review: 'From your answers or your records, it is worth seeing a health worker about your periods. They can help to find the reason.',
+            urgent: 'A missed or late period together with pain low in the tummy or unusual bleeding, when pregnancy is possible, should be checked the same day.'
+          },
+          note: { pregPossible: 'Pregnancy is one of several common reasons for a missed period. A pregnancy test or a health worker can tell you. The app cannot.' }
+        },
+        chg: {
+          title: 'Changes in your cycle pattern',
+          why: { symptom: 'You recorded this on this day: {{what}}.', range: '{{n}} of your last {{m}} recorded cycles were shorter than {{short}} days or longer than {{long}} days.', long: 'A recorded period lasted {{days}}. It started on {{date}}.' },
+          q: {
+            between: { t: 'Have you had bleeding between periods or after sex?', short: 'Bleeding between periods or after sex' },
+            longer: { t: 'Do your periods last longer than {{longDays}} days?', short: 'A period lasting longer than {{longDays}} days' },
+            other: { t: 'Have you also noticed other changes, such as weight gain or loss, tiredness, more hair on your face, or dry or oily skin?', short: 'Other changes as well (weight, tiredness, hair or skin)' }
+          },
+          msg: { review: 'Irregular periods are not usually a sign of a problem. It is still worth telling a health worker when your periods are irregular or your usual pattern changes, so that they can check.' }
+        }
+      }
+    },
+    ne: {
+      logx: { sym: { pmBleeding: 'रजोनिवृत्तिपछि रगत वा दाग देखिएको', pelvicPain: 'पेडु (नाइटोमुनिको भाग) दुख्ने' } },
+      privacy: { followup: { title: 'थप प्रश्नका उत्तर', body: 'प्रदर्शनमा थप प्रश्नको उत्तर दिनुभयो भने ती उत्तर तपाईंका अरू रेकर्डसँगै यही ब्राउजरमा राखिन्छन्। ती कतै पठाइँदैनन्। सम्बन्धित रेकर्ड हटाउँदा, प्रदर्शन बन्द गर्दा र सबै डेटा मेटाउँदा ती पनि हट्छन्।' } },
+      settings: {
+        safety: 'सुरक्षासम्बन्धी जानकारी (नमुना)',
+        safetyBody: 'कहिले स्वास्थ्यकर्मीलाई भेट्ने भन्ने सामान्य जानकारी सधैँ उपलब्ध छ। थप प्रश्न र मस्यौदा सुरक्षा सन्देश प्रदर्शनका लागि मात्र हुन्: कुनै चिकित्सकले यिनको समीक्षा गरेका छैनन्, र तपाईंले नखोलेसम्म यी बन्द रहन्छन्।'
+      },
+      care: {
+        title: 'कहिले स्वास्थ्यकर्मीको सल्लाह लिने?', sub: 'सामान्य जानकारी', open: 'कहिले स्वास्थ्यकर्मीको सल्लाह लिने?', read: 'यो जानकारी पढ्नुहोस्',
+        homeBody: 'रगत बग्ने, दुखाइ र महिनावारीमा आउने परिवर्तनबारे सामान्य जानकारी।',
+        proto: 'यो नमुना संस्करण हो। यस पृष्ठको जानकारी सार्वजनिक स्वास्थ्य स्रोतहरूबाट तयार पारिएको मस्यौदा हो। कुनै चिकित्सकले यसको समीक्षा अझै गरेका छैनन्, र यो लक्षणहरूको पूरा सूची होइन।',
+        cannot: {
+          title: 'एपले "यो आकस्मिक अवस्था होइन" भन्न सक्दैन',
+          body: 'साथी हेल्थले तपाईंलाई जाँच्न सक्दैन, र समस्या कति गम्भीर छ भनेर पनि भन्न सक्दैन। धेरै बिसन्चो भएमा वा चिन्ता लागेमा एपलाई नपर्खनुहोस्: नजिकको स्वास्थ्य संस्था वा अस्पतालको आकस्मिक कक्षमा जानुहोस्। एम्बुलेन्स सेवा चल्ने ठाउँमा {{amb}} मा फोन गरेर एम्बुलेन्स बोलाउन सकिन्छ।'
+        },
+        sec: {
+          bleed: { title: 'असामान्य रक्तस्राव', items: [
+            'महिनावारीमा धेरै रगत बग्नु धेरै जनालाई हुन्छ, र तपाईंका लागि यो सामान्य पनि हुन सक्छ।',
+            'रगत धेरै बगेको संकेत: हरेक १ देखि २ घण्टामा प्याड फेर्नुपर्ने, करिब २.५ सेन्टिमिटरभन्दा ठूला रगतका डल्ला आउने, लुगा वा ओछ्यानमा रगत लाग्ने, वा महिनावारी {{longDays}} दिनभन्दा बढी चल्ने।',
+            'धेरै रगत बग्दा दैनिक जीवनमा असर परेको छ, लामो समयदेखि यस्तै भइरहेको छ, वा सँगै कडा दुखाइ छ भने स्वास्थ्यकर्मीसँग कुरा गर्नुहोस्।',
+            'दुई महिनावारीको बीचमा वा यौनसम्पर्कपछि रगत देखिएमा पनि स्वास्थ्यकर्मीलाई भन्नुहोस्।'] },
+          change: { title: 'महिनावारीमा आएको परिवर्तन', items: [
+            'महिनावारी ढिला हुनु वा नहुनुका धेरै कारण हुन सक्छन्, जस्तै तनाव, तौल घटबढ, धेरै व्यायाम, परिवार नियोजनका केही साधन, गर्भ, बच्चालाई दूध खुवाइरहेको अवस्था वा रजोनिवृत्ति नजिकिएको समय। कारण के हो भनेर एपले भन्न सक्दैन।',
+            'लगातार {{row}} पटक महिनावारी भएन, वा महिनावारी अनियमित हुन थाल्यो वा सधैँको ढाँचा बदलियो भने स्वास्थ्यकर्मीसँग कुरा गर्नुहोस्।',
+            'महिनावारी {{longDays}} दिनभन्दा बढी चल्यो भने, वा यो परिवर्तनसँगै तौल बढ्ने वा घट्ने, थकान, अनुहारमा रौँ बढ्ने, छाला सुक्खा वा चिल्लो हुने जस्ता अरू परिवर्तन देखिए भने पनि भन्नुहोस्।',
+            'महिनावारी अनियमित हुनु प्रायः कुनै समस्याको संकेत हुँदैन।'] },
+          peri: { title: 'रजोनिवृत्ति नजिकिएका वर्षहरू (पेरिमेनोपज)', items: [
+            'प्रायः सबैभन्दा पहिले महिनावारीमै परिवर्तन देखिन्छ: महिनावारी छिटो-छिटो वा ढिलो गरी हुन सक्छ, र रगत पहिलेभन्दा धेरै वा थोरै बग्न सक्छ।',
+            'आफूमा यस्ता लक्षण देखिएका छन् जस्तो लाग्छ र के-के उपाय छन् भनेर जान्न चाहनुहुन्छ भने, वा मुटु छिटो-छिटो वा जोडले धड्किएको महसुस हुन्छ भने स्वास्थ्यकर्मीसँग कुरा गर्नुहोस्।',
+            'एकदमै धेरै रगत बगेमा, धेरै दिनसम्म रगत बगिरहेमा, वा लामो समय महिनावारी रोकिएपछि धेरै रगत बगेमा जँचाउनुपर्छ।',
+            'तपाईं पेरिमेनोपजमा हुनुहुन्छ वा रजोनिवृत्ति भइसक्यो भनेर एपले भन्न सक्दैन।'] },
+          pmb: { title: 'रजोनिवृत्तिपछिको रक्तस्राव', items: [
+            'पछिल्लो महिनावारी भएको {{months}} महिना वा त्योभन्दा बढी भइसकेपछि रगत देखिनुलाई रजोनिवृत्तिपछिको रक्तस्राव भनिन्छ।',
+            'यो प्रायः गम्भीर हुँदैन, तर यो क्यान्सरको संकेत पनि हुन सक्ने भएकाले स्वास्थ्यकर्मीलाई जँचाउनुपर्छ।',
+            'एक पटक मात्र भएको वा थोरै मात्र रगत देखिएको भए पनि जँचाउनुहोस्।'] },
+          urgent: { title: 'तुरुन्त जँचाउनुपर्ने हुन सक्ने लक्षण', items: [
+            'पेडु वा तल्लो पेट असाध्यै दुखेको छ, दुखाइ बढ्दै गएको छ, वा चल्दा वा त्यो भाग छुँदा दुख्छ भने नजिकको अस्पतालको आकस्मिक कक्षमा जानुहोस्।',
+            'यस्तो दुखाइसँगै रिँगटा लागेमा वा बेहोस भएमा, काँधको टुप्पोमा दुखेमा, सास फेर्न गाह्रो भएमा, धेरै रगत बगेमा, वा एक्कासि होस ठेगानमा नरहे जस्तो भएमा पनि त्यहीँ जानुहोस्।',
+            'यस्तो दुखाइसँगै ज्वरो आएमा वा काम छुटेमा, बान्ता भएमा, पिसाब वा दिसा गर्दा दुखेमा वा गाह्रो भएमा, पिसाब वा दिसामा रगत देखिएमा, योनिबाट असामान्य पानी वा रगत बगेमा, वा तपाईं गर्भवती हुनुहुन्छ वा हुन सक्नुहुन्छ भने त्यही दिन स्वास्थ्यकर्मीलाई देखाउनुहोस्।',
+            'महिनावारीको दुखाइ कडा छ वा सधैँको भन्दा बढी छ र दुखाइ कम गर्ने औषधिले पनि काम गरेको छैन भने त्यही दिन जँचाउनुहोस्।'] }
+        },
+        notAll: 'यी उदाहरण मात्र हुन्, पूरा सूची होइन। यी स्रोतहरू बेलायत, अमेरिका र अस्ट्रेलियाका लागि लेखिएका हुन्। नेपालमा सेवा कहाँ र कसरी लिने भन्ने कुरा यहाँ काम गर्ने चिकित्सकले जाँच्न बाँकी छ।',
+        msgs: { title: 'सुरक्षासम्बन्धी सन्देश कसरी आउनेछन्', items: [
+          'सुरक्षासम्बन्धी सन्देश एपभित्रै, सम्बन्धित रेकर्डको छेउमा देखाइन्छ। यसका नियम चिकित्सकले स्वीकृत नगरेसम्म आगन्तुकका लागि यी बन्द रहन्छन्।',
+          'रिमाइन्डर ऐच्छिक हुन् र तपाईंले नखोलेसम्म बन्द रहन्छन्। यो वेबसाइटले कुनै रिमाइन्डर पठाउँदैन।',
+          'तुरुन्त ध्यान दिनुपर्ने हुन सक्ने जानकारी सधैँ एपभित्रै देखाइन्छ। यो फोनमा आउने सूचनामा मात्र कहिल्यै भर पर्दैन, र यो नमुना संस्करणले आफैँ कुनै चेतावनी पठाउँदैन।',
+          'लक स्क्रिनमा आउने सूचनामा, तपाईंले नबदलेसम्म, महिनावारी, रक्तस्राव वा स्वास्थ्यको कुनै विवरण लेखिँदैन।'] },
+        demo: {
+          title: 'मस्यौदा थप प्रश्नहरू (प्रदर्शनका लागि)',
+          body: 'यो नमुना संस्करणमा {{n}} वटा मस्यौदा सुरक्षा नियम छन्। केही खास कुरा रेकर्ड गर्दा यिनले केही ऐच्छिक प्रश्न सोध्छन् र त्यसपछि मस्यौदा सल्लाह देखाउँछन्। कुनै चिकित्सकले यिनको समीक्षा गरेका छैनन्, त्यसैले यी बन्द छन्। यी कसरी काम गर्छन् भनेर हेर्न तपाईं प्रदर्शन खोल्न सक्नुहुन्छ। कृपया काल्पनिक जानकारी मात्र राख्नुहोस्।',
+          sw: { title: 'प्रदर्शन देखाउनुहोस्', desc: 'मस्यौदा नियम, चिकित्सकबाट समीक्षा नभएका' },
+          onNote: 'प्रदर्शन खुला छ। प्रश्नहरू हेर्न रेकर्ड ट्याबमा गएर धेरै रगत बगेको, कडा दुखाइ, महिनावारी रोकिएको वा रजोनिवृत्तिपछि रगत देखिएको रेकर्ड गर्नुहोस्।'
+        },
+        rules: { title: 'मस्यौदा नियमहरू', status: 'मस्यौदा · चिकित्सकबाट समीक्षा नभएको · संस्करण {{v}}', starts: 'सुरुको वर्ग: {{level}}' },
+        src: { title: 'स्रोतहरू', label: 'स्रोत: ', intro: 'यस पृष्ठको जानकारी र मस्यौदा नियमहरू यी स्रोतमा आधारित छन्। यी स्रोत {{date}} मा हेरिएका हुन्। स्रोतका नाम अंग्रेजीमै राखिएका छन्।', reviewed: 'पृष्ठको पछिल्लो समीक्षा: {{date}}' }
+      },
+      sf: {
+        tag: { demo: 'प्रदर्शन · मस्यौदा, चिकित्सकबाट समीक्षा नभएको' },
+        level: { routine: 'सामान्य जानकारी', review: 'स्वास्थ्यकर्मीलाई देखाउनु उचित', urgent: 'तुरुन्त स्वास्थ्य सेवा लिनुपर्ने' },
+        levelNote: { routine: 'यो सामान्य शैक्षिक जानकारी हो। यसको अर्थ स्वास्थ्यमा कुनै जोखिम छैन भन्ने होइन।', review: 'स्वास्थ्यकर्मीलाई देखाएर जँचाउनु राम्रो हुन्छ।', urgent: 'आजै वा अहिल्यै स्वास्थ्य सेवा चाहिन सक्छ।' },
+        caveat: 'यी तीन वर्ग अस्थायी हुन्। कुन कुरा कति जरुरी छ भनेर छुट्ट्याउने यो पूर्ण वा चिकित्सकले स्वीकृत गरेको तरिका होइन।',
+        action: {
+          info: 'आफूले देखेका कुरा टिप्दै जानुहोस्। यो भइरह्यो, बढ्दै गयो वा चिन्ता लाग्यो भने स्वास्थ्यकर्मीसँग कुरा गर्नुहोस्।',
+          appointment: 'आफूलाई मिल्ने समयमा स्वास्थ्यकर्मी (डाक्टर, नर्स वा स्वास्थ्य चौकी) लाई भेट्नुहोस्। के-के भएको थियो भनेर बताउन यो एपमा राखेका रेकर्डले सघाउन सक्छन्।',
+          soon: 'नियमित जाँचको पालो नपर्खी चाँडै स्वास्थ्यकर्मीलाई भेट्नुहोस्।',
+          sameDay: 'आजै स्वास्थ्य चौकी, क्लिनिक वा अस्पतालमा गएर स्वास्थ्यकर्मीलाई देखाउनुहोस्। पछि जाँचौँला भनेर नपर्खनुहोस्।',
+          emergency: 'अहिल्यै नजिकको अस्पतालको आकस्मिक कक्षमा जानुहोस्, वा एम्बुलेन्स बोलाउनुहोस् (सेवा चल्ने ठाउँमा {{amb}})। नपर्खनुहोस्।'
+        },
+        ans: { yes: 'छ', no: 'छैन', unsure: 'थाहा छैन' },
+        optional: 'हरेक प्रश्न ऐच्छिक हो। रोजेको उत्तर हटाउन त्यसैलाई फेरि थिच्नुहोस्।',
+        sensitive: 'यो प्रश्न छोड्न सक्नुहुन्छ।',
+        card: { title: 'थप प्रश्नहरू', pattern: 'तपाईंको पात्रोबाट' },
+        btn: { answer: 'प्रश्नको उत्तर दिनुहोस्', review: 'आफ्ना उत्तर हेर्नुहोस् वा बदल्नुहोस्', clear: 'मेरा उत्तर हटाउनुहोस्', close: 'बन्द गर्नुहोस्' },
+        progress: '{{n}} मध्ये {{a}} प्रश्नको उत्तर दिइएको',
+        whyTitle: 'यो किन देखिएको हो',
+        result: 'मस्यौदा सल्लाह', because: 'यसको आधार', check: 'कृपया जाँच्नुहोस्',
+        fromRecord: 'तपाईंको रेकर्डबाट', fromAnswer: 'तपाईंको उत्तर: {{a}}',
+        incomplete: '{{total}} मध्ये {{n}} प्रश्नको उत्तर दिइएको छैन वा "थाहा छैन" भनिएको छ, त्यसैले यो मस्यौदा सल्लाह अझ प्रस्ट पार्न सकिएन। उत्तर नदिइएको प्रश्नलाई कहिल्यै "छैन" मानिँदैन।',
+        never: 'यो एपले "यो आकस्मिक अवस्था होइन" भन्न सक्दैन। धेरै बिसन्चो भएमा नपर्खनुहोस्।',
+        home: { title: 'मस्यौदा सुरक्षा सन्देश (प्रदर्शन)' },
+        ins: { title: 'तपाईंका रेकर्डमा देखिएको ढाँचा (प्रदर्शन)' },
+        fact: {
+          painSameDay: 'तपाईंले त्यही दिन दुखाइ रेकर्ड गर्नुभएको छ',
+          periodLength: 'तपाईंको पात्रोमा {{days}} चलेको महिनावारी छ',
+          severePainInPeriod: 'तपाईंले {{date}} मा कडा दुखाइ रेकर्ड गर्नुभएको छ',
+          otherBleeding: 'तपाईंले {{date}} मा महिनावारी नभएको रक्तस्राव रेकर्ड गर्नुभएको छ',
+          calendarGap: 'तपाईंको सबैभन्दा लामो पछिल्लो चक्र ({{longest}}) अनुसार गन्दा करिब {{count}} पटकको महिनावारी पात्रोमा छैन'
+        },
+        flag: {
+          contradiction: '"{{q}}" भन्ने प्रश्नमा तपाईंले "छैन" भन्नुभयो, तर {{fact}}। यहाँ रेकर्डलाई आधार मानिएको छ, किनभने त्यो बढी सावधानीको बाटो हो। कुन ठीक हो हेरेर अर्कोलाई सच्याउनुहोस्।',
+          periodWithin12: 'तपाईंको पात्रोमा {{date}} मा सुरु भएको महिनावारी छ, जुन यो दिनभन्दा {{months}} महिनाभित्रै पर्छ। कृपया आफ्ना रेकर्ड जाँच्नुहोस्। जे भए पनि, यो रक्तस्रावबारे स्वास्थ्यकर्मीलाई भन्नु राम्रो हुन्छ।',
+          heavySameDay: 'तपाईंले यो दिन धेरै रगत बगेको पनि रेकर्ड गर्नुभएको छ। धेरै रगत बग्नु पहिलो प्रश्नमा दिइएका संकेतमध्ये एक हो।'
+        },
+        pain: {
+          title: 'कडा दुखाइ',
+          why: 'तपाईंले यो दिन {{what}} "कडा" भनेर रेकर्ड गर्नुभएको छ।',
+          q: {
+            emerg: { t: 'यो दुखाइसँगै तलका मध्ये कुनै छ?', short: 'दुखाइसँगै आकस्मिक संकेतमध्ये कुनै एक', items: [
+              'दुखाइ बढ्दै गएको, वा चल्दा वा त्यो भाग छुँदा दुख्ने', 'रिँगटा लाग्ने, आँखा तिरमिराउने वा बेहोस हुने', 'काँधको टुप्पोमा दुख्ने', 'सास फेर्न गाह्रो हुने', 'योनिबाट धेरै रगत बग्ने', 'एक्कासि अलमल हुने वा होस ठेगानमा नरहने'] },
+            urgent: { t: 'यो दुखाइसँगै तलका मध्ये कुनै छ?', short: 'दुखाइसँगै त्यही दिन जँचाउनुपर्ने संकेतमध्ये कुनै एक', items: [
+              'धेरै ज्वरो आउने, वा जिउ तातो, चिसो वा काम छुटेको जस्तो हुने', 'बान्ता र पखाला, वा वाकवाकी लाग्ने', 'पिसाब वा दिसा गर्न गाह्रो हुने', 'पिसाब वा दिसामा रगत देखिने', 'पिसाब गर्दा दुख्ने, वा सधैँभन्दा धेरै पटक पिसाब लाग्ने', 'योनिबाट असामान्य पानी, तरल वा रगत बग्ने'] },
+            preg: { t: 'तपाईं गर्भवती हुन सक्ने सम्भावना छ?', short: 'गर्भ रहेको हुन सक्ने' },
+            relief: { t: 'यो दुखाइ सधैँको महिनावारीको दुखाइभन्दा बढी छ, र दुखाइ कम गर्ने औषधि खाँदा पनि कम भएको छैन — यस्तो छ?', short: 'सधैँभन्दा बढी दुखाइ, औषधिले पनि कम नभएको' }
+          },
+          msg: {
+            review: 'पेडु वा तल्लो पेटको कडा दुखाइबारे स्वास्थ्यकर्मीसँग कुरा गर्नु राम्रो हुन्छ, खासगरी यो दोहोरिइरहन्छ वा निको हुँदैन भने। महिनावारीको बेला दुख्नु धेरैलाई हुन्छ, तर कडा दुखाइ सहेर बस्नुपर्दैन।',
+            urgent: 'तपाईंले दिएका उत्तरअनुसार यो दुखाइ छिट्टै जँचाउनुपर्ने खालको हुन सक्छ। यसको कारण के हो भनेर एपले भन्न सक्दैन।'
+          }
+        },
+        pmb: {
+          title: 'रजोनिवृत्तिपछिको रक्तस्राव',
+          why: 'तपाईंले यो दिन रजोनिवृत्तिपछि रगत वा दाग देखिएको रेकर्ड गर्नुभएको छ।',
+          q: {
+            since12: { t: 'पछिल्लो महिनावारी भएको {{months}} महिना वा त्योभन्दा बढी भइसकेको छ?', short: 'पछिल्लो महिनावारी भएको {{months}} महिना पुगेको छैन' },
+            pain: { t: 'सँगै पेडु वा तल्लो पेट पनि दुखेको छ?', short: 'सँगै पेडु वा तल्लो पेट दुखेको' }
+          },
+          msg: {
+            review: 'रजोनिवृत्तिपछिको रक्तस्राव प्रायः गम्भीर हुँदैन, तर यो क्यान्सरको संकेत पनि हुन सक्ने भएकाले स्वास्थ्यकर्मीलाई जँचाउनुपर्छ। एक पटक मात्र भएको वा थोरै मात्र रगत देखिएको भए पनि जँचाउनुहोस्।',
+            urgent: 'रगत बग्नुका साथै पेडु वा तल्लो पेट पनि दुखेको छ भने छिट्टै जँचाउनुपर्छ।'
+          },
+          note: { under12: 'तपाईंले पछिल्लो महिनावारी भएको {{months}} महिना पुगेको छैन भन्नुभयो। त्यस्तो बेलाको रक्तस्रावलाई स्वास्थ्यकर्मीले "रजोनिवृत्तिपछिको रक्तस्राव" भन्दैनन्, र रजोनिवृत्ति नजिकिएका वर्षहरूमा रगत बग्ने ढाँचा बदलिनु धेरैलाई हुन्छ। तैपनि स्वास्थ्यकर्मीलाई भन्नु राम्रो हुन्छ, खासगरी रगत धेरै बगेको छ, धेरै दिनसम्म बगिरहेको छ, वा लामो समय महिनावारी रोकिएपछि बगेको छ भने।' }
+        },
+        hmb: {
+          title: 'धेरै रगत बग्ने',
+          why: 'तपाईंले {{days}} मा धेरै रगत बगेको रेकर्ड गर्नुभएको छ।',
+          q: {
+            life: { t: 'रगत बग्दा काम, निद्रा वा बाहिर निस्कने जस्ता दैनिक काममा असर परेको छ?', short: 'दैनिक जीवनमा असर परेको' },
+            often: { t: 'केही समयदेखि महिनावारीमा यसरी नै धेरै रगत बग्ने गरेको छ?', short: 'केही समयदेखि धेरै रगत बग्ने गरेको' },
+            pain: { t: 'महिनावारीको बेला कडा दुखाइ हुने गरेको छ?', short: 'महिनावारीको बेला कडा दुखाइ' },
+            between: { t: 'दुई महिनावारीको बीचमा वा यौनसम्पर्कपछि रगत देखिएको छ?', short: 'दुई महिनावारीको बीचमा वा यौनसम्पर्कपछि रगत देखिएको' },
+            longer: { t: 'तपाईंको महिनावारी {{longDays}} दिनभन्दा बढी चल्ने गरेको छ?', short: '{{longDays}} दिनभन्दा बढी चलेको महिनावारी' },
+            soak: { t: 'लगातार केही घण्टासम्म हरेक घण्टामा एक वा बढी प्याड पूरै भिज्ने गरी रगत बगेको छ?', short: 'लगातार केही घण्टा हरेक घण्टामा प्याड भिज्ने गरी रगत बगेको' },
+            tired: { t: 'धेरैजसो थकाइ लाग्ने वा सास फुल्ने गरेको छ?', short: 'धेरैजसो थकाइ लाग्ने वा सास फुल्ने' }
+          },
+          msg: {
+            routine: 'महिनावारीमा धेरै रगत बग्नु धेरै जनालाई हुन्छ, र तपाईंका लागि यो सामान्य पनि हुन सक्छ। यो सामान्य जानकारी मात्र हो; यसको अर्थ कुनै समस्या छैन भन्ने होइन। रगत धेरै बगेको संकेत: हरेक १ देखि २ घण्टामा प्याड फेर्नुपर्ने, करिब २.५ सेन्टिमिटरभन्दा ठूला रगतका डल्ला आउने, लुगा वा ओछ्यानमा रगत लाग्ने, वा महिनावारी {{longDays}} दिनभन्दा बढी चल्ने।',
+            review: 'तपाईंका उत्तर वा रेकर्डअनुसार यसबारे स्वास्थ्यकर्मीसँग कुरा गर्नु राम्रो हुन्छ। धेरै रगत बग्दा दैनिक जीवनमा असर परेको छ भने उपचारले सघाउन सक्छ।'
+          }
+        },
+        miss: {
+          title: 'महिनावारी रोकिएको वा ढिला भएको',
+          why: { symptom: 'तपाईंले यो दिन महिनावारी रोकिएको रेकर्ड गर्नुभएको छ।', calendar: 'अर्को महिनावारी हुने अनुमानित समय बितिसक्यो र नयाँ महिनावारी रेकर्ड गरिएको छैन। रेकर्डअनुसार पछिल्लो महिनावारी {{date}} मा, अर्थात् {{elapsed}} अघि सुरु भएको थियो।' },
+          q: {
+            three: { t: 'लगातार {{row}} वा त्योभन्दा बढी पटक महिनावारी नभएको छ?', short: 'लगातार {{row}} वा बढी पटक महिनावारी नभएको' },
+            other: { t: 'सँगै तौल बढ्ने वा घट्ने, थकान, अनुहारमा रौँ बढ्ने, छाला सुक्खा वा चिल्लो हुने जस्ता अरू कुनै परिवर्तन पनि देखिएको छ?', short: 'सँगै अरू परिवर्तन (तौल, थकान, रौँ वा छाला)' },
+            preg: { t: 'तपाईं गर्भवती हुन सक्ने सम्भावना छ?', short: 'गर्भ रहेको हुन सक्ने' },
+            pain: { t: 'तल्लो पेट दुखेको छ, वा तपाईंलाई सधैँ नहुने खालको रगत बगेको छ?', short: 'तल्लो पेट दुखेको वा असामान्य रगत बगेको' }
+          },
+          combo: { pregPain: 'गर्भ रहेको हुन सक्ने अवस्थामा दुखाइ वा असामान्य रगत' },
+          msg: {
+            routine: 'महिनावारी ढिला हुनु वा नहुनुका धेरै कारण हुन सक्छन्, जस्तै तनाव, तौल घटबढ, धेरै व्यायाम, परिवार नियोजनका केही साधन, गर्भ, बच्चालाई दूध खुवाइरहेको अवस्था वा रजोनिवृत्ति नजिकिएको समय। कारण के हो भनेर एपले भन्न सक्दैन। यो सामान्य जानकारी मात्र हो; यसको अर्थ कुनै समस्या छैन भन्ने होइन।',
+            review: 'तपाईंका उत्तर वा रेकर्डअनुसार महिनावारीबारे स्वास्थ्यकर्मीलाई भेट्नु राम्रो हुन्छ। उहाँहरूले कारण खोज्न सघाउन सक्नुहुन्छ।',
+            urgent: 'गर्भ रहेको हुन सक्ने अवस्थामा महिनावारी रोकिनु वा ढिला हुनुका साथै तल्लो पेट दुख्यो वा असामान्य रगत बग्यो भने त्यही दिन जँचाउनुपर्छ।'
+          },
+          note: { pregPossible: 'महिनावारी रोकिनुका धेरै कारणमध्ये गर्भ रहनु पनि एक हो। गर्भ जाँच गरेर वा स्वास्थ्यकर्मीलाई भेटेर यो थाहा पाउन सकिन्छ। एपले भन्न सक्दैन।' }
+        },
+        chg: {
+          title: 'महिनावारीको ढाँचामा परिवर्तन',
+          why: { symptom: 'तपाईंले यो दिन यो रेकर्ड गर्नुभएको छ: {{what}}।', range: 'तपाईंका पछिल्ला {{m}} चक्रमध्ये {{n}} वटा {{short}} दिनभन्दा छोटा वा {{long}} दिनभन्दा लामा थिए।', long: '{{date}} मा सुरु भएको महिनावारी {{days}} चलेको रेकर्ड छ।' },
+          q: {
+            between: { t: 'दुई महिनावारीको बीचमा वा यौनसम्पर्कपछि रगत देखिएको छ?', short: 'दुई महिनावारीको बीचमा वा यौनसम्पर्कपछि रगत देखिएको' },
+            longer: { t: 'तपाईंको महिनावारी {{longDays}} दिनभन्दा बढी चल्ने गरेको छ?', short: '{{longDays}} दिनभन्दा बढी चलेको महिनावारी' },
+            other: { t: 'सँगै तौल बढ्ने वा घट्ने, थकान, अनुहारमा रौँ बढ्ने, छाला सुक्खा वा चिल्लो हुने जस्ता अरू कुनै परिवर्तन पनि देखिएको छ?', short: 'सँगै अरू परिवर्तन (तौल, थकान, रौँ वा छाला)' }
+          },
+          msg: { review: 'महिनावारी अनियमित हुनु प्रायः कुनै समस्याको संकेत हुँदैन। तैपनि महिनावारी अनियमित हुँदा वा सधैँको ढाँचा बदलिँदा स्वास्थ्यकर्मीलाई भन्नु राम्रो हुन्छ, ताकि उहाँहरूले जाँच्न सकून्।' }
+        }
+      }
+    }
+  };
+  (function mergeText(a, b) {
+    for (var k in b) {
+      if (b[k] && typeof b[k] === 'object' && !Array.isArray(b[k]) && a[k] && typeof a[k] === 'object') mergeText(a[k], b[k]);
+      else a[k] = b[k];
+    }
+    return mergeText;
+  })(WEB.en, S2.en)(WEB.ne, S2.ne);
+
   var STORE = 'saathi-web-preview-v1';
   var GOALS = ['cycle', 'irregular', 'perimenopause', 'postmenopause', 'education'];
   var RANGE = { len: { min: 15, max: 60, sug: 28 }, per: { min: 1, max: 15, sug: 5 } };
@@ -942,17 +1306,399 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--m
   })();
   // </cycle-core>
 
+  // <safety-core>
+  // Symptom safety engine. DRAFT: NOT CLINICALLY REVIEWED AND NOT ACTIVE FOR VISITORS.
+  //
+  // Everything in this block is plain data and pure functions: no page, no storage, no wording,
+  // no network and no generated text. The same input always gives the same output.
+  // tests/safety-logic.test.mjs cuts out exactly this block (with the cycle block above it) and runs it.
+  //
+  // How a rule becomes active: approved(rule) must be true, which needs approval.state === 'approved'
+  // together with a named reviewer and a real review date. No rule below has that. Until then a rule
+  // is evaluated only in the demonstration that a person switches on by hand (see mode()).
+  //
+  // Every number in PARAMS is taken from the source named beside it. None was chosen by the developers,
+  // except REPEATED, which only says how many times "repeated" means and is marked as such.
+  var Safety = (function () {
+    var VERSION = '0.1.0-draft';      // version of the whole rule set
+    var RULESET_DATE = '2026-12-29';  // when this draft was written
+    var LEVELS = ['routine', 'review', 'urgent'];                            // provisional categories, lowest first
+    var ACTIONS = ['info', 'appointment', 'soon', 'sameDay', 'emergency'];  // recommended next action, mildest first
+    var ANSWERS = ['yes', 'no', 'unsure'];
+
+    // Sources. `reviewed` is the "page last reviewed" date printed on the page, where one was found.
+    var REFS = {
+      'NHS-PMB': { org: 'NHS (England)', title: 'Postmenopausal bleeding', url: 'https://www.nhs.uk/conditions/post-menopausal-bleeding/', reviewed: '2026-09-24', accessed: '2026-12-29' },
+      // NG12 itself was not opened on the access date: its wording is taken from the Macmillan summary at this address.
+      'NICE-NG12': { org: 'NICE (UK), as summarised by Macmillan Cancer Support', title: 'Suspected cancer: recognition and referral (NG12): gynaecological cancer referral guidelines', url: 'https://www.macmillan.org.uk/healthcare-professionals/cancer-pathways/prevention-and-diagnosis/rapid-referral-guidelines/gynaecological-cancer', reviewed: null, accessed: '2026-12-29' },
+      'NHS-HMB': { org: 'NHS (England)', title: 'Heavy periods', url: 'https://www.nhs.uk/conditions/heavy-periods/', reviewed: '2024-09-19', accessed: '2026-12-29' },
+      'CDC-HMB': { org: 'CDC (USA)', title: 'About Heavy Menstrual Bleeding', url: 'https://www.cdc.gov/female-blood-disorders/about/heavy-menstrual-bleeding.html', reviewed: null, accessed: '2026-12-29' },
+      'MAYO-HMB': { org: 'Mayo Clinic (USA)', title: 'Heavy menstrual bleeding: symptoms and causes', url: 'https://www.mayoclinic.org/diseases-conditions/menorrhagia/symptoms-causes/syc-20352829', reviewed: null, accessed: '2026-12-29' },
+      'NHS-PELVIC': { org: 'NHS (England)', title: 'Pelvic pain', url: 'https://www.nhs.uk/conditions/pelvic-pain/', reviewed: '2025-11-24', accessed: '2026-12-29' },
+      'NHS-PAIN': { org: 'NHS (England)', title: 'Period pain', url: 'https://www.nhs.uk/conditions/period-pain/', reviewed: '2026-03-18', accessed: '2026-12-29' },
+      'NHS-ECTOPIC': { org: 'NHS (England)', title: 'Ectopic pregnancy', url: 'https://www.nhs.uk/conditions/ectopic-pregnancy/', reviewed: '2022-08-23', accessed: '2026-12-29' },
+      'NHS-MISSED': { org: 'NHS (England)', title: 'Missed or late periods', url: 'https://www.nhs.uk/conditions/missed-or-late-periods/', reviewed: '2026-06-12', accessed: '2026-12-29' },
+      'NHS-IRREG': { org: 'NHS (England)', title: 'Irregular periods', url: 'https://www.nhs.uk/conditions/irregular-periods/', reviewed: '2026-06-26', accessed: '2026-12-29' },
+      'NHS-MENO': { org: 'NHS (England)', title: 'Menopause and perimenopause: symptoms', url: 'https://www.nhs.uk/conditions/menopause/symptoms/', reviewed: null, accessed: '2026-12-29' },
+      'AMS-BLEED': { org: 'Australasian Menopause Society', title: 'Bleeding: perimenopausal, postmenopausal and breakthrough bleeding on MHT/HRT (information sheet)', url: 'https://menopause.org.au/hp/information-sheets/postmenopausal-bleeding-including-breakthrough-on-mht-hrt', reviewed: null, accessed: '2026-12-29' },
+      // The paper itself was not opened on the access date: its values are taken from the MSD Manual table at `via`.
+      'FIGO-2018': { org: 'FIGO', title: 'Munro MG, Critchley HOD, Fraser IS. The two FIGO systems for normal and abnormal uterine bleeding symptoms and classification of causes of abnormal uterine bleeding in the reproductive years: 2018 revisions. Int J Gynaecol Obstet 2018;143:393-408', url: 'https://doi.org/10.1002/ijgo.12666', via: 'https://www.msdmanuals.com/professional/multimedia/table/normal-menstrual-parameters', reviewed: null, accessed: '2026-12-29' }
+    };
+
+    var PARAMS = {
+      PMB_MONTHS: 12,       // NHS-PMB, NICE-NG12: bleeding more than 12 months after the last period
+      LONG_PERIOD_DAYS: 7,  // NHS-HMB, NHS-IRREG: a period lasting longer than 7 days (FIGO-2018 says up to 8: for the reviewer to settle)
+      CYCLE_SHORT: 21,      // NHS-IRREG: "irregular if the gap between them is less than 21 days or more than 35 days"
+      CYCLE_LONG: 35,       //            (FIGO-2018 gives 24 to 38 days: for the reviewer to settle)
+      MISSED_IN_ROW: 3,     // NHS-MISSED: "missed your period 3 times in a row"
+      REPEATED: 2           // NOT from a source: how many out-of-range cycles count as "repeated". For the reviewer to settle.
+    };
+
+    function notReviewed() { return { state: 'not-reviewed', reviewer: null, date: null }; }
+    function up(level, action) { return { level: level, action: action }; }
+
+    // Each rule: id, version, scenario (names its wording: sf.<scenario>.*), priority (1 = shown first when
+    // rules are otherwise equal), status, approval, triggers (described here, computed in instances()),
+    // base (category and action before any answer), questions and refs.
+    // A question: id, when { answer: outcome }, refs. An outcome may raise the category and action, or add a note.
+    // "items" is how many listed signs the question shows; "sensitive" marks a question that is never pre-filled.
+    var RULES = [
+      {
+        id: 'SH-PAIN-01', version: '0.1.0', scenario: 'pain', priority: 1, status: 'draft', approval: notReviewed(),
+        triggers: ['A day on which menstrual cramps or pelvic pain is marked "severe".'],
+        base: up('review', 'appointment'),
+        questions: [
+          { id: 'emerg', items: 6, when: { yes: up('urgent', 'emergency') }, refs: ['NHS-PELVIC', 'NHS-ECTOPIC'] },
+          { id: 'urgent', items: 6, when: { yes: up('urgent', 'sameDay') }, refs: ['NHS-PELVIC'] },
+          { id: 'preg', sensitive: true, when: { yes: up('urgent', 'sameDay'), unsure: up('urgent', 'sameDay') }, refs: ['NHS-PELVIC', 'NHS-ECTOPIC'] },
+          { id: 'relief', when: { yes: up('urgent', 'sameDay') }, refs: ['NHS-PAIN'] }
+        ],
+        refs: ['NHS-PELVIC', 'NHS-PAIN', 'NHS-ECTOPIC']
+      },
+      {
+        id: 'SH-PMB-01', version: '0.1.0', scenario: 'pmb', priority: 2, status: 'draft', approval: notReviewed(),
+        triggers: ['A day on which the symptom "bleeding or spotting after menopause" is recorded. Never worked out from age, goals or a late period.'],
+        base: up('review', 'soon'),
+        questions: [
+          { id: 'since12', when: { no: { note: 'under12' } }, refs: ['NHS-PMB', 'NICE-NG12', 'AMS-BLEED'] },
+          { id: 'pain', when: { yes: up('urgent', 'sameDay') }, refs: ['NHS-PELVIC'] }
+        ],
+        refs: ['NHS-PMB', 'NICE-NG12', 'NHS-PELVIC', 'AMS-BLEED']
+      },
+      {
+        id: 'SH-HMB-01', version: '0.1.0', scenario: 'hmb', priority: 3, status: 'draft', approval: notReviewed(),
+        triggers: ['A day on which the flow is recorded as "heavy". Days in the same recorded period share one set of questions.'],
+        base: up('routine', 'info'),
+        questions: [
+          { id: 'life', when: { yes: up('review', 'appointment') }, refs: ['NHS-HMB'] },
+          { id: 'often', when: { yes: up('review', 'appointment') }, refs: ['NHS-HMB'] },
+          { id: 'pain', when: { yes: up('review', 'appointment') }, refs: ['NHS-HMB'] },
+          { id: 'between', when: { yes: up('review', 'appointment') }, refs: ['NHS-HMB', 'MAYO-HMB'] },
+          { id: 'longer', when: { yes: up('review', 'appointment') }, refs: ['NHS-HMB', 'NHS-IRREG', 'CDC-HMB'] },
+          { id: 'soak', when: { yes: up('review', 'soon') }, refs: ['CDC-HMB', 'MAYO-HMB'] },
+          { id: 'tired', when: { yes: up('review', 'appointment') }, refs: ['NHS-HMB'] }
+        ],
+        refs: ['NHS-HMB', 'CDC-HMB', 'MAYO-HMB', 'FIGO-2018']
+      },
+      {
+        id: 'SH-MISS-01', version: '0.1.0', scenario: 'miss', priority: 4, status: 'draft', approval: notReviewed(),
+        triggers: ['A day on which the symptom "missed period" is recorded.',
+          'For people who track periods: the estimate window worked out from their own recorded cycles has passed and no new period is recorded.'],
+        base: up('routine', 'info'),
+        questions: [
+          { id: 'three', when: { yes: up('review', 'appointment') }, refs: ['NHS-MISSED'] },
+          { id: 'other', when: { yes: up('review', 'appointment') }, refs: ['NHS-MISSED'] },
+          { id: 'preg', sensitive: true, when: { yes: { note: 'pregPossible' }, unsure: { note: 'pregPossible' } }, refs: ['NHS-MISSED'] },
+          { id: 'pain', when: { yes: up('review', 'appointment') }, refs: ['NHS-PELVIC', 'NHS-ECTOPIC'] }
+        ],
+        // A late or missed period, pain or unusual bleeding, and a possible pregnancy together: same-day care.
+        combos: [{ id: 'pregPain', all: { preg: ['yes', 'unsure'], pain: ['yes'] }, then: up('urgent', 'sameDay'), refs: ['NHS-ECTOPIC', 'NHS-PELVIC'] }],
+        refs: ['NHS-MISSED', 'NHS-ECTOPIC', 'NHS-PELVIC']
+      },
+      {
+        id: 'SH-CHG-01', version: '0.1.0', scenario: 'chg', priority: 5, status: 'draft', approval: notReviewed(),
+        triggers: ['A day on which the symptom "irregular periods" or "changes in bleeding" is recorded.',
+          'For people who track periods: at least REPEATED of their recent recorded cycles are shorter than CYCLE_SHORT or longer than CYCLE_LONG days, or a recent recorded period lasted more than LONG_PERIOD_DAYS days.'],
+        base: up('review', 'appointment'),
+        questions: [
+          { id: 'between', when: { yes: up('review', 'appointment') }, refs: ['NHS-IRREG'] },
+          { id: 'longer', when: { yes: up('review', 'appointment') }, refs: ['NHS-IRREG'] },
+          { id: 'other', when: { yes: up('review', 'appointment') }, refs: ['NHS-IRREG'] }
+        ],
+        refs: ['NHS-IRREG', 'NHS-MENO', 'FIGO-2018']
+      }
+    ];
+
+    function rule(id) { for (var i = 0; i < RULES.length; i++) if (RULES[i].id === id) return RULES[i]; return null; }
+    function question(r, id) { for (var i = 0; i < r.questions.length; i++) if (r.questions[i].id === id) return r.questions[i]; return null; }
+
+    /** True only with a documented approval: the word "approved", a named reviewer and a real review date. */
+    function approved(r) {
+      var a = r && r.approval;
+      return !!a && a.state === 'approved' && typeof a.reviewer === 'string' && a.reviewer.trim().length > 0 && Core.isDate(a.date);
+    }
+    /** 'live' = approved and shown to everyone; 'demo' = shown only because the demonstration is switched on; 'off' = not evaluated. */
+    function mode(r, demo) { return approved(r) ? 'live' : demo === true ? 'demo' : 'off'; }
+
+    /** The same day of the month, `months` earlier. 29 February falls back to 28 February. */
+    function monthsBack(date, months) {
+      var a = date.split('-'), y = +a[0], m = +a[1] - months, d = +a[2];
+      while (m < 1) { m += 12; y -= 1; }
+      var last = new Date(Date.UTC(y, m, 0)).getUTCDate();
+      if (d > last) d = last;
+      return y + '-' + (m < 10 ? '0' + m : m) + '-' + (d < 10 ? '0' + d : d);
+    }
+    function validLog(l) { return !!l && typeof l === 'object' && !!l.sym && typeof l.sym === 'object'; }
+    function bleedingNotPeriod(l) { return validLog(l) && l.flow === 'other'; }
+
+    /**
+     * Every place where a rule applies in these records. Pure: reads logs and periods, changes nothing.
+     * ctx: { logs, periods (clean and sorted), today, tracks (true when the person tracks periods) }
+     * Each instance: { key, ruleId, date, days, source: 'symptom' | 'flow' | 'calendar', facts, auto, flags }
+     *   key   = ruleId@date: answers are stored under it
+     *   auto  = questions the records already answer "yes" to: { questionId: { fact, ... } }
+     *   flags = things the person should check: [{ type, ... }]
+     */
+    function instances(ctx) {
+      var logs = ctx.logs || {}, periods = ctx.periods || [], today = ctx.today, out = [], byKey = {};
+      var dates = Object.keys(logs).filter(function (d) { return Core.isDate(d) && validLog(logs[d]); }).sort();
+      function add(ruleId, date, source, extra) {
+        var key = ruleId + '@' + date, inst = byKey[key];
+        if (!inst) { inst = byKey[key] = { key: key, ruleId: ruleId, date: date, days: [], source: source, facts: {}, auto: {}, flags: [] }; out.push(inst); }
+        if (extra && extra.day && inst.days.indexOf(extra.day) < 0) inst.days.push(extra.day);
+        return inst;
+      }
+      function lastStartBefore(date) { var s = null; periods.forEach(function (p) { if (p.start <= date) s = p.start; }); return s; }
+      function severePainOn(d) { var s = logs[d] && logs[d].sym; return !!s && (s.cramps === 'severe' || s.pelvicPain === 'severe'); }
+      function anyPainOn(d) { var s = logs[d] && logs[d].sym; return !!s && ('cramps' in s || 'pelvicPain' in s); }
+
+      dates.forEach(function (d) {
+        var l = logs[d], sym = l.sym, ep = Core.periodOn(periods, d), inst;
+
+        // SH-PAIN-01: the person marked the pain as severe.
+        if (severePainOn(d)) {
+          inst = add('SH-PAIN-01', d, 'symptom', { day: d });
+          inst.facts.ids = ['cramps', 'pelvicPain'].filter(function (id) { return sym[id] === 'severe'; });
+          // Heavy flow on the same day is one of the signs listed in the first question. It is pointed out, not decided on.
+          if (l.flow === 'heavy') inst.flags.push({ type: 'heavySameDay' });
+        }
+
+        // SH-PMB-01: the person recorded bleeding after menopause. Nothing else leads here.
+        if ('pmBleeding' in sym) {
+          inst = add('SH-PMB-01', d, 'symptom', { day: d });
+          var lastStart = lastStartBefore(d);
+          inst.facts.lastPeriodStart = lastStart;
+          if (lastStart && lastStart > monthsBack(d, PARAMS.PMB_MONTHS)) inst.flags.push({ type: 'periodWithin12', date: lastStart });
+          if (anyPainOn(d)) inst.auto.pain = { fact: 'painSameDay' };
+        }
+
+        // SH-HMB-01: heavy flow. Days inside one recorded period share an instance, named after the period's start.
+        if (l.flow === 'heavy') {
+          inst = add('SH-HMB-01', ep ? ep.start : d, 'flow', { day: d });
+          if (ep) {
+            var len = Core.length(ep);
+            if (len !== null && len > PARAMS.LONG_PERIOD_DAYS) inst.auto.longer = { fact: 'periodLength', days: len };
+            for (var e = Core.epoch(ep.start); e <= Core.epoch(Core.last(ep)); e++) {
+              if (severePainOn(Core.fromEpoch(e))) { inst.auto.pain = { fact: 'severePainInPeriod', date: Core.fromEpoch(e) }; break; }
+            }
+            // "Bleeding that is not a period", recorded between the previous period and this one.
+            var idx = periods.indexOf(ep), from = idx > 0 ? Core.last(periods[idx - 1]) : null;
+            if (from) for (var k = 0; k < dates.length; k++) {
+              if (dates[k] > from && dates[k] < ep.start && bleedingNotPeriod(logs[dates[k]])) { inst.auto.between = { fact: 'otherBleeding', date: dates[k] }; break; }
+            }
+          }
+        }
+
+        // SH-MISS-01 and SH-CHG-01: the person recorded it as a symptom.
+        if ('missedPeriods' in sym) add('SH-MISS-01', d, 'symptom', { day: d });
+        if ('irregularPeriods' in sym || 'bleedingChange' in sym) {
+          inst = add('SH-CHG-01', d, 'symptom', { day: d });
+          inst.facts.ids = ['irregularPeriods', 'bleedingChange'].filter(function (id) { return id in sym; });
+        }
+      });
+
+      // Patterns in the calendar, only for people who track periods and only from their own recorded cycles.
+      if (ctx.tracks && periods.length) {
+        var st = Core.stats(periods, today), latest = periods[periods.length - 1];
+        if (st.reason === 'passed') {
+          var miss = add('SH-MISS-01', latest.start, 'calendar');
+          miss.source = 'calendar';
+          miss.facts.lastStart = latest.start;
+          miss.facts.elapsed = Core.epoch(today) - Core.epoch(latest.start);
+          miss.facts.longest = st.max;
+          // How many expected periods have not been recorded, counted with the person's own longest recent cycle.
+          miss.facts.expectedMissed = Math.floor(miss.facts.elapsed / st.max);
+          if (miss.facts.expectedMissed >= PARAMS.MISSED_IN_ROW) miss.auto.three = { fact: 'calendarGap', count: miss.facts.expectedMissed, longest: st.max };
+        }
+        var out21 = st.used.filter(function (c) { return c.len < PARAMS.CYCLE_SHORT; }).length;
+        var out35 = st.used.filter(function (c) { return c.len > PARAMS.CYCLE_LONG; }).length;
+        var recent = periods.slice(-(Core.RULES.RECENT + 1)), longOnes = recent.filter(function (p) { var n = Core.length(p); return n !== null && n > PARAMS.LONG_PERIOD_DAYS; });
+        if (out21 + out35 >= PARAMS.REPEATED || longOnes.length) {
+          var chg = add('SH-CHG-01', latest.start, 'calendar');
+          chg.source = 'calendar';
+          chg.facts.cycles = st.used.length;
+          chg.facts.outOfRange = out21 + out35 >= PARAMS.REPEATED ? out21 + out35 : 0;
+          chg.facts.longPeriods = longOnes.map(function (p) { return { start: p.start, days: Core.length(p) }; });
+          if (longOnes.length) chg.auto.longer = { fact: 'periodLength', days: Core.length(longOnes[longOnes.length - 1]), date: longOnes[longOnes.length - 1].start };
+        }
+        // "Bleeding that is not a period" recorded since the second-to-last period started.
+        var chgInst = byKey['SH-CHG-01@' + latest.start];
+        if (chgInst && chgInst.source === 'calendar') {
+          var since = periods.length > 1 ? Core.last(periods[periods.length - 2]) : null;
+          if (since) for (var j = 0; j < dates.length; j++) {
+            if (dates[j] > since && !Core.periodOn(periods, dates[j]) && bleedingNotPeriod(logs[dates[j]])) { chgInst.auto.between = { fact: 'otherBleeding', date: dates[j] }; break; }
+          }
+        }
+      }
+      return out;
+    }
+
+    function rank(list, v) { var i = list.indexOf(v); return i < 0 ? 0 : i; }
+    function cleanOne(r, raw) {
+      var out = {};
+      if (!r || !raw || typeof raw !== 'object' || Array.isArray(raw)) return out;
+      r.questions.forEach(function (q) { if (ANSWERS.indexOf(raw[q.id]) >= 0) out[q.id] = raw[q.id]; });
+      return out;
+    }
+    /** Stored follow-up answers made safe to use: only known rules, real dates, known questions and the three answers. */
+    function cleanAnswers(raw) {
+      var out = {};
+      if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return out;
+      Object.keys(raw).forEach(function (key) {
+        var m = /^(SH-[A-Z]+-\d{2})@(\d{4}-\d{2}-\d{2})$/.exec(key), r = m ? rule(m[1]) : null;
+        if (!r || !Core.isDate(m[2])) return;
+        var one = cleanOne(r, raw[key]);
+        if (Object.keys(one).length) out[key] = one;
+      });
+      return out;
+    }
+    /** Answers whose trigger is no longer in the records are dropped. Returns a new object. */
+    function prune(answers, list) {
+      var keep = {}, out = {};
+      list.forEach(function (i) { keep[i.key] = true; });
+      Object.keys(answers || {}).forEach(function (k) { if (keep[k]) out[k] = answers[k]; });
+      return out;
+    }
+
+    /**
+     * The draft result for one instance and the answers given so far.
+     *  - An answer can raise the category or the action, never lower it below the rule's base.
+     *  - A question left out or answered "not sure" raises nothing by itself (unless the rule says so) and
+     *    marks the result incomplete, so that it is never read as "all clear".
+     *  - Where the records already say "yes" and the answer says "no", the two disagree: the record is used
+     *    (the more cautious reading) and the disagreement is flagged for the person to check.
+     */
+    function evaluate(inst, given) {
+      var r = rule(inst.ruleId), ans = cleanOne(r, given), level = r.base.level, action = r.base.action;
+      var reasons = [], notes = [], flags = inst.flags.slice(), open = 0, eff = {};
+      function raise(o) {
+        if (o.level && rank(LEVELS, o.level) > rank(LEVELS, level)) level = o.level;
+        if (o.action && rank(ACTIONS, o.action) > rank(ACTIONS, action)) action = o.action;
+        if (o.note && notes.indexOf(o.note) < 0) notes.push(o.note);
+      }
+      r.questions.forEach(function (q) {
+        var a = ans[q.id], auto = inst.auto[q.id], from = 'answer';
+        if (auto && a !== 'yes') {
+          if (a === 'no') flags.push({ type: 'contradiction', q: q.id, fact: auto.fact });
+          a = 'yes'; from = 'record';
+        }
+        eff[q.id] = a || null;
+        if (!a || a === 'unsure') open += 1;
+        if (!a) return;
+        var o = q.when[a];
+        if (!o) return;
+        raise(o);
+        reasons.push({ q: q.id, from: from, value: a, fact: from === 'record' ? auto : null });
+      });
+      (r.combos || []).forEach(function (c) {
+        var hit = Object.keys(c.all).every(function (qid) { return c.all[qid].indexOf(eff[qid]) >= 0; });
+        if (hit) { raise(c.then); reasons.push({ combo: c.id, from: 'answer' }); }
+      });
+      return { key: inst.key, ruleId: r.id, ruleVersion: r.version, setVersion: VERSION, scenario: r.scenario, date: inst.date, days: inst.days.slice().sort(),
+        source: inst.source, facts: inst.facts, level: level, action: action, reasons: reasons, notes: notes, flags: flags,
+        answered: Object.keys(ans).length, open: open, total: r.questions.length, complete: open === 0,
+        answers: ans, auto: inst.auto, status: r.status, approved: approved(r), refs: r.refs.slice() };
+    }
+
+    /** Most pressing first: category, then action, then the rule's own priority, then the most recent date. */
+    function prioritize(results) {
+      return results.slice().sort(function (a, b) {
+        var d = rank(LEVELS, b.level) - rank(LEVELS, a.level);
+        if (d) return d;
+        d = rank(ACTIONS, b.action) - rank(ACTIONS, a.action);
+        if (d) return d;
+        d = rule(a.ruleId).priority - rule(b.ruleId).priority;
+        if (d) return d;
+        return a.date < b.date ? 1 : a.date > b.date ? -1 : 0;
+      });
+    }
+
+    /**
+     * Everything to show: instances of rules that may be shown (approved, or the demonstration is on),
+     * evaluated with the stored answers and sorted. With the demonstration off and no approved rule this is [].
+     */
+    function review(ctx, answers, demo) {
+      var list = instances(ctx).filter(function (i) { return mode(rule(i.ruleId), demo) !== 'off'; });
+      return prioritize(list.map(function (i) { var res = evaluate(i, (answers || {})[i.key]); res.mode = mode(rule(i.ruleId), demo); return res; }));
+    }
+
+    // ---------- messages and notifications: the policy, not the delivery ----------
+    // Three kinds are kept apart:
+    //   'safety'   an in-app safety message from a rule in the 'routine' or 'review' category
+    //   'urgent'   possibly urgent guidance from a rule in the 'urgent' category
+    //   'reminder' an optional routine reminder (period, daily log, education)
+    // This prototype has no push notifications at all. The policy says what a later version may and may not do.
+    var Notice = (function () {
+      var PUSH_BUILT = false;   // nothing in this prototype can send a notification
+      var KINDS = {
+        safety: { inApp: true, push: 'never', lockScreen: 'generic', needsClinicalApproval: true },
+        urgent: { inApp: true, push: 'never-alone', lockScreen: 'generic', needsClinicalApproval: true },
+        reminder: { inApp: false, push: 'opt-in', lockScreen: 'generic-unless-chosen', needsClinicalApproval: false }
+      };
+      function kindOf(result) { return result.level === 'urgent' ? 'urgent' : 'safety'; }
+      /**
+       * What may happen for one safety result. settings: { demo, pushAllowed }
+       * inApp is the only way a safety message is ever delivered here; push is always false in this version.
+       */
+      function plan(result, settings) {
+        var s = settings || {}, kind = kindOf(result), k = KINDS[kind], blocked = [];
+        var show = result.approved || s.demo === true;
+        if (!result.approved) blocked.push('not-clinically-approved');
+        if (!PUSH_BUILT) blocked.push('push-not-built');
+        // A safety message never depends on a notification: it is in the app first, and a notification could only ever be an extra.
+        var push = PUSH_BUILT && result.approved && k.push === 'never-alone' && s.pushAllowed === true && show;
+        return { kind: kind, inApp: show, label: result.approved ? 'live' : show ? 'demo' : 'hidden', push: push, automaticAlert: false,
+          lockScreen: 'generic', detailsOnLockScreen: false, blockedBy: blocked };
+      }
+      /** What may happen for an optional reminder. settings: { enabled, discreet, pushAllowed } */
+      function reminder(settings) {
+        var s = settings || {}, blocked = [];
+        if (!PUSH_BUILT) blocked.push('push-not-built');
+        if (!s.enabled) blocked.push('switched-off');
+        return { kind: 'reminder', inApp: false, push: PUSH_BUILT && s.enabled === true && s.pushAllowed === true, automaticAlert: false,
+          lockScreen: s.discreet === false ? 'chosen-wording' : 'generic', detailsOnLockScreen: s.discreet === false, blockedBy: blocked };
+      }
+      return { PUSH_BUILT: PUSH_BUILT, KINDS: KINDS, kindOf: kindOf, plan: plan, reminder: reminder };
+    })();
+
+    return { VERSION: VERSION, RULESET_DATE: RULESET_DATE, LEVELS: LEVELS, ACTIONS: ACTIONS, ANSWERS: ANSWERS, REFS: REFS, PARAMS: PARAMS, RULES: RULES,
+      rule: rule, question: question, approved: approved, mode: mode, monthsBack: monthsBack, instances: instances, cleanAnswers: cleanAnswers, prune: prune,
+      evaluate: evaluate, prioritize: prioritize, review: review, Notice: Notice };
+  })();
+  // </safety-core>
+
   var LANGS = ['ne', 'en']; // To add a language: list it here, add its text to APP and WEB, and add a button in the page header.
   var S = { lang: /^ne/i.test(navigator.language || '') ? 'ne' : 'en', theme: 'system', profile: freshProfile(), screen: 'goals', from: 'home',
     logs: {}, periods: [], notice: null, logDate: null, cal: null, daySheet: null, sheetMsg: null,
-    picker: null, pickerFor: 'last', pickerId: null, confirm: null, focusBack: null, saveFailed: false, say: null, voiceMsg: null, remoteOk: false, sayAsk: null };
+    picker: null, pickerFor: 'last', pickerId: null, confirm: null, focusBack: null, safety: { demo: false, answers: {} }, follow: null, careFrom: null, saveFailed: false, say: null, voiceMsg: null, remoteOk: false, sayAsk: null };
 
   // Kept in this browser's local storage only. It is not encrypted, it is not sent anywhere,
   // and it is lost when browser data is cleared. The page works without it.
-  // Saved shape (v: 3): { v, lang, theme, profile, logs: { 'YYYY-MM-DD': entry }, periods: [{ start, end | null, gap?, answer? }], notice }
+  // Saved shape (v: 3): { v, lang, theme, profile, logs: { 'YYYY-MM-DD': entry }, periods: [{ start, end | null, gap?, answer? }], notice, safety? }
+  // safety is written only while the demonstration of draft follow-up questions is on: { demo: true, answers: { 'RULE-ID@YYYY-MM-DD': { question: 'yes' | 'no' | 'unsure' } } }
   function loadSaved() {
     var saved = null;
-    S.profile = freshProfile(); S.logs = {}; S.periods = []; S.notice = null;
+    S.profile = freshProfile(); S.logs = {}; S.periods = []; S.notice = null; S.safety = { demo: false, answers: {} }; S.follow = null;
     try { saved = JSON.parse(localStorage.getItem(STORE) || 'null'); } catch (e) { saved = null; }
     if (!saved || typeof saved !== 'object') return;
     if (LANGS.indexOf(saved.lang) >= 0) S.lang = saved.lang;
@@ -982,13 +1728,20 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--m
       delete S.logs[d].fromAnswer;
       tidy(d);
     });
+    // Follow-up answers are kept only while the demonstration is on, and only for records that still exist.
+    if (saved.safety && typeof saved.safety === 'object' && saved.safety.demo === true) {
+      S.safety = { demo: true, answers: Safety.cleanAnswers(saved.safety.answers) };
+      pruneSafety();
+    }
   }
   loadSaved();
   S.screen = S.profile.done ? 'home' : 'goals';
   /** Writes everything to this browser's storage. If the browser refuses, the screen says so (see screen()). */
   function save() {
     try {
-      localStorage.setItem(STORE, JSON.stringify({ v: 3, lang: S.lang, theme: S.theme, profile: S.profile, logs: S.logs, periods: S.periods, notice: S.notice }));
+      var out = { v: 3, lang: S.lang, theme: S.theme, profile: S.profile, logs: S.logs, periods: S.periods, notice: S.notice };
+      if (S.safety.demo) out.safety = { demo: true, answers: S.safety.answers };
+      localStorage.setItem(STORE, JSON.stringify(out));
       S.saveFailed = false;
     } catch (e) { S.saveFailed = true; }
   }
@@ -1207,7 +1960,7 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--m
     }).join('') + note(t('reminders.notActiveYet'), 'bell') + '</div>';
   }
   function privacyList() {
-    return [['stored', 'log'], ['where', 'lock'], ['lost', 'alert'], ['proto', 'info'], ['delete', 'trash'], ['notifications', 'bell'], ['listen', 'speaker'], ['adult', 'person'], ['notDiagnosis', 'info']].map(function (p) {
+    return [['stored', 'log'], ['where', 'lock'], ['lost', 'alert'], ['proto', 'info'], ['delete', 'trash'], ['notifications', 'bell'], ['listen', 'speaker'], ['followup', 'shield'], ['adult', 'person'], ['notDiagnosis', 'info']].map(function (p) {
       return '<div class="priv"><span class="dot">' + ic(p[1], 22) + '</span><div><p class="q">' + esc(t('privacy.' + p[0] + '.title')) + '</p><p class="muted">' + esc(t('privacy.' + p[0] + '.body')) + '</p></div></div>';
     }).join('');
   }
@@ -1233,7 +1986,7 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--m
     }).join('') + '</nav>';
   }
   function header(title, sub, right, back) {
-    return '<div class="scr-head"><div class="bar">' + (back ? '<button type="button" class="icon-btn" aria-label="' + esc(t('common.back')) + '"' + act('closeSettings') + '>' + ic('left') + '</button>' : '') +
+    return '<div class="scr-head"><div class="bar">' + (back ? '<button type="button" class="icon-btn" aria-label="' + esc(t('common.back')) + '"' + act(back === true ? 'closeSettings' : back) + '>' + ic('left') + '</button>' : '') +
       '<div class="grow"><h2>' + esc(title) + '</h2>' + (sub ? '<p class="lbl">' + esc(sub) + '</p>' : '') + '</div>' + sayBtn() + (right || '') + '</div></div>';
   }
   function home() {
@@ -1254,16 +2007,16 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--m
     if (p.goals.indexOf('education') >= 0) lines.push(t('home.educationNote'));
     var overview = lines.map(function (line, i) { return '<p' + (i === 0 ? ' class="q"' : '') + '>' + esc(line) + '</p>'; }).join('');
     return header(t('home.greeting.' + greet), longDate(now), '<button type="button" class="icon-btn" aria-label="' + esc(t('home.openSettings')) + '"' + act('openSettings') + '>' + ic('person') + '</button>') +
-      '<div class="scr-body" id="scr-body">' + note(t('home.previewNotice')) + noticeCard() + card(t('home.overview'), 'heart', overview, 'rose') +
+      '<div class="scr-body" id="scr-body">' + note(t('home.previewNotice')) + noticeCard() + homeSafety() + card(t('home.overview'), 'heart', overview, 'rose') +
       '<button type="button" class="btn"' + act('goLog') + '>' + ic('plus', 22) + esc(t('home.logToday')) + '</button>' +
-      todayCard() +
+      todayCard() + careCard() +
       card(t('home.insightTitle'), 'learn', '<p>' + esc(t('home.tips.' + (epoch(now) % 3))) + '</p><p class="small">' + esc(t('home.draftLabel')) + '</p>', 'sage') +
       '</div>' + tabBar();
   }
   function learn() {
     var rows = '';
     for (var i = 1; i <= 10; i++) rows += '<div class="row" style="align-items: center"><span class="num">' + num(i) + '</span><p>' + esc(t('learn.categories.' + i)) + '</p></div>';
-    return header(t('learn.title')) + '<div class="scr-body" id="scr-body"><p>' + esc(t('learn.intro')) + '</p>' + note(t('learn.draftNotice')) +
+    return header(t('learn.title')) + '<div class="scr-body" id="scr-body"><p>' + esc(t('learn.intro')) + '</p>' + note(t('learn.draftNotice')) + careLink() +
       card(t('learn.topics'), 'learn', rows) + note(t('common.comingStage', { n: num(6) })) + '</div>' + tabBar();
   }
   function settings() {
@@ -1273,8 +2026,9 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--m
     return header(t('settings.title'), '', '', true) + '<div class="scr-body" id="scr-body">' +
       card(t('settings.language'), 'globe', langs) + card(t('settings.appearance'), 'sun', themes) + card(t('settings.goals'), 'heart', goalPicker()) +
       (tracksPeriods() ? card(t('settings.cycle'), 'droplet', cycleForm()) : '') + card(t('settings.reminders'), 'bell', reminderForm()) +
+      card(t('settings.safety'), 'alert', '<p>' + esc(t('settings.safetyBody')) + '</p>' + demoSwitch() + careLink()) +
       card(t('settings.privacy'), 'shield', '<p>' + esc(t('settings.privacyBody')) + '</p><p>' + esc(t('privacy.proto.body')) + '</p><p class="muted">' + esc(t('settings.exportLater')) + '</p><button type="button" class="btn danger"' + act('askErase') + '>' + ic('trash', 22) + esc(t('settings.deleteAll')) + '</button>') +
-      card(t('settings.about'), 'info', '<p class="q">' + esc(t('app.name')) + ' · ' + esc(t('settings.version', { version: num('0.2.1') })) + '</p><p class="muted">' + esc(t('settings.prototype')) + '</p><p class="muted">' + esc(t('adult.notice')) + '</p>') + '</div>';
+      card(t('settings.about'), 'info', '<p class="q">' + esc(t('app.name')) + ' · ' + esc(t('settings.version', { version: num('0.3.1') })) + '</p><p class="muted">' + esc(t('settings.prototype')) + '</p><p class="muted">' + esc(t('adult.notice')) + '</p>') + '</div>';
   }
 
   // ---------- listening: reads the screen aloud with the device's own voice ----------
@@ -1302,32 +2056,79 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--m
     // No listed voice fits. For English the device's default voice is used; for Nepali there is nothing to read with.
     return lang === 'ne' ? null : { voice: null, substitute: false, remote: false };
   }
+  var kept = [];        // utterances still to be spoken; some browsers lose their events if nothing holds on to them
+  var emptyTries = 0;   // taps made while the browser's list of voices was still empty
+  /** Stops any reading. Returns true if something was actually playing or queued. */
   function stopSpeech() {
+    var busy = false;
     speechRun += 1;
-    if (synth) { try { synth.cancel(); } catch (e) { /* ignore */ } }
+    kept = [];
+    // cancel() is called only when there is something to cancel. In Safari, a cancel() followed straight away
+    // by speak() can swallow the new speech, and until now every Listen tap did exactly that.
+    if (synth) { try { busy = !!(synth.speaking || synth.pending || synth.paused); if (busy) synth.cancel(); } catch (e) { /* ignore */ } }
     S.say = null;
+    return busy;
+  }
+  /**
+   * Turns the text of a screen into a few flowing passages for the voice.
+   * Before, every sentence and every label was handed over as a separate utterance, and the voice stopped and
+   * restarted between each of them. Now sentences stay together, a run of short labels is read as one list
+   * with commas, and symbols that are not words are left out.
+   */
+  function spokenPassages(text) {
+    var stop = S.lang === 'ne' ? '\u0964' : '.', limit = 220;
+    var lines = text.replace(/\u00a0/g, ' ').split('\n').map(function (x) {
+      return x.replace(/\s*[\u2014\u2013\u00b7\u2022|]\s*/g, ', ').replace(/\s+/g, ' ').replace(/^[,\s]+|[,\s]+$/g, '');
+    }).filter(function (x) { return /[0-9A-Za-z\u0900-\u097F]/.test(x); });
+    var sentences = lines.map(function (s, i) {
+      if (/[\u0964.!?:;,]$/.test(s)) return s;
+      var next = lines[i + 1];
+      return s + (s.length <= 40 && next && next.length <= 40 && !/[\u0964.!?]$/.test(next) ? ',' : stop);
+    });
+    var out = [], cur = '';
+    var close = function (p) { return p.replace(/[,:;]$/, stop); };
+    sentences.forEach(function (s) {
+      if (cur && cur.length + s.length + 1 > limit) { out.push(close(cur)); cur = s; } else cur = cur ? cur + ' ' + s : s;
+    });
+    if (cur) out.push(close(cur));
+    return out;
   }
   function speak(text, where) {
-    stopSpeech();
+    var wasBusy = stopSpeech(), listed = [];
     S.voiceMsg = null;
-    var choice = synth ? voiceFor(S.lang) : null;
-    if (!choice) { S.voiceMsg = 'voice.none'; return; }
+    if (!synth) { S.voiceMsg = 'voice.none'; return; }
+    try { listed = synth.getVoices() || []; } catch (e) { /* ignore */ }
+    var choice = voiceFor(S.lang);
+    if (!choice) {
+      // Some browsers fill their list of voices late. An empty list on the first taps means "not ready yet", not "none".
+      if (!listed.length && emptyTries < 2) { emptyTries += 1; S.voiceMsg = 'voice.wait'; } else S.voiceMsg = 'voice.none';
+      return;
+    }
+    emptyTries = 0;
     if (choice.remote && !S.remoteOk) { S.voiceMsg = 'voice.remote'; S.sayAsk = where; return; }
     if (choice.substitute) S.voiceMsg = 'voice.hindi';
-    var run = speechRun;
-    var finish = function () { if (run === speechRun) { S.say = null; redraw(); } };
-    var pieces = text.replace(/—/g, ' ').replace(/([।.!?])\s+/g, '$1\n').split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
-    try {
-      pieces.forEach(function (piece, i) {
-        var u = new SpeechSynthesisUtterance(piece);
-        if (choice.voice) { u.voice = choice.voice; u.lang = choice.voice.lang; } else u.lang = 'en';
-        u.rate = 0.92;
-        if (i === pieces.length - 1) u.onend = finish;
-        u.onerror = finish;
-        synth.speak(u);
-      });
-      if (pieces.length) S.say = where;
-    } catch (e) { S.say = null; S.voiceMsg = 'voice.none'; }
+    var run = speechRun, passages = spokenPassages(text), left = passages.length;
+    if (!left) return;
+    var finish = function () { if (run === speechRun) { kept = []; S.say = null; redraw(); } };
+    var begin = function () {
+      if (run !== speechRun) return;
+      try {
+        passages.forEach(function (passage) {
+          var u = new SpeechSynthesisUtterance(passage);
+          if (choice.voice) { u.voice = choice.voice; u.lang = choice.voice.lang; } else u.lang = 'en';
+          u.rate = 0.92;
+          u.onend = function () { left -= 1; if (left <= 0) finish(); };
+          // Our own Stop arrives here as "interrupted" or "canceled". That is not a failure.
+          u.onerror = function (event) { if (event && (event.error === 'interrupted' || event.error === 'canceled')) return; finish(); };
+          kept.push(u);
+          synth.speak(u);
+        });
+      } catch (e) { kept = []; S.voiceMsg = 'voice.none'; if (run === speechRun) { S.say = null; redraw(); } }
+    };
+    S.say = where;
+    // The first speech of a visit must start inside the tap itself, so there is normally no waiting here.
+    // Only when other reading had to be cancelled first does Safari need a moment before it accepts more.
+    if (wasBusy) setTimeout(begin, 150); else begin();
   }
   function sayBtn() {
     var on = S.say === 'app';
@@ -1336,6 +2137,13 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--m
   function appText() {
     var out = [], heads = appEl.querySelectorAll('.scr-head h2, .scr-head .lbl'), body = document.getElementById('scr-body');
     for (var i = 0; i < heads.length; i++) out.push(heads[i].textContent);
+    // Draft safety results and follow-up answers are never handed to a voice that works over the internet.
+    var choice = synth ? voiceFor(S.lang) : null, hide = choice && choice.remote && body ? body.querySelectorAll('[data-private]') : [];
+    for (var h = 0; h < hide.length; h++) hide[h].hidden = true;
+    try { return out.concat(appBodyText(body)).join('\n'); } finally { for (var u = 0; u < hide.length; u++) hide[u].hidden = false; }
+  }
+  function appBodyText(body) {
+    var out = [];
     if (body && S.screen === 'calendar') {
       for (var k = 0; k < body.children.length; k++) out.push(body.children[k].classList.contains('cal') ? calSpoken() : body.children[k].innerText);
     } else if (body) out.push(body.innerText);
@@ -1349,9 +2157,9 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--m
 
   // ---------- daily log (in this web preview; the phone app gets it in Milestones 2 to 4) ----------
   var SYM = {
-    period: ['cramps', 'backPain', 'headache', 'bloating', 'breast', 'fatigue', 'nausea', 'acne', 'moodChanges', 'sleepTrouble', 'other'],
-    peri: ['irregularPeriods', 'missedPeriods', 'bleedingChange', 'hotFlashes', 'nightSweats', 'sleepTrouble', 'moodChanges', 'anxiety', 'dryness', 'headache', 'fatigue', 'brainFog', 'joint', 'other'],
-    meno: ['hotFlashes', 'nightSweats', 'sleepTrouble', 'moodChanges', 'dryness', 'urinary', 'fatigue', 'joint', 'concentration']
+    period: ['cramps', 'backPain', 'headache', 'bloating', 'breast', 'fatigue', 'nausea', 'acne', 'moodChanges', 'sleepTrouble', 'missedPeriods', 'other'],
+    peri: ['irregularPeriods', 'missedPeriods', 'bleedingChange', 'hotFlashes', 'nightSweats', 'sleepTrouble', 'moodChanges', 'anxiety', 'dryness', 'headache', 'fatigue', 'brainFog', 'joint', 'pelvicPain', 'other'],
+    meno: ['hotFlashes', 'nightSweats', 'sleepTrouble', 'moodChanges', 'dryness', 'urinary', 'fatigue', 'joint', 'concentration', 'pelvicPain', 'pmBleeding']
   };
   var FLOWS = ['none', 'spotting', 'light', 'medium', 'heavy'];
   var SEVS = ['mild', 'moderate', 'severe'];
@@ -1446,7 +2254,7 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--m
           seg('sev', SEVS.map(function (s) { return id + '_' + s; }), l.sym[id] ? id + '_' + l.sym[id] : null, function (v) { return t('logx.sev.' + v.split('_')[1]); }) + '</div>';
       }).join('') + '</div>';
     }
-    body += card(t('logx.symptoms'), 'heart', sym);
+    body += card(t('logx.symptoms'), 'heart', sym) + followCard(forDay(d)) + careLink();
 
     body += card(t('logx.mood'), 'sun', '<div class="chips">' + MOODS.map(function (m) { return chip('mood', m, l.mood === m, t('logx.moods.' + m)); }).join('') + '</div>' +
       '<p class="q">' + esc(t('logx.energy')) + '</p>' + seg('energy', [1, 2, 3, 4, 5], l.energy, function (v) { return num(v); }, 'five') +
@@ -1489,6 +2297,7 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--m
   function insightsScreen() {
     var dates = Object.keys(S.logs).filter(function (d) { return validLog(S.logs[d]); }).sort().reverse(), body = '<p>' + esc(t('insights.intro')) + '</p>' + noticeCard(), st = cycleStats();
     if (tracksPeriods() || S.periods.length) body += cycleCard(st) + estimateCard(st);
+    body += followCard(patterns(), 'sf.ins.title');
     if (!dates.length) {
       body += '<section class="card"><p class="muted">' + esc(t('ins.empty')) + '</p><button type="button" class="btn"' + act('goLog') + '>' + ic('plus', 22) + esc(t('home.logToday')) + '</button></section>';
     } else {
@@ -1555,7 +2364,8 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--m
       if (m.est) sets.est.push(num(d));
       if (m.log) sets.log.push(num(d));
     }
-    out.push(t('date.monthYear', { month: t('date.months.' + cm.m), year: num(cm.y) }) + '.');
+    var dot = S.lang === 'ne' ? '\u0964' : '.';
+    out.push(t('date.monthYear', { month: t('date.months.' + cm.m), year: num(cm.y) }) + dot);
     ['period', 'spotting', 'est', 'log'].forEach(function (k) { if (sets[k].length) out.push(t('cal.legend.' + k) + ': ' + sets[k].join(', ') + '.'); });
     if (out.length === 1) out.push(t('cal.sayNone'));
     return out.join('\n');
@@ -1611,6 +2421,7 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--m
       else if (!future && showsBleeding(d)) inner += bleedBlock(l);
       inner += sheetMsg();
       if (S.profile.goals.indexOf('postmenopause') >= 0) inner += pmNote();
+      inner += followCard(forDay(d));
       inner += '<div class="stack"><p class="lbl">' + esc(t('cal.dayLog')) + '</p>' +
         (l && hasOther(l) ? summarize(l, true).map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') : '<p class="muted">' + esc(t('cal.nothing')) + '</p>') +
         (future ? '' : '<button type="button" class="btn sec"' + act('dEdit') + '>' + ic('log', 22) + esc(t('cal.edit')) + '</button>') +
@@ -1663,6 +2474,7 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--m
   }
   function screen() {
     var html;
+    SF = Safety.review(safetyCtx(), S.safety.answers, S.safety.demo);
     switch (S.screen) {
       case 'home': html = home(); break;
       case 'calendar': html = calendarScreen(); break;
@@ -1670,12 +2482,167 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--m
       case 'insights': html = insightsScreen(); break;
       case 'learn': html = learn(); break;
       case 'prefs': html = settings(); break;
+      case 'care': html = careScreen(); break;
       default: html = onboarding();
     }
     // Storage can be full, switched off or blocked. Say so instead of losing the change quietly.
     if (S.saveFailed) html = html.replace('id="scr-body">', 'id="scr-body"><p class="note warn" id="save-warn" role="alert">' + ic('alert', 20) + '<span>' + esc(t('errors.saveFailed')) + '</span></p>');
     // The last sheet in this list is the one on top.
-    return html + (S.daySheet ? daySheet() : '') + (S.picker ? picker() : '') + (S.confirm ? confirmSheet() : '');
+    return html + (S.daySheet ? daySheet() : '') + (S.follow ? followSheet() : '') + (S.picker ? picker() : '') + (S.confirm ? confirmSheet() : '');
+  }
+
+  // ---------- Sprint 2: "When to Seek Care" and the demonstration of draft follow-up questions ----------
+  // The information screen is always available and is not driven by any rule.
+  // Everything that comes from a draft rule (follow-up questions, categories, draft guidance) is shown only while
+  // the demonstration is switched on, and is labelled as a draft each time. See Safety.mode() in the safety block.
+  var SF = [];                 // the draft results to show on this drawing of the screen; [] while the demonstration is off
+  var HOME_DAYS = 7;           // display choice, not a clinical one: Home lists day results from this many days back
+  var SEC_REFS = { bleed: ['NHS-HMB', 'CDC-HMB'], change: ['NHS-MISSED', 'NHS-IRREG'], peri: ['NHS-MENO', 'AMS-BLEED'], pmb: ['NHS-PMB', 'NICE-NG12'], urgent: ['NHS-PELVIC', 'NHS-ECTOPIC', 'NHS-PAIN'] };
+  var SEC_ICON = { bleed: 'droplet', change: 'calendar', peri: 'sun', pmb: 'info', urgent: 'alert' };
+
+  /** Numbers that appear in safety wording come from the rule set, written in the digits of the chosen language. */
+  function sp(extra) {
+    var P = Safety.PARAMS, v = { months: num(P.PMB_MONTHS), longDays: num(P.LONG_PERIOD_DAYS), short: num(P.CYCLE_SHORT), long: num(P.CYCLE_LONG), row: num(P.MISSED_IN_ROW), amb: num(102) };
+    for (var k in extra || {}) v[k] = extra[k];
+    return v;
+  }
+  function fillText(s, vars) { return String(s).replace(/\{\{(\w+)\}\}/g, function (m, name) { return name in vars ? vars[name] : m; }); }
+  function tp(key, extra) { return t(key, sp(extra)); }
+  function listOf(key) { var a = lookup(WEB[S.lang], key); return Array.isArray(a) ? a : []; }
+  function bullets(items) { return '<ul class="fl-items">' + items.map(function (x) { return '<li>' + esc(fillText(x, sp())) + '</li>'; }).join('') + '</ul>'; }
+  function refName(id) { var r = Safety.REFS[id]; return r.org + ': ' + r.title; }
+  /** Source names stay in English in both languages; they are marked so that screen readers switch voice. */
+  function srcLine(ids) { return '<p class="small muted">' + esc(t('care.src.label')) + '<span class="src" lang="en">' + esc(ids.map(refName).join(' · ')) + '</span></p>'; }
+
+  function safetyCtx() { return { logs: S.logs, periods: S.periods, today: today(), tracks: tracksPeriods() }; }
+  /** Follow-up answers belong to the record that raised the question: when that record goes, they go. */
+  function pruneSafety() {
+    if (!S.safety.demo) { S.safety.answers = {}; S.follow = null; return; }
+    var list = Safety.instances(safetyCtx());
+    S.safety.answers = Safety.prune(S.safety.answers, list);
+    if (S.follow && !list.some(function (i) { return i.key === S.follow; })) S.follow = null;
+  }
+  function forDay(d) { return SF.filter(function (r) { return r.source !== 'calendar' && r.days.indexOf(d) >= 0; }); }
+  function patterns() { return SF.filter(function (r) { return r.source === 'calendar'; }); }
+  function mayShow(r) { return Safety.Notice.plan(r, { demo: S.safety.demo }).inApp; }
+
+  function levelTag(res) { return '<span class="tg lv lv-' + res.level + '">' + esc(t('sf.level.' + res.level)) + '</span>'; }
+  function demoTag(res) { return res && res.approved ? '' : '<p class="small demo-tag">' + ic('info', 18) + '<span>' + esc(t('sf.tag.demo')) + '</span></p>'; }
+  function symNames(ids) { return (ids || []).map(function (id) { return t('logx.sym.' + id); }).join(', '); }
+  function whyText(res) {
+    var f = res.facts, s = res.scenario;
+    if (s === 'pain') return tp('sf.pain.why', { what: symNames(f.ids) });
+    if (s === 'pmb') return t('sf.pmb.why');
+    if (s === 'hmb') return tp('sf.hmb.why', { days: res.days.map(mediumDate).join(', ') });
+    if (s === 'miss') return res.source === 'calendar' ? tp('sf.miss.why.calendar', { date: mediumDate(f.lastStart), elapsed: days(f.elapsed) }) : t('sf.miss.why.symptom');
+    if (res.source !== 'calendar') return tp('sf.chg.why.symptom', { what: symNames(f.ids) });
+    var out = [];
+    if (f.outOfRange) out.push(tp('sf.chg.why.range', { n: num(f.outOfRange), m: num(f.cycles) }));
+    (f.longPeriods || []).forEach(function (p) { out.push(tp('sf.chg.why.long', { date: mediumDate(p.start), days: days(p.days) })); });
+    return out.join(' ');
+  }
+  function factText(a) {
+    return t('sf.fact.' + a.fact, { days: a.days ? days(a.days) : '', date: a.date ? mediumDate(a.date) : '', count: a.count ? num(a.count) : '', longest: a.longest ? days(a.longest) : '' });
+  }
+  /** The wording for the result's category; a rule without wording for a category uses the one below it. */
+  function msgText(res) {
+    for (var i = Safety.LEVELS.indexOf(res.level); i >= 0; i--) {
+      var key = 'sf.' + res.scenario + '.msg.' + Safety.LEVELS[i];
+      if (typeof lookup(WEB[S.lang], key) === 'string') return tp(key);
+    }
+    return '';
+  }
+  function actionNote(res) {
+    var urgent = res.level === 'urgent';
+    return '<p class="note' + (urgent ? ' warn' : '') + '">' + ic(urgent ? 'alert' : 'info', 20) + '<span>' + esc(tp('sf.action.' + res.action)) + '</span></p>';
+  }
+  function followRow(res) {
+    return '<div class="stack fl-row"><p class="q">' + esc(t('sf.' + res.scenario + '.title')) + '</p><p>' + levelTag(res) + '</p>' +
+      '<p class="small">' + esc(whyText(res)) + '</p>' + (res.level === 'urgent' ? actionNote(res) : '') +
+      '<p class="small muted">' + esc(t('sf.progress', { a: num(res.answered), n: num(res.total) })) + '</p>' +
+      '<button type="button" class="btn sec"' + act('openFollow', res.key) + '>' + esc(t(res.answered ? 'sf.btn.review' : 'sf.btn.answer')) + '</button></div>';
+  }
+  /** A card listing draft results. data-private keeps it away from an internet voice (see appText). */
+  function followCard(list, titleKey) {
+    list = list.filter(mayShow);
+    if (!list.length) return '';
+    return '<section class="card follow" data-private="1"><h4>' + ic('shield', 22) + esc(t(titleKey || 'sf.card.title')) + '</h4>' + demoTag(list[0]) +
+      list.map(followRow).join('') + '<p class="small">' + esc(t('sf.never')) + '</p></section>';
+  }
+  function homeSafety() {
+    var from = fromEpoch(epoch(today()) - HOME_DAYS);
+    return followCard(SF.filter(function (r) { return r.source === 'calendar' || r.days.some(function (d) { return d >= from; }); }).slice(0, 3), 'sf.home.title');
+  }
+  function careCard() {
+    return '<section class="card"><h4>' + ic('shield', 22) + esc(t('care.title')) + '</h4><p>' + esc(t('care.homeBody')) + '</p>' +
+      '<button type="button" class="btn sec"' + act('openCare') + '>' + esc(t('care.read')) + '</button></section>';
+  }
+  function careLink() { return '<button type="button" class="btn sec"' + act('openCare') + '>' + ic('shield', 22) + esc(t('care.open')) + '</button>'; }
+  function demoSwitch() {
+    return '<button type="button" class="tog" role="switch" aria-checked="' + S.safety.demo + '"' + act('demo') + '>' +
+      '<span class="opt-t" style="flex: 1"><b>' + esc(t('care.demo.sw.title')) + '</b><small>' + esc(t('care.demo.sw.desc')) + '</small></span>' +
+      '<span class="sw" aria-hidden="true"><i></i></span></button>';
+  }
+
+  /** The sheet with the optional questions and the draft guidance for one result. */
+  function followSheet() {
+    var res = null;
+    for (var i = 0; i < SF.length; i++) if (SF[i].key === S.follow) res = SF[i];
+    if (!res) return '';
+    var r = Safety.rule(res.ruleId), s = res.scenario, title = t('sf.' + s + '.title'), qkey = function (q) { return 'sf.' + s + '.q.' + q.id; };
+    var qs = r.questions.map(function (q, n) {
+      var text = tp(qkey(q) + '.t'), items = listOf(qkey(q) + '.items'), a = res.answers[q.id] || null, auto = res.auto[q.id];
+      return '<div class="stack fq" role="group" aria-label="' + esc(text) + '"><p class="q">' + num(n + 1) + '. ' + esc(text) + '</p>' +
+        (items.length ? bullets(items) : '') + (q.sensitive ? '<p class="small muted">' + esc(t('sf.sensitive')) + '</p>' : '') +
+        seg('fq', Safety.ANSWERS.map(function (v) { return q.id + '_' + v; }), a ? q.id + '_' + a : null, function (v) { return t('sf.ans.' + v.slice(v.lastIndexOf('_') + 1)); }) +
+        (auto ? '<p class="small">' + esc(t('sf.fromRecord') + ': ' + factText(auto)) + '</p>' : '') + '</div>';
+    }).join('');
+    var reasons = res.reasons.map(function (x) {
+      if (x.combo) return t('sf.' + s + '.combo.' + x.combo);
+      var from = x.from === 'record' ? t('sf.fromRecord') + ': ' + factText(x.fact) : t('sf.fromAnswer', { a: t('sf.ans.' + x.value) });
+      return tp(qkey({ id: x.q }) + '.short') + ' (' + from + ')';
+    });
+    var flags = res.flags.map(function (f) {
+      if (f.type === 'contradiction') return tp('sf.flag.contradiction', { q: tp(qkey({ id: f.q }) + '.t'), fact: factText(res.auto[f.q]) });
+      return tp('sf.flag.' + f.type, { date: f.date ? mediumDate(f.date) : '' });
+    });
+    var result = '<div class="stack fl-result" id="fl-result" role="status" aria-live="polite"><p class="lbl">' + esc(t('sf.result')) + '</p>' +
+      '<p>' + levelTag(res) + '</p><p class="small muted">' + esc(t('sf.levelNote.' + res.level)) + '</p>' +
+      '<p>' + esc(msgText(res)) + '</p>' + res.notes.map(function (n) { return '<p>' + esc(tp('sf.' + s + '.note.' + n)) + '</p>'; }).join('') + actionNote(res) +
+      (reasons.length ? '<p class="lbl">' + esc(t('sf.because')) + '</p><ul class="fl-items">' + reasons.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
+      (flags.length ? '<p class="lbl">' + esc(t('sf.check')) + '</p>' + flags.map(function (x) { return '<p class="note warn">' + ic('alert', 20) + '<span>' + esc(x) + '</span></p>'; }).join('') : '') +
+      (res.complete ? '' : '<p class="small" id="fl-open">' + esc(t('sf.incomplete', { n: num(res.open), total: num(res.total) })) + '</p>') +
+      '<p class="small"><b>' + esc(t('sf.never')) + '</b></p><p class="small muted">' + esc(t('sf.caveat')) + '</p>' + srcLine(res.refs) + '</div>';
+    return '<div class="sheet-bg"><div class="sheet" role="dialog" aria-modal="true" aria-label="' + esc(title) + '" data-private="1"><h4>' + esc(title) + '</h4>' +
+      (res.approved ? '' : '<p class="note warn">' + ic('alert', 20) + '<span>' + esc(t('sf.tag.demo')) + '</span></p>') +
+      '<div class="stack"><p class="lbl">' + esc(t('sf.whyTitle')) + '</p><p>' + esc(whyText(res)) + '</p></div>' +
+      '<p class="small muted">' + esc(t('sf.optional')) + '</p>' + qs + result +
+      (res.answered ? '<button type="button" class="btn sec"' + act('clearFollow') + '>' + ic('trash', 22) + esc(t('sf.btn.clear')) + '</button>' : '') +
+      '<button type="button" class="btn sec"' + act('followToCare') + '>' + ic('shield', 22) + esc(t('care.open')) + '</button>' +
+      '<button type="button" class="btn sec"' + act('closeFollow') + '>' + esc(t('sf.btn.close')) + '</button></div></div>';
+  }
+
+  /** "When to Seek Care": general information, always available, the same for everyone. */
+  function careScreen() {
+    var body = '<p class="note warn">' + ic('alert', 20) + '<span>' + esc(t('care.proto')) + '</span></p>' +
+      card(t('care.cannot.title'), 'alert', '<p>' + esc(tp('care.cannot.body')) + '</p>', 'rose');
+    ['bleed', 'change', 'peri', 'pmb', 'urgent'].forEach(function (k) {
+      body += card(t('care.sec.' + k + '.title'), SEC_ICON[k], bullets(listOf('care.sec.' + k + '.items')) + srcLine(SEC_REFS[k]) + '<p class="small">' + esc(t('home.draftLabel')) + '</p>');
+    });
+    body += note(t('care.notAll')) + card(t('care.msgs.title'), 'bell', bullets(listOf('care.msgs.items')));
+    var rules = Safety.RULES.map(function (r) {
+      return '<div class="hrow"><p><b>' + esc(t('sf.' + r.scenario + '.title')) + '</b> <span class="code" lang="en">' + esc(r.id) + '</span></p>' +
+        '<p class="small muted">' + esc(t('care.rules.status', { v: num(r.version) })) + '</p><p class="small muted">' + esc(t('care.rules.starts', { level: t('sf.level.' + r.base.level) })) + '</p></div>';
+    }).join('');
+    body += card(t('care.demo.title'), 'shield', '<p>' + esc(t('care.demo.body', { n: num(Safety.RULES.length) })) + '</p>' + demoSwitch() +
+      (S.safety.demo ? note(t('care.demo.onNote')) : '') + '<p class="lbl">' + esc(t('care.rules.title')) + '</p>' + rules + '<p class="small muted">' + esc(t('sf.caveat')) + '</p>');
+    var ids = Object.keys(Safety.REFS), accessed = Safety.REFS[ids[0]].accessed;
+    body += card(t('care.src.title'), 'learn', '<p class="small">' + esc(t('care.src.intro', { date: mediumDate(accessed) })) + '</p>' + ids.map(function (id) {
+      var r = Safety.REFS[id];
+      return '<div class="hrow"><a class="src srclink" lang="en" href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer">' + esc(refName(id)) + '</a>' +
+        (r.reviewed ? '<p class="small muted">' + esc(t('care.src.reviewed', { date: mediumDate(r.reviewed) })) + '</p>' : '') + '</div>';
+    }).join(''));
+    return header(t('care.title'), t('care.sub'), '', 'closeCare') + '<div class="scr-body" id="scr-body">' + body + '</div>';
   }
 
   // ---------- drawing ----------
@@ -1851,8 +2818,26 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--m
     erase: function () {
       S.logs = {}; S.periods = []; S.profile = freshProfile(); S.theme = 'system'; S.notice = null; S.confirm = null;
       S.logDate = null; S.cal = null; S.daySheet = null; S.picker = null; S.sheetMsg = null; S.screen = 'goals';
+      S.safety = { demo: false, answers: {} }; S.follow = null; S.careFrom = null;
       try { localStorage.removeItem(STORE); } catch (e) { /* ignore */ }
     },
+
+    // Sprint 2: the information screen, the demonstration switch and the follow-up sheet.
+    openCare: function () { if (S.screen !== 'care') S.careFrom = S.screen; S.screen = 'care'; },
+    closeCare: function () { S.screen = S.careFrom || 'home'; },
+    demo: function () { S.safety.demo = !S.safety.demo; },
+    openFollow: function (key) { S.follow = key; },
+    closeFollow: function () { S.follow = null; },
+    followToCare: function () { S.follow = null; S.daySheet = null; actions.openCare(); },
+    // An answer is stored as given. Tapping the chosen answer again removes it: every question can be left out.
+    fq: function (arg) {
+      var cut = arg.lastIndexOf('_'), qid = arg.slice(0, cut), value = arg.slice(cut + 1), key = S.follow, r = key ? Safety.rule(key.split('@')[0]) : null;
+      if (!r || !Safety.question(r, qid) || Safety.ANSWERS.indexOf(value) < 0) return;
+      var a = S.safety.answers[key] || (S.safety.answers[key] = {});
+      if (a[qid] === value) delete a[qid]; else a[qid] = value;
+      if (!Object.keys(a).length) delete S.safety.answers[key];
+    },
+    clearFollow: function () { delete S.safety.answers[S.follow]; },
 
     say: function () { if (S.say === 'app') stopSpeech(); else speak(appText(), 'app'); },
     tab: function (name) { if (name === 'log') S.logDate = null; S.screen = name; },
@@ -1868,9 +2853,10 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--m
     if (!actions[name]) return;
     if (name !== 'say') S.voiceMsg = null;
     S.sheetMsg = null;
-    var sheetWasOpen = !!(S.daySheet || S.picker || S.confirm);
+    var sheetWasOpen = !!(S.daySheet || S.picker || S.confirm || S.follow);
     actions[name](el.getAttribute('data-arg'));
-    if (!sheetWasOpen && (S.daySheet || S.picker || S.confirm)) S.focusBack = el.id;
+    pruneSafety();
+    if (!sheetWasOpen && (S.daySheet || S.picker || S.confirm || S.follow)) S.focusBack = el.id;
     if (S.screen + S.lang !== before) stopSpeech();
     redraw();
   });
@@ -1880,6 +2866,7 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--m
       // Close the topmost sheet only.
       if (S.confirm) S.confirm = null;
       else if (S.picker) S.picker = null;
+      else if (S.follow) S.follow = null;
       else if (S.daySheet) S.daySheet = null;
       else return;
       S.sheetMsg = null;
@@ -1950,7 +2937,8 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--m
   window.addEventListener('storage', function (event) {
     if (event.key !== null && event.key !== STORE) return;
     loadSaved();
-    S.confirm = null; S.picker = null; S.sheetMsg = null;
+    S.confirm = null; S.picker = null; S.sheetMsg = null; S.follow = null;
+    if (S.screen === 'care' && !S.profile.done) S.screen = 'goals';
     var onboardingStep = ['goals', 'cycle', 'reminders', 'privacy'].indexOf(S.screen) >= 0;
     if (!S.profile.done && !onboardingStep) { S.screen = 'goals'; S.daySheet = null; }
     if (S.profile.done && onboardingStep) S.screen = 'home';
