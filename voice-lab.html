@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Saathi Health · voice lab (temporary developer page)</title>
+<style>
+:root { --plum: #6B3A5E; --plum-soft: #F1E4EC; --cream: #FBF6F0; --card: #FFFFFF; --ink: #2B2230; --muted: #6A5F6E; --line: #E6DCE2; --ok: #2F6B4F; --ok-soft: #E3F1E9; --bad: #9B2C3D; --bad-soft: #FBE9EC; }
+@media (prefers-color-scheme: dark) { :root { --plum: #E0B3D0; --plum-soft: #3A2A36; --cream: #1B161D; --card: #262029; --ink: #F3ECF1; --muted: #B9ADB8; --line: #3E3441; --ok: #8FD3B0; --ok-soft: #22362C; --bad: #F2A3AF; --bad-soft: #3D2328; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--cream); color: var(--ink); font: 17px/1.5 system-ui, -apple-system, "Segoe UI", "Noto Sans Devanagari", "Kohinoor Devanagari", sans-serif; -webkit-text-size-adjust: 100%; }
+main { max-width: 860px; margin: 0 auto; padding: 16px 14px 60px; }
+h1 { font-size: 24px; line-height: 1.25; margin: 8px 0 4px; }
+h2 { font-size: 20px; margin: 28px 0 8px; }
+h3 { font-size: 17px; margin: 0 0 6px; }
+p { margin: 0 0 10px; }
+.small { font-size: 14.5px; color: var(--muted); }
+.banner { background: var(--plum-soft); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; margin: 10px 0; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin: 12px 0; }
+blockquote { margin: 8px 0 12px; padding: 10px 12px; border-left: 4px solid var(--plum); background: var(--plum-soft); border-radius: 0 10px 10px 0; font-size: 18px; line-height: 1.65; }
+.row { border-top: 1px solid var(--line); padding: 12px 0 10px; }
+.row:first-of-type { border-top: 0; }
+.who { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+.file { font: 13px/1.4 ui-monospace, Menlo, Consolas, monospace; color: var(--muted); word-break: break-all; }
+.ctl { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0 4px; }
+button, select, input[type="text"] { font: inherit; color: inherit; }
+button { min-height: 44px; min-width: 44px; padding: 8px 16px; border-radius: 999px; border: 1.5px solid var(--plum); background: transparent; color: var(--plum); font-weight: 600; cursor: pointer; }
+button.main { background: var(--plum); color: var(--cream); }
+button:disabled { opacity: 0.45; cursor: default; }
+.time { font-variant-numeric: tabular-nums; color: var(--muted); min-width: 92px; }
+.state { margin: 4px 0; font-weight: 600; }
+.state[data-state="playing"], .state[data-state="ended"] { color: var(--ok); }
+.state[data-state="error"], .state[data-state="blocked"], .state[data-state="unsupported"] { color: var(--bad); }
+.state[data-state="missing"] { color: var(--muted); font-weight: 400; }
+.bar { height: 6px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--plum); }
+.more { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-top: 8px; font-size: 14.5px; color: var(--muted); }
+.more select, .more input[type="text"] { min-height: 40px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); padding: 4px 8px; }
+.more input[type="text"] { flex: 1 1 180px; min-width: 0; }
+.more input[type="file"] { max-width: 100%; font-size: 14px; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+td, th { text-align: left; padding: 6px 8px; border-top: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; }
+textarea { width: 100%; min-height: 220px; font: 13px/1.45 ui-monospace, Menlo, Consolas, monospace; border: 1px solid var(--line); border-radius: 10px; padding: 10px; background: var(--card); color: var(--ink); }
+details { margin: 8px 0; }
+summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+code { font: 14px ui-monospace, Menlo, Consolas, monospace; background: var(--plum-soft); padding: 1px 5px; border-radius: 5px; word-break: break-all; }
+.tag { display: inline-block; font-size: 12.5px; font-weight: 600; padding: 1px 8px; border-radius: 99px; background: var(--plum-soft); }
+.tag.ok { background: var(--ok-soft); color: var(--ok); }
+.tag.bad { background: var(--bad-soft); color: var(--bad); }
+</style>
+</head>
+<body>
+<main>
+  <p class="small"><a href="./">← Saathi Health</a></p>
+  <h1>Voice lab</h1>
+  <div class="banner">
+    <p><b>Temporary developer page.</b> It is not linked from the site and is not part of the app. Its only job is to let you hear the same text in different voices on your Mac and your iPhone.</p>
+    <p class="small" style="margin: 0">Only the made-up educational text shown below is ever spoken. This page does not read your Saathi Health records, does not call any speech provider, and holds no API key. Ratings you enter stay in this browser.</p>
+  </div>
+
+  <h2>1. This device</h2>
+  <div class="card">
+    <table id="diag" aria-label="What this device and browser can do"></table>
+    <div class="ctl"><button type="button" data-do="refresh">Check voices again</button></div>
+    <p class="small">On an iPhone, also check the ring/silent switch. The browser's own voice may be silenced by it; an audio file is not.</p>
+  </div>
+
+  <h3>Audio format check</h3>
+  <div class="card" id="formats">
+    <p class="small">The same short chime in four file formats. Tap each one on every device. This shows which format the samples should be saved in.</p>
+  </div>
+
+  <h2>2. Compare voices</h2>
+  <div class="ctl">
+    <label for="rate">Speed</label>
+    <select id="rate" aria-describedby="rate-note">
+      <option value="0.9">A little slower (0.9×)</option>
+      <option value="1" selected>As recorded (1×)</option>
+      <option value="1.1">A little faster (1.1×)</option>
+    </select>
+  </div>
+  <p class="small" id="rate-note">Speed is for fine adjustment only. It cannot fix unnatural pauses; those have to be right in the audio itself.</p>
+  <div id="texts"></div>
+
+  <h2>3. Your notes</h2>
+  <div class="card">
+    <p class="small">Everything you rated above, together with what this device reported. Copy it and send it back, once from the Mac and once from the iPhone.</p>
+    <div class="ctl"><button type="button" class="main" data-do="report">Build the report</button><button type="button" data-do="copy">Copy</button><span id="copied" class="small" role="status"></span></div>
+    <textarea id="report" readonly aria-label="Report"></textarea>
+  </div>
+
+  <h2>4. How to add a voice sample</h2>
+  <div class="card">
+    <p>Each row above looks for one file in the <code>audio</code> folder beside this page. The exact name is shown on the row. The ending can be <code>.mp3</code>, <code>.m4a</code> or <code>.wav</code>.</p>
+    <details><summary>Azure neural voice (no code)</summary>
+      <p>In the Azure speech playground, open text to speech, choose Nepali (Nepal) and the voice Hemkala or Sagar, paste the sample text exactly as shown above, and export the audio as MP3. Rename the file to the name on the row and put it in <code>audio</code>.</p></details>
+    <details><summary>Gemini text to speech (no code)</summary>
+      <p>In Google AI Studio, choose a text-to-speech model, pick the voice named on the row, paste the same sample text, generate, and download the audio. Rename it and put it in <code>audio</code>.</p></details>
+    <details><summary>With the script (needs your own keys)</summary>
+      <p><code>node tools/generate-samples.mjs --list</code> shows the texts, their length and what would be sent. <code>node tools/generate-samples.mjs azure</code> or <code>gemini</code> creates the files. The keys are read from your own environment and are never written into any file of the site.</p></details>
+    <details><summary>A recording by a Nepali speaker</summary>
+      <p>In a quiet room, hold the phone about a hand's length from the mouth and read the sample text once, at a natural pace, with the phone's voice recorder. Save or share the recording as M4A, rename it to the name on the "Recorded by a Nepali speaker" row, and put it in <code>audio</code>. To listen straight away without uploading anything, use "Load a file from this device" on that row.</p></details>
+  </div>
+  <audio id="player" preload="none"></audio>
+</main>
+
+<script type="application/json" id="lab-data">
+{
+  "note": "Made-up educational text for comparing voices. Draft wording, not clinically reviewed.",
+  "texts": [
+    { "id": "ne-para", "lang": "ne", "title": "Sample A · Nepali paragraph",
+      "text": "महिनावारी शरीरको एउटा स्वाभाविक प्रक्रिया हो। हरेक महिना पाठेघरको भित्री तह बाक्लो हुँदै जान्छ, र गर्भ नरहेमा त्यो तह रगतसँगै बाहिर निस्कन्छ। धेरैजसो महिलामा महिनावारी तीनदेखि सात दिनसम्म रहन्छ। एउटा महिनावारी सुरु भएको दिनदेखि अर्को महिनावारी सुरु हुनुअघिको दिनसम्मको अवधिलाई महिनावारी चक्र भनिन्छ। चक्रको लम्बाइ सबैको एउटै हुँदैन, र एउटै व्यक्तिमा पनि महिनैपिच्छे केही फरक पर्न सक्छ। धेरै रगत बगेमा, असह्य दुखाइ भएमा, वा रजोनिवृत्तिपछि रगत देखिएमा स्वास्थ्यकर्मीसँग सल्लाह लिनुहोस्।" },
+    { "id": "ne-terms", "lang": "ne", "title": "Sample B · Nepali medical terms",
+      "text": "पेरिमेनोपज भनेको रजोनिवृत्तिअघिको समय हो। यो बेला एस्ट्रोजेन र प्रोजेस्टेरोन हर्मोनको मात्रा घटबढ हुन्छ। कसैलाई एक्कासि गर्मी महसुस हुने, राति पसिना आउने, वा निद्रा नलाग्ने हुन सक्छ। लगातार बाह्र महिना महिनावारी नभएपछि रजोनिवृत्ति भएको मानिन्छ।" },
+    { "id": "en-para", "lang": "en", "title": "Sample C · English paragraph",
+      "text": "A period is a natural process of the body. Each month the lining of the uterus thickens, and if there is no pregnancy, that lining leaves the body together with blood. For most women a period lasts three to seven days. The time from the first day of one period to the day before the next one starts is called the menstrual cycle. Cycle length is not the same for everyone, and it can vary a little from month to month in the same person. If bleeding is very heavy, if the pain is unbearable, or if there is bleeding after menopause, talk to a health worker." }
+  ],
+  "voices": [
+    { "id": "azure-hemkala", "provider": "azure", "name": "Azure neural voice · Hemkala", "voice": "ne-NP-HemkalaNeural", "locale": "ne-NP", "langs": ["ne"] },
+    { "id": "azure-sagar", "provider": "azure", "name": "Azure neural voice · Sagar", "voice": "ne-NP-SagarNeural", "locale": "ne-NP", "langs": ["ne"] },
+    { "id": "azure-jenny", "provider": "azure", "name": "Azure neural voice · Jenny", "voice": "en-US-JennyNeural", "locale": "en-US", "langs": ["en"] },
+    { "id": "gemini-sulafat", "provider": "gemini", "name": "Gemini TTS · Sulafat", "voice": "Sulafat", "model": "gemini-3.8-flash-tts", "style": "calm, warm and clear, at a natural unhurried pace", "langs": ["ne", "en"] },
+    { "id": "gemini-kore", "provider": "gemini", "name": "Gemini TTS · Kore", "voice": "Kore", "model": "gemini-3.8-flash-tts", "style": "calm, warm and clear, at a natural unhurried pace", "langs": ["ne", "en"] },
+    { "id": "human", "provider": "human", "name": "Recorded by a Nepali speaker", "langs": ["ne", "en"] }
+  ]
+}
+</script>
+
+<script>
+(function () {
+  'use strict';
+  var DATA = JSON.parse(document.getElementById('lab-data').textContent);
+  var EXTS = ['mp3', 'm4a', 'wav'];
+  var TYPES = { mp3: 'audio/mpeg', m4a: 'audio/mp4; codecs="mp4a.40.2"', wav: 'audio/wav', ogg: 'audio/ogg; codecs="opus"' };
+  var FORMAT_NAMES = { mp3: 'MP3', m4a: 'M4A (AAC)', wav: 'WAV', ogg: 'Ogg Opus' };
+  var STORE = 'saathi-voice-lab-v1';
+  var audio = document.getElementById('player');
+  var synth = 'speechSynthesis' in window ? window.speechSynthesis : null;
+  var slots = {}, order = [], cur = null, stopping = false, speechRun = 0, kept = [];
+  var notes = { scores: {} };
+  try { notes = JSON.parse(localStorage.getItem(STORE) || 'null') || notes; } catch (e) { /* storage unavailable */ }
+  if (!notes.scores) notes.scores = {};
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function clock(sec) { if (!isFinite(sec) || sec < 0) sec = 0; var s = Math.floor(sec); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+  function can(ext) { try { return audio.canPlayType(TYPES[ext] || '') || 'no'; } catch (e) { return 'no'; } }
+
+  // ---------- one row per voice ----------
+  var STATE_TEXT = {
+    idle: 'Ready', missing: 'No file yet', unknown: 'Tap Play to try', loading: 'Loading…', playing: 'Playing', paused: 'Paused', ended: 'Finished',
+    blocked: 'The browser blocked playback. Tap Play again.', unsupported: 'This browser cannot play this format.', error: 'Could not play'
+  };
+  function addSlot(slot) { slot.state = slot.state || 'idle'; slot.detail = ''; slots[slot.id] = slot; order.push(slot.id); return slot; }
+  function rowHtml(slot) {
+    var speech = slot.kind === 'speech', id = esc(slot.id), score = notes.scores[slot.id] || {};
+    var buttons = speech
+      ? '<button type="button" class="main" data-do="say" data-mode="passages" data-row="' + id + '">Read in passages</button>' +
+        '<button type="button" data-do="say" data-mode="sentences" data-row="' + id + '">Read sentence by sentence</button>' +
+        '<button type="button" data-do="stop" data-row="' + id + '">Stop</button>'
+      : '<button type="button" class="main" data-do="play" data-row="' + id + '">Play</button>' +
+        '<button type="button" data-do="replay" data-row="' + id + '">Replay</button>' +
+        '<button type="button" data-do="stop" data-row="' + id + '">Stop</button>' +
+        '<span class="time" id="time-' + id + '">0:00</span>';
+    var extra = slot.kind === 'test' ? '' :
+      '<div class="more">' +
+      (speech ? '' : '<label>Load a file from this device <input type="file" accept="audio/*" data-row="' + id + '"></label>') +
+      '<label>How natural? <select data-score="' + id + '"><option value="">not rated</option>' +
+      [1, 2, 3, 4, 5].map(function (n) { return '<option value="' + n + '"' + (String(score.score) === String(n) ? ' selected' : '') + '>' + n + (n === 1 ? ' · robotic' : n === 5 ? ' · like a person' : '') + '</option>'; }).join('') +
+      '</select></label><input type="text" maxlength="200" placeholder="What did you notice?" aria-label="Note for ' + esc(slot.label) + '" data-note="' + id + '" value="' + esc(score.note || '') + '"></div>';
+    return '<div class="row" id="row-' + id + '"><div class="who"><b>' + esc(slot.label) + '</b>' + (slot.hint ? '<span class="file" id="file-' + id + '">' + esc(slot.hint) + '</span>' : '') + '</div>' +
+      '<div class="ctl">' + buttons + '</div><p class="state" id="state-' + id + '" role="status"></p>' +
+      (speech ? '' : '<div class="bar"><i id="bar-' + id + '"></i></div>') + extra + '</div>';
+  }
+  function paint(slot) {
+    var el = document.getElementById('state-' + slot.id);
+    if (!el) return;
+    el.setAttribute('data-state', slot.state);
+    el.textContent = (STATE_TEXT[slot.state] || slot.state) + (slot.detail ? ': ' + slot.detail : '');
+    var row = document.getElementById('row-' + slot.id), main = row.querySelector('[data-do="play"]');
+    if (main) main.textContent = slot.state === 'playing' || slot.state === 'loading' ? 'Pause' : slot.state === 'paused' ? 'Resume' : 'Play';
+    var off = slot.kind !== 'speech' && (slot.state === 'missing' || slot.state === 'unsupported');
+    row.querySelectorAll('[data-do="play"], [data-do="replay"], [data-do="stop"]').forEach(function (b) { b.disabled = off; });
+  }
+  function setState(slot, state, detail) { slot.state = state; slot.detail = detail || ''; paint(slot); }
+  function showTime(slot) {
+    var t = document.getElementById('time-' + slot.id), b = document.getElementById('bar-' + slot.id);
+    var at = cur === slot ? audio.currentTime : 0, len = cur === slot ? audio.duration : NaN;
+    if (t) t.textContent = clock(at) + (isFinite(len) ? ' / ' + clock(len) : '');
+    if (b) b.style.width = isFinite(len) && len > 0 ? Math.min(100, at / len * 100) + '%' : '0';
+  }
+
+  // ---------- audio files: one shared player ----------
+  // One <audio> element is used for everything. On iPhone, sound may only start from a tap, and a player
+  // that has been started by a tap once is the most dependable thing to reuse.
+  function rest(slot) { return slot.url ? 'idle' : slot.kind === 'speech' ? 'idle' : slot.found === false ? 'missing' : 'unknown'; }
+  function release() {
+    if (!cur) return;
+    var old = cur;
+    stopping = true;
+    try { audio.pause(); } catch (e) { /* ignore */ }
+    stopping = false;
+    cur = null;
+    setState(old, rest(old));
+    showTime(old);
+  }
+  function source(slot) { return slot.url || (slot.candidates && slot.candidates[slot.tryIndex || 0]) || null; }
+  function begin(slot, fromStart) {
+    stopSpeech();
+    if (cur !== slot) { release(); cur = slot; slot.tryIndex = 0; audio.src = source(slot); fromStart = false; }
+    if (fromStart) { try { audio.currentTime = 0; } catch (e) { /* not loaded yet: it starts at the beginning anyway */ } }
+    audio.defaultPlaybackRate = audio.playbackRate = Number(document.getElementById('rate').value) || 1;
+    setState(slot, 'loading');
+    var started = audio.play();   // called directly inside the tap
+    if (started && started.catch) started.catch(function (err) {
+      if (cur !== slot) return;
+      if (err && err.name === 'NotAllowedError') setState(slot, 'blocked');
+      else if (err && err.name === 'NotSupportedError') failed(slot);
+      // AbortError: a newer tap replaced this one. Nothing to report.
+    });
+  }
+  function failed(slot) {
+    // When it is not known which file ending exists (the page was opened straight from a folder), try the next one.
+    if (!slot.url && slot.candidates && (slot.tryIndex || 0) < slot.candidates.length - 1) {
+      slot.tryIndex = (slot.tryIndex || 0) + 1;
+      audio.src = source(slot);
+      var again = audio.play();
+      if (again && again.catch) again.catch(function () { /* reported by the error event */ });
+      return;
+    }
+    var code = audio.error ? audio.error.code : 0;
+    var why = { 1: 'loading was stopped', 2: 'the file could not be downloaded', 3: 'the file is damaged or in a format this browser cannot decode', 4: 'the file is missing or in a format this browser cannot play' }[code] || '';
+    cur = null;
+    if (!slot.url && slot.kind === 'file') { slot.found = false; setState(slot, 'missing'); }
+    else setState(slot, 'error', why);
+    showTime(slot);
+  }
+  audio.addEventListener('playing', function () { if (cur) setState(cur, 'playing'); });
+  audio.addEventListener('waiting', function () { if (cur && cur.state === 'playing') setState(cur, 'loading'); });
+  audio.addEventListener('pause', function () { if (cur && !stopping && !audio.ended && cur.state === 'playing') setState(cur, 'paused'); });
+  audio.addEventListener('ended', function () { if (cur) { cur.played = true; setState(cur, 'ended'); showTime(cur); } });
+  audio.addEventListener('timeupdate', function () { if (cur) showTime(cur); });
+  audio.addEventListener('durationchange', function () { if (cur) showTime(cur); });
+  audio.addEventListener('error', function () { if (cur) failed(cur); });
+
+  var actions = {
+    play: function (slot) {
+      if (cur === slot && (slot.state === 'playing' || slot.state === 'loading')) { audio.pause(); if (slot.state === 'loading') setState(slot, 'paused'); return; }
+      begin(slot, slot.state === 'ended');
+    },
+    replay: function (slot) { begin(slot, true); },
+    stop: function (slot) {
+      if (slot.kind === 'speech') { stopSpeech(); return; }
+      if (cur !== slot) return;
+      stopping = true;
+      try { audio.pause(); audio.currentTime = 0; } catch (e) { /* ignore */ }
+      stopping = false;
+      setState(slot, rest(slot));
+      showTime(slot);
+    },
+    say: function (slot, mode) { say(slot, mode); },
+    refresh: function () { diagnostics(); },
+    report: function () { document.getElementById('report').value = report(); },
+    copy: function () {
+      var box = document.getElementById('report'), done = document.getElementById('copied');
+      if (!box.value) box.value = report();
+      var ok = function () { done.textContent = 'Copied'; }, manual = function () { box.focus(); box.select(); done.textContent = 'Selected. Copy it with the usual copy command.'; };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(box.value).then(ok, manual); else manual();
+    }
+  };
+
+  // ---------- the browser's own voice (what Listen uses today) ----------
+  function voices() { try { return (synth && synth.getVoices()) || []; } catch (e) { return []; } }
+  function pickVoice(lang) {
+    var list = voices(), wanted = lang === 'ne' ? ['ne', 'hi'] : ['en'];
+    for (var pass = 0; pass < 2; pass++) for (var w = 0; w < wanted.length; w++) for (var i = 0; i < list.length; i++) {
+      if (String(list[i].lang || '').toLowerCase().indexOf(wanted[w]) === 0 && (list[i].localService !== false) === (pass === 0)) return { voice: list[i], hindi: wanted[w] === 'hi', remote: pass === 1 };
+    }
+    return null;
+  }
+  function stopSpeech() {
+    speechRun += 1;
+    kept = [];
+    if (synth) { try { if (synth.speaking || synth.pending || synth.paused) synth.cancel(); } catch (e) { /* ignore */ } }
+    order.forEach(function (id) { var s = slots[id]; if (s.kind === 'speech' && s.state !== 'idle' && s.state !== 'error') setState(s, 'idle', s.voiceNote || ''); });
+  }
+  function passages(text, lang, mode) {
+    var sentences = text.replace(/([\u0964.!?])\s+/g, '$1\n').split('\n').filter(Boolean);
+    if (mode === 'sentences') return sentences;
+    var out = [], part = '';
+    sentences.forEach(function (s) { if (part && part.length + s.length + 1 > 220) { out.push(part); part = s; } else part = part ? part + ' ' + s : s; });
+    if (part) out.push(part);
+    return out;
+  }
+  function say(slot, mode) {
+    release();
+    var wasBusy = !!(synth && (synth.speaking || synth.pending));
+    stopSpeech();
+    if (!synth || !window.SpeechSynthesisUtterance) { setState(slot, 'error', 'this browser has no speech feature'); return; }
+    var pick = pickVoice(slot.lang);
+    if (!pick && slot.lang === 'ne') { setState(slot, 'error', voices().length ? 'this device has no Nepali or Hindi voice' : 'the browser has not listed any voices yet; tap "Check voices again", then try once more'); return; }
+    var parts = passages(slot.text, slot.lang, mode), left = parts.length, run = speechRun;
+    slot.voiceNote = pick ? pick.voice.name + ' (' + pick.voice.lang + (pick.remote ? ', internet voice' : ', on this device') + ')' + (pick.hindi ? ', a Hindi voice, because there is no Nepali one' : '') : 'the device default voice';
+    slot.lastMode = mode; slot.lastParts = parts.length;
+    var go = function () {
+      if (run !== speechRun) return;
+      parts.forEach(function (text) {
+        var u = new SpeechSynthesisUtterance(text);
+        if (pick) { u.voice = pick.voice; u.lang = pick.voice.lang; } else u.lang = 'en-US';
+        u.rate = Number(document.getElementById('rate').value) || 1;
+        u.onend = function () { left -= 1; if (left <= 0 && run === speechRun) { slot.played = true; setState(slot, 'ended', slot.voiceNote); } };
+        u.onerror = function (ev) { if (ev && (ev.error === 'interrupted' || ev.error === 'canceled')) return; if (run === speechRun) setState(slot, 'error', (ev && ev.error) || 'the voice stopped'); };
+        kept.push(u);
+        synth.speak(u);
+      });
+    };
+    setState(slot, 'playing', parts.length + (parts.length === 1 ? ' piece, ' : ' pieces, ') + slot.voiceNote);
+    if (wasBusy) setTimeout(go, 150); else go();
+  }
+
+  // ---------- what this device can do ----------
+  function facts() {
+    var list = voices(), by = function (p) { return list.filter(function (v) { return String(v.lang || '').toLowerCase().indexOf(p) === 0; }); };
+    var names = function (a) { return a.length ? a.map(function (v) { return v.name + ' (' + v.lang + (v.localService === false ? ', internet' : ', on device') + ')'; }).join('; ') : 'none'; };
+    return [
+      ['Browser', navigator.userAgent],
+      ['Speech feature', synth ? 'available' : 'not available in this browser'],
+      ['Voices listed', synth ? String(list.length) + (list.length ? '' : ' (some browsers fill this list late: tap "Check voices again")') : '0'],
+      ['Nepali voices', names(by('ne'))],
+      ['Hindi voices', names(by('hi'))],
+      ['English voices', String(by('en').length)],
+      ['Audio formats the browser says it can play', ['mp3', 'm4a', 'wav', 'ogg'].map(function (e) { return FORMAT_NAMES[e] + ': ' + can(e); }).join(' · ')]
+    ];
+  }
+  function diagnostics() {
+    document.getElementById('diag').innerHTML = facts().map(function (f) { return '<tr><th scope="row">' + esc(f[0]) + '</th><td>' + esc(f[1]) + '</td></tr>'; }).join('');
+  }
+  function report() {
+    var lines = ['Saathi Health voice lab', new Date().toString(), ''];
+    facts().forEach(function (f) { lines.push(f[0] + ': ' + f[1]); });
+    lines.push('', 'Format check');
+    order.forEach(function (id) { var s = slots[id]; if (s.kind === 'test') lines.push('  ' + s.label + ': ' + (s.played ? 'played to the end' : s.state === 'idle' || s.state === 'unknown' ? 'not tried' : STATE_TEXT[s.state] + (s.detail ? ' (' + s.detail + ')' : ''))); });
+    lines.push('', 'Voices');
+    order.forEach(function (id) {
+      var s = slots[id], n = notes.scores[id] || {};
+      if (s.kind === 'test') return;
+      var had = s.kind === 'speech' ? (s.voiceNote ? 'used ' + s.voiceNote + (s.lastMode ? ', ' + s.lastParts + ' piece(s), ' + s.lastMode : '') : 'not tried') : s.url ? (s.local ? 'file loaded from this device' : 'file found') : s.found === false ? 'no file' : 'not checked';
+      lines.push('  ' + s.textTitle + ' | ' + s.label + ' | ' + had + ' | natural: ' + (n.score || 'not rated') + (n.note ? ' | ' + n.note : ''));
+    });
+    return lines.join('\n');
+  }
+
+  // ---------- build the page ----------
+  var formatBox = document.getElementById('formats');
+  ['mp3', 'm4a', 'wav', 'ogg'].forEach(function (ext) {
+    var slot = addSlot({ id: 'test-' + ext, kind: 'test', label: 'Chime as ' + FORMAT_NAMES[ext], url: 'audio/test/chime.' + ext, hint: 'audio/test/chime.' + ext + ' · browser says: ' + can(ext) });
+    formatBox.insertAdjacentHTML('beforeend', rowHtml(slot));
+    if (can(ext) === 'no') setState(slot, 'unsupported'); else paint(slot);
+  });
+  var textBox = document.getElementById('texts');
+  DATA.texts.forEach(function (text) {
+    var html = '<div class="card"><h3>' + esc(text.title) + '</h3><p class="small">' + esc(DATA.note) + '</p><blockquote lang="' + esc(text.lang) + '">' + esc(text.text) + '</blockquote>';
+    var mine = [addSlot({ id: text.id + '.browser', kind: 'speech', label: 'This browser\'s own voice (what Listen uses today)', lang: text.lang, text: text.text, textTitle: text.title })];
+    DATA.voices.forEach(function (v) {
+      if (v.langs.indexOf(text.lang) < 0) return;
+      var base = 'audio/' + text.id + '.' + v.id;
+      mine.push(addSlot({ id: text.id + '.' + v.id, kind: 'file', label: v.name + (v.voice ? ' (' + v.voice + ')' : ''), textTitle: text.title, state: 'unknown',
+        hint: base + '.mp3', candidates: EXTS.map(function (e) { return base + '.' + e; }) }));
+    });
+    textBox.insertAdjacentHTML('beforeend', html + mine.map(rowHtml).join('') + '</div>');
+    mine.forEach(paint);
+  });
+  // Ask the server which sample files exist, so rows without a file say so at once. Nothing but file names is requested.
+  order.forEach(function (id) {
+    var slot = slots[id];
+    if (slot.kind !== 'file' || !window.fetch || location.protocol === 'file:') return;
+    var i = 0;
+    (function next() {
+      if (i >= slot.candidates.length) { if (!slot.url) { slot.found = false; if (cur !== slot) setState(slot, 'missing'); } return; }
+      var url = slot.candidates[i++];
+      fetch(url, { method: 'HEAD', cache: 'no-store' }).then(function (r) {
+        var type = r.headers.get('content-type') || '';
+        if (r.ok && !/text\/html/i.test(type)) {
+          if (slot.url) return;
+          slot.url = url; slot.found = true;
+          var f = document.getElementById('file-' + slot.id); if (f) f.textContent = url;
+          var ext = url.split('.').pop();
+          if (can(ext) === 'no') setState(slot, 'unsupported'); else if (cur !== slot) setState(slot, 'idle');
+        } else next();
+      }, next);
+    })();
+  });
+  diagnostics();
+  if (synth && synth.addEventListener) { try { synth.addEventListener('voiceschanged', diagnostics); } catch (e) { /* ignore */ } }
+
+  // ---------- taps ----------
+  document.addEventListener('click', function (event) {
+    var el = event.target.closest ? event.target.closest('[data-do]') : null;
+    if (!el || el.disabled) return;
+    var name = el.getAttribute('data-do'), slot = slots[el.getAttribute('data-row')];
+    if (actions[name]) actions[name](slot, el.getAttribute('data-mode'));
+  });
+  document.addEventListener('change', function (event) {
+    var el = event.target;
+    if (el.id === 'rate') { audio.defaultPlaybackRate = audio.playbackRate = Number(el.value) || 1; return; }
+    if (el.type === 'file' && el.files && el.files[0]) {
+      // The chosen file is played from this device's memory. It is not uploaded anywhere.
+      var slot = slots[el.getAttribute('data-row')], file = el.files[0];
+      if (cur === slot) release();
+      if (slot.local && slot.url) { try { URL.revokeObjectURL(slot.url); } catch (e) { /* ignore */ } }
+      slot.url = URL.createObjectURL(file); slot.local = true; slot.found = true;
+      var f = document.getElementById('file-' + slot.id); if (f) f.textContent = 'from this device: ' + file.name + ' (not uploaded)';
+      setState(slot, 'idle');
+      return;
+    }
+    var id = el.getAttribute('data-score') || el.getAttribute('data-note');
+    if (!id) return;
+    var entry = notes.scores[id] || (notes.scores[id] = {});
+    if (el.hasAttribute('data-score')) entry.score = el.value; else entry.note = el.value.slice(0, 200);
+    if (!entry.score && !entry.note) delete notes.scores[id];
+    try { localStorage.setItem(STORE, JSON.stringify(notes)); } catch (e) { /* ignore */ }
+  });
+  window.addEventListener('pagehide', function () { stopSpeech(); try { audio.pause(); } catch (e) { /* ignore */ } });
+})();
+</script>
+</body>
+</html>
